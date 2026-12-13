@@ -238,7 +238,7 @@ button:active{transform:scale(.97)}
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">מחולל סיבות לחיות</div>
 <h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">או לפחות לקום מהמיטה</h2>
 </header>
-<div role="tablist" aria-label="סוג השראה" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #D5D5D1; border-radius: 14px; padding: 4px">
+<div role="tablist" aria-label="סוג הלמה" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #D5D5D1; border-radius: 14px; padding: 4px">
 <sc-for list="{{seg}}" as="g" hint-placeholder-count="2"><button role="tab" aria-selected="{{g.sel}}" onClick="{{g.go}}" style="min-height: 44px; border: 0; border-radius: 11px; background: {{g.bg}}; color: {{g.fg}}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{g.label}}</button></sc-for>
 </div>
 <div class="chips" style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -18px; padding: 0 18px">
@@ -280,7 +280,7 @@ button:active{transform:scale(.97)}
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">ארכיון התקווה הישראלית</div>
 <h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">מילים שעוד מחזיקות אותנו</h2>
 </header>
-<div role="tablist" aria-label="סוג השראה" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #D5D5D1; border-radius: 14px; padding: 4px">
+<div role="tablist" aria-label="סוג הלמה" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #D5D5D1; border-radius: 14px; padding: 4px">
 <sc-for list="{{seg}}" as="g" hint-placeholder-count="2"><button role="tab" aria-selected="{{g.sel}}" onClick="{{g.go}}" style="min-height: 44px; border: 0; border-radius: 11px; background: {{g.bg}}; color: {{g.fg}}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{g.label}}</button></sc-for>
 </div>
 <div style="font-size: 13px; color: #555960; line-height: 1.55; background: #D5D5D1; border-radius: 12px; padding: 10px 12px"><b>מקור</b> – ציטוט מדויק. <b>פרפרזה</b> – בלשוננו, לא מילה במילה. <b>מיוחס</b> – אמירה מפורסמת שלא אותר לה מקור כתוב מדויק. הערות הוועדה הן שלנו בלבד.</div>
@@ -783,7 +783,7 @@ var MEM_TYPES = ['רגע טוב', 'משהו מצחיק', 'משפט ששמעתי'
 var TABS = [
   { id: 'home', label: 'היום', d: 'M4 11l8-7 8 7v9h-5v-6h-6v6H4z' },
   { id: 'expect', label: 'מחכה לי', d: 'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9' },
-  { id: 'why', label: 'השראה', d: 'M12 3l2.2 5.6L20 9.3l-4.5 3.9L17 19l-5-3.1L7 19l1.5-5.8L4 9.3l5.8-.7z' },
+  { id: 'why', label: 'הלמה', d: 'M12 3l2.2 5.6L20 9.3l-4.5 3.9L17 19l-5-3.1L7 19l1.5-5.8L4 9.3l5.8-.7z' },
   { id: 'more', label: 'משרדים', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }];
 var SUBS = { radio: 1, committee: 1, archive: 1, letters: 1, places: 1, hard: 1 };
 
