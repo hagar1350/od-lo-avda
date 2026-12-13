@@ -37,6 +37,8 @@ a{color:#7A3A44}a:hover{color:#5A2A32}
 .fall{animation:fall 2.6s ease-in infinite}
 @keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(240px) rotate(320deg);opacity:0}}
 @keyframes live{50%{opacity:.25}}
+.night{filter:invert(1) hue-rotate(180deg)}
+.night img,.night .noinv{filter:invert(1) hue-rotate(180deg)}
 .chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 button:active{transform:scale(.97)}
 [style*="Bellefair"]{font-synthesis:none;letter-spacing:.005em}
@@ -47,7 +49,7 @@ button:active{transform:scale(.97)}
 <body>
 <div id="app"></div>
 <template id="tpl">
-<div dir="rtl" style="position: relative; width: 100%; max-width: 520px; height: 100vh; height: 100dvh; margin: 0 auto; padding-top: env(safe-area-inset-top); box-sizing: border-box; display: flex; flex-direction: column; background: #E4E4E1; color: #2B2E33; font-family: 'Assistant', sans-serif; overflow: hidden">
+<div dir="rtl" class="{{rootClass}}" style="position: relative; width: 100%; max-width: 520px; height: 100vh; height: 100dvh; margin: 0 auto; padding-top: env(safe-area-inset-top); box-sizing: border-box; display: flex; flex-direction: column; background: #E4E4E1; color: #2B2E33; font-family: 'Assistant', sans-serif; overflow: hidden">
 
 <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
 <div class="toast" role="status" style="position: absolute; top: calc(14px + env(safe-area-inset-top)); left: 50%; z-index: 30; background: #2B2E33; color: #E4E4E1; font-size: 13px; font-weight: 500; padding: 10px 16px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 18px rgba(43,46,51,.25)">{{toast}}</div>
@@ -71,6 +73,7 @@ button:active{transform:scale(.97)}
 <path d="M50 52h4v6h-4zM60 52h4v6h-4zM228 50h4v6h-4zM238 50h4v6h-4zM316 52h4v6h-4z"></path>
 <path d="M150 19q3-3 6 0q3-3 6 0M206 27q2.5-2.5 5 0q2.5-2.5 5 0"></path>
 <path d="M30 77V36M26 36h8l-1-6h-6zM324 77V38M320 38h8l-1-6h-6z"></path>
+<sc-if value="{{isNight}}" hint-placeholder-val="{{ false }}"><g class="noinv" stroke="none"><circle cx="30" cy="33" r="11" fill="#F2C76B" opacity=".45"></circle><circle cx="324" cy="35" r="11" fill="#F2C76B" opacity=".45"></circle><rect x="50" y="52" width="4" height="6" fill="#F2C76B"></rect><rect x="238" y="50" width="4" height="6" fill="#F2C76B"></rect><rect x="316" y="52" width="4" height="6" fill="#F2C76B"></rect><circle cx="90" cy="14" r="1.2" fill="#F5F5F3"></circle><circle cx="260" cy="10" r="1.2" fill="#F5F5F3"></circle><circle cx="300" cy="24" r="1" fill="#F5F5F3"></circle></g></sc-if>
 </svg>
 <h1 style="margin: 0; font-family: 'Bellefair', serif; font-weight: 400; font-size: 44px; line-height: 1.02; color: #2B2E33">עוד לא אבדה<br>תקוותנו</h1>
 <div style="font-size: 13.5px; color: #7A3A44; font-weight: 700">מרכז ארצי לתחזוקת התקווה ולמניעת ייאוש מוקדם</div>
@@ -87,6 +90,25 @@ button:active{transform:scale(.97)}
 <div style="font-size: 14px; color: #555960; line-height: 1.5">{{line}}</div>
 </div>
 
+<section aria-labelledby="dailyH" style="background: #F5F5F3; border: 2px dashed #7A3A44; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<h2 id="dailyH" style="margin: 0; font-family: 'Bellefair', serif; font-size: 26px; font-weight: 400">המעטפה של היום</h2>
+<button onClick="{{goCommittee}}" style="min-height: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: #2B2E33; color: #D9C8A0; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">רצף: {{streak.label}}</button>
+</div>
+<sc-if value="{{daily.closed}}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 15px; line-height: 1.55">כל יום נפתחת כאן מעטפה אחת: סיבה, משימה ושיר. מחר תחכה מעטפה חדשה.</div>
+<button onClick="{{daily.open}}" style="min-height: 56px; border: 0; border-radius: 16px; background: #7A3A44; color: #F5F5F3; font-family: 'Bellefair', serif; font-size: 22px; cursor: pointer">לפתוח את המעטפה</button>
+</sc-if>
+<sc-if value="{{daily.isOpen}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 13px; font-weight: 700; color: #7A3A44">הסיבה של היום</div><div style="font-family: 'Bellefair', serif; font-size: 21px; line-height: 1.4">{{daily.reason}}</div></div>
+<div style="border-top: 1px dashed #9A9DA3; padding-top: 10px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 13px; font-weight: 700; color: #7A3A44">המשימה של היום</div><div style="font-size: 16px; line-height: 1.5">{{daily.mission}}</div>
+<sc-if value="{{daily.notDone}}" hint-placeholder-val="{{ true }}"><button onClick="{{daily.done}}" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: 0; background: #4A6658; color: #F5F5F3">ביצעתי (+10)</button></sc-if>
+<sc-if value="{{daily.isDone}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; font-weight: 700; color: #4A6658">בוצע. הוועדה רשמה בפרוטוקול.</div></sc-if></div>
+<div style="border-top: 1px dashed #9A9DA3; padding-top: 10px; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 13px; font-weight: 700; color: #7A3A44">השיר של היום</div><div style="font-family: 'Bellefair', serif; font-size: 22px">{{daily.song.t}}</div><div style="font-size: 13px; color: #555960">{{daily.song.cr}}</div>
+<a href="{{daily.song.url}}" target="_blank" rel="noopener" aria-label="להאזין לשיר של היום (נפתח ביוטיוב)" style="align-self: flex-start; display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700">להאזנה ›</a></div>
+</sc-if>
+</section>
+
 <section aria-labelledby="homeRadio" style="background: #2B2E33; color: #E4E4E1; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
 <h2 id="homeRadio" style="margin: 0; font-family: 'Bellefair', serif; font-size: 28px; font-weight: 400; line-height: 1">קול התקווה</h2>
@@ -101,6 +123,7 @@ button:active{transform:scale(.97)}
 <a href="{{radio.song.url}}" target="_blank" rel="noopener" aria-label="להאזין לשיר {{radio.song.t}} (נפתח ביוטיוב)" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 14px; background: #D9C8A0; color: #2B2E33; text-decoration: none; font-size: 16px; font-weight: 800"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>להאזנה</a>
 <button onClick="{{nextSong}}" style="min-height: 52px; border: 1.5px solid #D9C8A0; border-radius: 14px; background: transparent; color: #D9C8A0; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">שיר אחר</button>
 </div>
+<button onClick="{{speak}}" aria-pressed="{{speakingAttr}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border: 0; border-radius: 14px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"></path></svg>{{speakLabel}}</button>
 <button onClick="{{goRadio}}" style="align-self: flex-start; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #E4E4E1; font-family: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer">לשידור המלא: שורה מהארכיון, תחזית והודעה לציבור</button>
 </section>
 
@@ -154,7 +177,10 @@ button:active{transform:scale(.97)}
 <sc-if value="{{hq.hasNote}}" hint-placeholder-val="{{ true }}">
 <div style="border-top: 1px dashed #9A9DA3; padding-top: 10px; font-size: 13px; line-height: 1.5"><b style="color: #7A3A44">הערת הוועדה:</b> {{hq.note}}</div>
 </sc-if>
-<button onClick="{{nextHomeQuote}}" style="align-self: flex-start; height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #D5D5D1; color: #2B2E33; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">המלצה אחרת</button>
+<div style="display: flex; gap: 8px">
+<button onClick="{{shareHomeQuote}}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: 1.5px solid #2B2E33; background: transparent; color: #2B2E33">לשתף כתמונה</button>
+<button onClick="{{nextHomeQuote}}" style="height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #D5D5D1; color: #2B2E33; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">המלצה אחרת</button>
+</div>
 </section>
 
 <button onClick="{{nextNews}}" style="text-align: right; border: 0; background: #2B2E33; color: #E4E4E1; border-radius: 4px; padding: 12px 14px; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
@@ -270,6 +296,7 @@ button:active{transform:scale(.97)}
 <div style="display: flex; gap: 8px">
 <button onClick="{{nextReason}}" style="flex: 1; height: 52px; border: 0; border-radius: 16px; background: #2B2E33; color: #F5F5F3; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">עוד סיבה, בבקשה</button>
 <button onClick="{{saveReason}}" style="height: 52px; padding: 0 18px; border: 2px solid #2B2E33; border-radius: 16px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{reason.saveLabel}}</button>
+<button onClick="{{shareReason}}" aria-label="לשתף את הסיבה כתמונה" style="height: 52px; padding: 0 14px; border: 2px solid #2B2E33; border-radius: 16px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">לשתף</button>
 </div>
 <section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
 <label for="myR" style="font-weight: 700; font-size: 15px">סיבה משלי</label>
@@ -313,6 +340,7 @@ button:active{transform:scale(.97)}
 <div style="display: flex; gap: 8px">
 <button onClick="{{nextQuote}}" style="flex: 1; height: 46px; border: 0; border-radius: 12px; background: #2B2E33; color: #F5F5F3; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">ציטוט הבא</button>
 <button onClick="{{saveQuote}}" style="height: 46px; padding: 0 14px; border: 1.5px solid #2B2E33; border-radius: 12px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{wq.saveLabel}}</button>
+<button onClick="{{shareQuote}}" aria-label="לשתף את הציטוט כתמונה" style="height: 46px; padding: 0 14px; border: 1.5px solid #2B2E33; border-radius: 12px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">לשתף</button>
 </div>
 </section>
 
@@ -354,6 +382,13 @@ button:active{transform:scale(.97)}
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
 <sc-for list="{{sizes}}" as="z" hint-placeholder-count="3"><button onClick="{{z.pick}}" aria-pressed="{{z.sel}}" style="min-height: 48px; border-radius: 12px; border: 1.5px solid #2B2E33; background: {{z.bg}}; color: {{z.fg}}; font-family: inherit; font-size: {{z.fs}}px; font-weight: 700; cursor: pointer">{{z.label}}</button></sc-for>
 </div>
+</section>
+<section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">מצב תצוגה: פריז ביום או בלילה</h3>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{modes}}" as="z" hint-placeholder-count="3"><button onClick="{{z.pick}}" aria-pressed="{{z.sel}}" style="min-height: 48px; border-radius: 12px; border: 1.5px solid #2B2E33; background: {{z.bg}}; color: {{z.fg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{z.label}}</button></sc-for>
+</div>
+<div style="font-size: 13px; color: #555960">באוטומטי, הלילה מתחיל בשמונה בערב, והפנסים נדלקים.</div>
 </section>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="6">
@@ -398,6 +433,7 @@ button:active{transform:scale(.97)}
 <div><div style="font-size: 13.5px; font-weight: 700; color: #7A3A44; letter-spacing: .05em">התחזית</div><div style="font-size: 15px; line-height: 1.5; margin-top: 4px">{{radio.forecast}}</div></div>
 <div style="border-top: 1px dashed #9A9DA3; padding-top: 10px"><div style="font-size: 13.5px; font-weight: 700; color: #7A3A44; letter-spacing: .05em">הודעה לציבור</div><div style="font-size: 15px; line-height: 1.5; margin-top: 4px">{{radio.announce}}</div></div>
 </section>
+<button onClick="{{speak}}" aria-pressed="{{speakingAttr}}" style="height: 52px; border: 2px solid #2B2E33; border-radius: 16px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{speakLabel}}</button>
 <button onClick="{{newBroadcast}}" style="height: 52px; border: 0; border-radius: 16px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">שידור חדש</button>
 </div>
 </sc-if>
@@ -409,6 +445,13 @@ button:active{transform:scale(.97)}
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">ועדת התקווה</div>
 <h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">משימה קטנה, תקווה גדולה</h2>
 </header>
+<section aria-labelledby="strH" style="background: #F5F5F3; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Bellefair', serif; font-size: 44px; line-height: 1">{{streak.n}}</span><h3 id="strH" style="margin: 0; font-size: 16px; font-weight: 700">{{streak.unit}}</h3></div>
+<div style="font-size: 14px; color: #555960; line-height: 1.5">{{streak.note}}</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px">
+<sc-for list="{{streak.cal}}" as="c" hint-placeholder-count="14"><div role="img" aria-label="{{c.aria}}" style="aspect-ratio: 1; border-radius: 9px; border: 1.5px {{c.bs}} {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; line-height: 1.1"><span>{{c.day}}</span><span style="font-size: 10px">{{c.mark}}</span></div></sc-for>
+</div>
+</section>
 <section style="background: #2B2E33; color: #E4E4E1; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Bellefair', serif; font-size: 40px; font-weight: 400; color: #D9C8A0; line-height: 1">{{game.points}}</span><span style="font-size: 13px">נקודות תקווה</span></div>
 <div style="font-size: 14px; font-weight: 700">דרגה: {{game.rank}}</div>
@@ -561,6 +604,57 @@ button:active{transform:scale(.97)}
 </div>
 </sc-if>
 
+<!-- ================= GIFT ================= -->
+<sc-if value="{{is.gift}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
+<div style="font-size: 13px; font-weight: 700; color: #7A3A44">חבילת תקווה</div>
+<h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">מתנה לחברה</h2>
+</header>
+<div style="font-size: 15px; line-height: 1.55">כותבים לה כמה סיבות וזיכרונות משותפים ומקבלים קישור. כשהיא פותחת אותו, הכול נכנס לארכיון הימים הטובים שלה.</div>
+<section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<label for="gFrom" style="font-size: 13px; color: #555960">ממי? (השם שלך)</label>
+<input id="gFrom" value="{{gift.from}}" onChange="{{gift.onFrom}}" placeholder="למשל: הגר" style="height: 44px; border: 1.5px solid #B9BAB6; border-radius: 12px; padding: 0 12px; font-size: 15px; font-family: inherit; color: #2B2E33; background: #FBFBFA">
+<label for="gText" style="font-size: 13px; color: #555960">סיבות וזיכרונות בשבילה, שורה לכל אחד</label>
+<textarea id="gText" value="{{gift.text}}" onChange="{{gift.onText}}" rows="6" placeholder="הפעם ההיא שנתקענו בגשם בתל אביב וצחקנו כל הדרך.&#10;את עוד לא ראית את הים בקיסריה בחורף, ואני מתכוונת לקחת אותך." style="border: 1.5px solid #B9BAB6; border-radius: 12px; padding: 10px 12px; font-size: 15px; font-family: inherit; color: #2B2E33; background: #FBFBFA; resize: none; line-height: 1.55"></textarea>
+<button onClick="{{gift.make}}" style="min-height: 50px; border: 0; border-radius: 14px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">לארוז את החבילה</button>
+</section>
+<sc-if value="{{gift.hasLink}}" hint-placeholder-val="{{ false }}">
+<section class="pop" style="background: #2B2E33; color: #E4E4E1; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; font-size: 16px">החבילה ארוזה. זה הקישור:</div>
+<input readonly="readonly" aria-label="קישור לחבילה" value="{{gift.link}}" dir="ltr" style="height: 44px; border: 0; border-radius: 10px; padding: 0 10px; font-size: 13px; font-family: inherit; color: #2B2E33; background: #F5F5F3">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{gift.share}}" style="min-height: 48px; border: 0; border-radius: 12px; background: #D9C8A0; color: #2B2E33; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">לשלוח</button>
+<button onClick="{{gift.copy}}" style="min-height: 48px; border: 1.5px solid #D9C8A0; border-radius: 12px; background: transparent; color: #D9C8A0; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">להעתיק</button>
+</div>
+<div style="font-size: 13px; color: #CBCED3">החבילה נמצאת בתוך הקישור עצמו ולא נשמרת בשום שרת. תמונות לא נכנסות לחבילה.</div>
+</section>
+</sc-if>
+</div>
+</sc-if>
+
+<!-- ================= BACKUP ================= -->
+<sc-if value="{{is.backup}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
+<div style="font-size: 13px; font-weight: 700; color: #7A3A44">גיבוי</div>
+<h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">שמירת הכול בצד</h2>
+</header>
+<div style="font-size: 15px; line-height: 1.55">כל מה שבאפליקציה נשמר רק בטלפון הזה. אם מוחקים את נתוני הדפדפן או מחליפים טלפון, הכול נעלם. כדאי לשמור עותק מדי פעם.</div>
+<div style="font-size: 14px; color: #555960">כרגע שמורים: {{bk.summary}}</div>
+<button onClick="{{bk.save}}" style="min-height: 52px; border: 0; border-radius: 14px; background: #2B2E33; color: #F5F5F3; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">לשמור קובץ גיבוי</button>
+<button onClick="{{bk.copy}}" style="min-height: 48px; border: 1.5px solid #2B2E33; border-radius: 14px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">להעתיק את הגיבוי כטקסט</button>
+<label style="position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 14px; background: #D5D5D1; font-size: 15px; font-weight: 700; cursor: pointer">לשחזר מקובץ גיבוי<input type="file" accept="application/json,.json,text/plain" onChange="{{bk.onFile}}" style="position: absolute; inset: 0; opacity: 0; cursor: pointer"></label>
+<sc-if value="{{bk.hasPending}}" hint-placeholder-val="{{ false }}">
+<section class="pop" role="alertdialog" aria-label="אישור שחזור" style="background: #F5F5F3; border: 2px solid #7A3A44; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; line-height: 1.55">{{bk.pendingText}}</div>
+<div style="font-size: 14px; font-weight: 700; color: #7A3A44">השחזור יחליף את מה ששמור עכשיו באפליקציה.</div>
+<div style="display: flex; gap: 8px"><button onClick="{{bk.apply}}" style="flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">לשחזר</button><button onClick="{{bk.cancel}}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; border: 1.5px solid #2B2E33; background: transparent; color: #2B2E33">ביטול</button></div>
+</section>
+</sc-if>
+</div>
+</sc-if>
+
 <!-- ================= HARD DAY ================= -->
 <sc-if value="{{is.hard}}" hint-placeholder-val="{{ false }}">
 <div class="pop" style="display: flex; flex-direction: column; gap: 12px">
@@ -607,11 +701,35 @@ button:active{transform:scale(.97)}
 <div style="display: flex; gap: 8px; margin-top: 4px">
 <button onClick="{{modalAgain}}" style="flex: 1; height: 50px; border: 0; border-radius: 14px; background: #2B2E33; color: #F5F5F3; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{modal.again}}</button>
 <sc-if value="{{modal.canSave}}" hint-placeholder-val="{{ true }}"><button onClick="{{modalSave}}" style="height: 50px; padding: 0 16px; border: 2px solid #2B2E33; border-radius: 14px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{modal.saveLabel}}</button></sc-if>
+<button onClick="{{shareModal}}" aria-label="לשתף את החלון הזה כתמונה" style="height: 50px; padding: 0 16px; border: 2px solid #2B2E33; border-radius: 14px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">לשתף</button>
 </div>
 </section>
 </div>
 </sc-if>
 
+<sc-if value="{{hasShare}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 40; background: rgba(43,46,51,.7); display: flex; align-items: center; justify-content: center; padding: 16px">
+<section class="pop" role="dialog" aria-modal="true" aria-label="תמונה לשיתוף" style="width: 100%; max-width: 420px; max-height: 92%; overflow-y: auto; background: #E4E4E1; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<img src="{{shareImg}}" alt="כרטיס לשיתוף בעיצוב האפליקציה" style="width: 100%; border-radius: 8px; display: block">
+<div style="font-size: 13px; color: #555960; text-align: center">אפשר גם ללחוץ לחיצה ארוכה על התמונה ולשמור אותה.</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{shareNow}}" style="min-height: 50px; border: 0; border-radius: 14px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">לשלוח</button>
+<button onClick="{{closeShare}}" style="min-height: 50px; border: 1.5px solid #2B2E33; border-radius: 14px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">סגירה</button>
+</div>
+</section>
+</div>
+</sc-if>
+<sc-if value="{{inc.has}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 35; background: rgba(43,46,51,.6); display: flex; align-items: flex-end">
+<section class="pop" role="dialog" aria-modal="true" aria-label="חבילת תקווה" style="width: 100%; max-height: 88%; overflow-y: auto; box-sizing: border-box; background: #E4E4E1; border-radius: 26px 26px 0 0; padding: 22px 20px 26px; display: flex; flex-direction: column; gap: 12px">
+<div class="stamp" aria-hidden="true" style="align-self: center; width: 84px; height: 84px; border: 2.5px solid #7A3A44; border-radius: 50%; color: #7A3A44; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; font-weight: 800; line-height: 1.2; box-shadow: inset 0 0 0 3px #E4E4E1, inset 0 0 0 4.5px #7A3A44">משלוח<br>מיוחד</div>
+<h2 style="margin: 0; font-family: 'Bellefair', serif; font-size: 28px; font-weight: 400; text-align: center">קיבלת חבילת תקווה{{inc.fromText}}</h2>
+<sc-for list="{{inc.items}}" as="g" hint-placeholder-count="3"><div style="background: #F5F5F3; border-radius: 14px; padding: 12px 14px; font-family: 'Bellefair', serif; font-size: 19px; line-height: 1.45">{{g.t}}</div></sc-for>
+<button onClick="{{inc.save}}" style="min-height: 52px; border: 0; border-radius: 14px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">לשמור בארכיון הימים הטובים</button>
+<button onClick="{{inc.later}}" style="min-height: 44px; border: 0; background: transparent; color: #2B2E33; font-family: inherit; font-size: 14px; text-decoration: underline; cursor: pointer">לא עכשיו</button>
+</section>
+</div>
+</sc-if>
 </div>
 </template>
 <script>
@@ -801,7 +919,7 @@ var TABS = [
   { id: 'expect', label: 'מחכה לי', d: 'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9' },
   { id: 'why', label: 'הלמה', d: 'M12 3l2.2 5.6L20 9.3l-4.5 3.9L17 19l-5-3.1L7 19l1.5-5.8L4 9.3l5.8-.7z' },
   { id: 'more', label: 'משרדים', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }];
-var SUBS = { radio: 1, committee: 1, archive: 1, letters: 1, places: 1, hard: 1 };
+var SUBS = { radio: 1, committee: 1, archive: 1, letters: 1, places: 1, hard: 1, gift: 1, backup: 1 };
 
 function seed() {
   var now = Date.now();
@@ -825,10 +943,10 @@ function seed() {
       { id: 14, name: 'הזוהר הצפוני', why: 'טרומסו, נורווגיה. בחורף. עם תרמוס.' },
       { id: 15, name: 'שוק בפלרמו', why: 'לאכול משהו שאין לי מושג מה הוא.' },
       { id: 16, name: 'קיוטו', why: 'באביב, כשהדובדבנים פורחים.' }],
-    textSize: 's', favs: [], mine: [], points: 0, days: [], early: false, birthday: '', added: 0, memAdded: 0, wrote: 0, nextId: 100
+    textSize: 's', openedDay: '', dailyDone: '', nightMode: 'auto', favs: [], mine: [], points: 0, days: [], early: false, birthday: '', added: 0, memAdded: 0, wrote: 0, nextId: 100
   };
 }
-var PERSIST = ['textSize', 'items', 'memories', 'letters', 'places', 'favs', 'mine', 'points', 'days', 'early', 'birthday', 'added', 'memAdded', 'wrote', 'nextId'];
+var PERSIST = ['textSize', 'openedDay', 'dailyDone', 'nightMode', 'items', 'memories', 'letters', 'places', 'favs', 'mine', 'points', 'days', 'early', 'birthday', 'added', 'memAdded', 'wrote', 'nextId'];
 function load() { try { var s = window.localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 function readImg(file, cb) {
   if (!file) return;
@@ -850,6 +968,50 @@ function nextBday(b) {
   if (d.getTime() <= t.getTime()) d = new Date(t.getFullYear() + 1, +p[1] - 1, +p[2]); return d.getTime();
 }
 
+var SITE = 'https://hagar1350.github.io/od-lo-avda/';
+function greetFor(hr) { return hr >= 5 && hr < 12 ? 'בוקר טוב. השמש זרחה במזרח, כמתוכנן, בלי שום עזרה מאיתנו.' : hr >= 12 && hr < 17 ? 'צהריים טובים. זה הזמן המושלם לאכול משהו ולהעמיד פנים שזו הפסקה מתוכננת.' : hr >= 17 && hr < 21 ? 'ערב טוב. היום כמעט מאחורינו, וזה כבר הישג.' : 'הלילה צפוי להיות מעט ארוך, אך מחר תזרח השמש במזרח כרגיל.'; }
+function songUrl(song) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.t + ' ' + song.cr.replace(/מילים|לחן|ולחן|ביצוע|:|·/g, ' ')); }
+function dayIdx(n, salt) { var t = today0(); var h = (t.getFullYear() * 372 + t.getMonth() * 31 + t.getDate()) * 7919 + salt * 104729; h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = (h ^ (h >>> 13)) >>> 0; return h % n; }
+function pack(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unpack(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; return JSON.parse(decodeURIComponent(escape(atob(t)))); }
+function streakOf(days) {
+  var set = {}; days.forEach(function (d) { set[d] = 1; });
+  var d = today0(), n = 0, forgiven = 0, gap = 0;
+  for (var i = 0; i < 800; i++) { var k = iso(d); if (set[k]) { if (gap === 1) forgiven++; gap = 0; n++; } else if (i > 0) { gap++; if (gap > 1) break; } d.setDate(d.getDate() - 1); }
+  var cal = [], t0 = today0();
+  for (var j = 13; j >= 0; j--) {
+    var c = new Date(t0); c.setDate(c.getDate() - j); var key = iso(c), on = !!set[key];
+    var b = new Date(c); b.setDate(b.getDate() - 1); var a = new Date(c); a.setDate(a.getDate() + 1);
+    var fg = !on && j > 0 && set[iso(b)] && set[iso(a)];
+    cal.push({ day: c.getDate(), mark: on ? '✓' : fg ? 'חופשה' : '', aria: c.getDate() + ' בחודש: ' + (on ? 'נכנסת' : fg ? 'חופשה מאושרת' : 'אין רישום'), bg: on ? '#2B2E33' : 'transparent', fg: on ? '#D9C8A0' : fg ? '#7A3A44' : '#555960', bd: on ? '#2B2E33' : fg ? '#7A3A44' : '#B9BAB6', bs: fg ? 'dashed' : 'solid' });
+  }
+  var note = n <= 1 ? 'היום הראשון ברצף. כל רצף מתחיל ככה.' : 'יום אחד שפספסת לא שובר את הרצף. הוועדה מאשרת חופשה.' + (forgiven ? ' (נוצלו ' + forgiven + ' ימי חופשה.)' : '');
+  return { n: n, note: note, cal: cal, label: n === 1 ? 'יום אחד' : n + ' ימים', unit: n === 1 ? 'יום של תקווה ברצף' : 'ימים של תקווה ברצף' };
+}
+function wrapLines(x, text, maxW) { var out = []; String(text).split('\n').forEach(function (par) { var line = ''; par.split(' ').forEach(function (w) { var t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }); out.push(line); }); return out; }
+function makeCard(o, cb) {
+  var go = function () {
+    var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+    x.fillStyle = '#E4E4E1'; x.fillRect(0, 0, W, H); x.direction = 'rtl';
+    x.strokeStyle = '#2B2E33'; x.lineWidth = 3; x.strokeRect(50, 50, W - 100, H - 100); x.lineWidth = 1.5; x.strokeRect(62, 62, W - 124, H - 124);
+    x.textAlign = 'center'; x.fillStyle = '#2B2E33'; x.font = '68px Bellefair, serif'; x.fillText('עוד לא אבדה תקוותנו', W / 2, 175);
+    x.font = '700 30px Assistant, sans-serif'; x.fillStyle = '#7A3A44'; x.fillText(o.kicker || 'מרכז ארצי לתחזוקת התקווה', W / 2, 232);
+    x.fillStyle = '#2B2E33'; x.fillRect(140, 268, W - 280, 4); x.fillRect(140, 280, W - 280, 2);
+    var len = String(o.text).length, size = len > 220 ? 40 : len > 140 ? 48 : len > 70 ? 58 : 70;
+    x.font = size + 'px Bellefair, serif'; x.textAlign = 'right'; x.fillStyle = '#2B2E33';
+    var lines = wrapLines(x, o.text, W - 280), lh = size * 1.38, y = Math.max(380, 360 + (620 - lines.length * lh) / 2);
+    lines.forEach(function (l) { x.fillText(l, W - 140, y); y += lh; });
+    if (o.credit) { x.font = '500 30px Assistant, sans-serif'; x.fillStyle = '#555960'; y += 10; wrapLines(x, '— ' + o.credit, W - 280).forEach(function (l) { x.fillText(l, W - 140, y); y += 42; }); }
+    x.save(); x.translate(240, H - 270); x.rotate(-0.24); x.strokeStyle = '#7A3A44'; x.fillStyle = '#7A3A44'; x.textAlign = 'center';
+    if (o.stamp) { x.lineWidth = 7; x.strokeRect(-150, -66, 300, 132); x.lineWidth = 2.5; x.strokeRect(-138, -54, 276, 108); x.font = '84px Bellefair, serif'; x.fillText(o.stamp, 0, 28); }
+    else { x.lineWidth = 6; x.beginPath(); x.arc(0, 0, 108, 0, Math.PI * 2); x.stroke(); x.lineWidth = 2.5; x.beginPath(); x.arc(0, 0, 92, 0, Math.PI * 2); x.stroke(); x.font = '800 25px Assistant, sans-serif'; x.fillText('אושר ע״י', 0, -24); x.fillText('ועדת', 0, 10); x.fillText('התקווה', 0, 44); }
+    x.restore();
+    x.direction = 'ltr'; x.textAlign = 'center'; x.font = '600 28px Assistant, sans-serif'; x.fillStyle = '#555960'; x.fillText('hagar1350.github.io/od-lo-avda', W / 2, H - 100);
+    cb(c.toDataURL('image/png'));
+  };
+  try { Promise.all([document.fonts.load('68px Bellefair'), document.fonts.load('700 30px Assistant')]).then(go, go); } catch (e) { go(); }
+}
+function dataToFile(url, name) { var p = url.split(','), bin = atob(p[1]), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new File([u], name, { type: 'image/png' }); }
 function achList(s) {
   return [
       ['שרדתי עוד יום', 'נכנסת לאפליקציה. זה נחשב.', s.days.length >= 1],
@@ -894,7 +1056,7 @@ class Component extends DCLogic {
       rcat: 'all', reason: null, rno: 1, myDraft: '',
       qcat: 'all', wq: 0, style: 'zion',
       showForm: false, editId: null, fName: '', fDate: '', fCat: 'small', fDesc: '', fImg: '', fErr: '',
-      modal: null, toast: '', mood: null,
+      modal: null, toast: '', mood: null, speaking: false, shareImg: '', gFrom: '', gText: '', gLink: '', incoming: null, pendingImport: null,
       mission: rnd(MISSIONS.length), sc: rnd(SCRATCH.length), taps: 0,
       radio: { song: rnd(SONGS.length), q: rnd(Q.length), f: rnd(PROPHECIES.length), a: rnd(ANNOUNCE.length) },
       memIdx: 0, memType: 'רגע טוב', memDraft: '', memImg: '',
@@ -903,6 +1065,7 @@ class Component extends DCLogic {
     });
     this.state.reason = this.pickReason('all', null);
     this.state.memIdx = rnd(this.state.memories.length);
+    try { var hs = window.location.hash; if (hs.indexOf('#gift=') === 0) { var g = unpack(hs.slice(6)); if (g && g.l && g.l.length) this.state.incoming = { from: String(g.f || '').slice(0, 40), items: g.l.slice(0, 15).map(function (x) { return String(x).slice(0, 400); }) }; window.history.replaceState(null, '', window.location.pathname + window.location.search); } } catch (e) {}
   }
   componentDidMount() { this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000); this.persist(); }
   componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.tt); }
@@ -918,6 +1081,20 @@ class Component extends DCLogic {
     var all = REASONS.concat(mine);
     return c === 'all' ? all : all.filter(function (r) { return r.c === c; });
   }
+  speak() {
+    var ss = window.speechSynthesis, self = this;
+    if (!ss || typeof SpeechSynthesisUtterance === 'undefined') { this.say('המכשיר הזה לא יודע לדבר. הוועדה מתנצלת.'); return; }
+    if (this.state.speaking) { ss.cancel(); this.setState({ speaking: false }); return; }
+    var r = this.state.radio, now = new Date(), song = SONGS[r.song];
+    var txt = 'כאן קול התקווה. השעה ' + now.getHours() + ' ו' + now.getMinutes() + ' דקות. ' + greetFor(now.getHours()) + ' הודעה לציבור: ' + ANNOUNCE[r.a] + ' והתחזית: ' + PROPHECIES[r.f] + ' ועכשיו, השיר: ' + song.t + '. ' + song.cr.replace(/·/g, ',') + '.';
+    var u = new SpeechSynthesisUtterance(txt); u.lang = 'he-IL'; u.rate = 0.95;
+    var vs = ss.getVoices(), v = vs.filter(function (x) { return /^(he|iw)/i.test(x.lang); })[0]; if (v) u.voice = v;
+    u.onend = u.onerror = function () { self.setState({ speaking: false }); };
+    ss.cancel(); ss.speak(u); this.setState({ speaking: true });
+    if (vs.length && !v) this.say('לא נמצא במכשיר קול בעברית. אפשר להוסיף אחד בהגדרות הנגישות של הטלפון.');
+  }
+  shareCard(o) { var self = this; makeCard(o, function (url) { self.setState({ shareImg: url }); }); }
+  backupJson() { var s = this.state, d = {}; PERSIST.forEach(function (k) { d[k] = s[k]; }); return JSON.stringify({ app: 'od-lo-avda', v: 1, at: Date.now(), data: d }); }
   despairModal() { var n = this.state.items.filter(function (i) { return !i.date || dd(i.date) >= 0; }).length; var cur = this.state.modal && this.state.modal.text; var t; do { t = DESPAIR[Math.floor(Math.random() * DESPAIR.length)].replace('N', n); } while (t === cur && DESPAIR.length > 1); this.setState({ modal: { kind: 'despair', text: t } }); }
   pickReason(c, cur) {
     var p = this.pool(c); if (!p.length) return { c: 'mine', t: 'עוד אין כאן סיבות משלך. הוסיפי אחת למטה, הוועדה מחכה.' };
@@ -987,7 +1164,8 @@ class Component extends DCLogic {
     var wq = Object.assign(qv(wqq), { pos: (wqi + 1) + ' מתוך ' + qp.length, saveLabel: s.favs.indexOf(wqq.t) !== -1 ? 'נשמר' : 'לשמור' });
     // radio
     var hr = new Date(now).getHours();
-    var greet = hr >= 5 && hr < 12 ? 'בוקר טוב. השמש זרחה במזרח, כמתוכנן, בלי שום עזרה מאיתנו.' : hr >= 12 && hr < 17 ? 'צהריים טובים. זה הזמן המושלם לאכול משהו ולהעמיד פנים שזו הפסקה מתוכננת.' : hr >= 17 && hr < 21 ? 'ערב טוב. היום כמעט מאחורינו, וזה כבר הישג.' : 'הלילה צפוי להיות מעט ארוך, אך מחר תזרח השמש במזרח כרגיל.';
+    var night = s.nightMode === 'night' || (s.nightMode === 'auto' && (hr >= 20 || hr < 6));
+    var greet = greetFor(hr);
     var song = SONGS[s.radio.song], rq = Q[s.radio.q];
     var radio = {
       time: pad(hr) + ':' + pad(new Date(now).getMinutes()), greet: greet, dial: 12 + (s.radio.song * 6) % 76,
@@ -1065,14 +1243,16 @@ class Component extends DCLogic {
       modal.hasNote = !!modal.note;
     }
     var tabOf = SUBS[s.screen] ? 'more' : (s.screen === 'words' ? 'why' : s.screen);
-    var is = {}; ['home', 'expect', 'why', 'words', 'more', 'radio', 'committee', 'archive', 'letters', 'places', 'hard'].forEach(function (k) { is[k] = s.screen === k; });
+    var is = {}; ['home', 'expect', 'why', 'words', 'more', 'radio', 'committee', 'archive', 'letters', 'places', 'hard', 'gift', 'backup'].forEach(function (k) { is[k] = s.screen === k; });
     var TILES = [
       ['radio', 'שידור חי', 'קול התקווה', 'שיר, שורה, תחזית והודעה לציבור.', INK, PAPER],
       ['committee', 'משחקון', 'ועדת התקווה', 'משימות קטנות, נקודות ואותות.', RED, PAPER],
       ['archive', 'זיכרונות', 'ארכיון הימים הטובים', 'הוכחות שהחיים דווקא בסדר.', '#D9C8A0', INK],
       ['letters', 'דואר עתידי', 'מכתבים לעצמי', 'לפתוח בעוד חודש, שנה או ביום ההולדת.', '#B4BCC5', INK],
       ['places', 'דרכון', 'עוד לא הייתי שם', 'מקומות שמחכים לך בעולם.', '#4A6658', PAPER],
-      ['hard', 'מוקד חירום', 'יום קשה', 'בדיקת מערכות עדינה, ועזרה אמיתית.', '#D5D5D1', INK]];
+      ['hard', 'מוקד חירום', 'יום קשה', 'בדיקת מערכות עדינה, ועזרה אמיתית.', '#D5D5D1', INK],
+      ['gift', 'משלוחים', 'חבילת תקווה לחברה', 'סיבות וזיכרונות בקישור אחד.', '#5E5470', PAPER],
+      ['backup', 'כספת', 'גיבוי', 'שמירת הכול בצד, ליתר ביטחון.', PAPER, INK]];
 
     return {
       is: is, sub: !!SUBS[s.screen],
@@ -1085,6 +1265,51 @@ class Component extends DCLogic {
         else if (a === 'add') self.setState({ screen: 'expect', showForm: true, editId: null, fName: '', fDate: '', fCat: 'small', fDesc: '', fImg: '', fErr: '' });
         else self.go(a); } },
       despair: function () { self.despairModal(); },
+      rootClass: night ? 'night' : '', isNight: night,
+      modes: [['auto', 'אוטומטי'], ['day', 'יום'], ['night', 'לילה']].map(function (z) { var on = s.nightMode === z[0]; return { label: z[1], sel: on ? 'true' : 'false', bg: on ? INK : 'transparent', fg: on ? PAPER : INK, pick: function () { self.setState({ nightMode: z[0] }); } }; }),
+      speak: function () { self.speak(); }, speakingAttr: s.speaking ? 'true' : 'false', speakLabel: s.speaking ? 'לעצור את השידור' : 'להשמיע את השידור בקול',
+      goCommittee: function () { self.go('committee'); },
+      streak: streakOf(s.days),
+      daily: (function () { var td = iso(today0()), open = s.openedDay === td, done = s.dailyDone === td, sg = SONGS[dayIdx(SONGS.length, 3)];
+        return { isOpen: open, closed: !open, isDone: done, notDone: !done, reason: REASONS[dayIdx(REASONS.length, 1)].t, mission: MISSIONS[dayIdx(MISSIONS.length, 2)], song: { t: sg.t, cr: sg.cr, url: songUrl(sg) },
+          open: function () { self.setState({ openedDay: td, points: self.state.points + 5 }); self.say('המעטפה נפתחה. +5 נקודות תקווה.'); },
+          done: function () { self.setState({ dailyDone: td, points: self.state.points + 10 }); self.say('+10 נקודות. הוועדה רשמה בפרוטוקול.'); } }; })(),
+      hasShare: !!s.shareImg, shareImg: s.shareImg,
+      closeShare: function () { self.setState({ shareImg: '' }); },
+      shareNow: function () {
+        var f; try { f = dataToFile(self.state.shareImg, 'od-lo-avda.png'); } catch (e) {}
+        if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: 'עוד לא אבדה תקוותנו · ' + SITE }).catch(function () {}); }
+        else self.say('לחצי לחיצה ארוכה על התמונה כדי לשמור או לשלוח אותה.');
+      },
+      shareModal: function () { var mm = self.state.modal; if (!mm) return;
+        if (mm.kind === 'reason') self.shareCard({ kicker: 'סיבה להמשיך · אושרה ע״י הוועדה', text: mm.r.t });
+        else if (mm.kind === 'despair') self.shareCard({ kicker: 'טופס 17 · בקשה להתייאש', text: 'הבקשה נדחתה.\n' + mm.text, stamp: 'נדחה' });
+        else if (mm.kind === 'speech') self.shareCard({ kicker: mm.title, text: mm.text, credit: 'טקסט מקורי של ועדת התקווה' });
+        else self.shareCard({ kicker: 'תחזית לעתיד', text: mm.text }); },
+      shareReason: function () { self.shareCard({ kicker: 'סיבה לחיות · אושרה ע״י הוועדה', text: self.state.reason.t }); },
+      shareQuote: function () { self.shareCard({ kicker: 'מילים שעוד מחזיקות אותנו', text: wqq.t, credit: wqq.who + ', ' + wqq.src + (wqq.k !== 'מקור' ? ' (' + wqq.k + ')' : '') }); },
+      shareHomeQuote: function () { var q = Q[self.state.hq]; self.shareCard({ kicker: 'הוועדה הספרותית ממליצה', text: q.t, credit: q.who + ', ' + q.src + (q.k !== 'מקור' ? ' (' + q.k + ')' : '') }); },
+      gift: { from: s.gFrom, text: s.gText, link: s.gLink, hasLink: !!s.gLink,
+        onFrom: function (e) { self.setState({ gFrom: e.target.value, gLink: '' }); }, onText: function (e) { self.setState({ gText: e.target.value, gLink: '' }); },
+        make: function () { var l = self.state.gText.split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 15); if (!l.length) { self.say('חבילה ריקה זה עצוב. כתבי לפחות שורה אחת.'); return; } self.setState({ gLink: SITE + '#gift=' + pack({ f: self.state.gFrom.trim(), l: l }) }); self.say('החבילה ארוזה ומוכנה למשלוח.'); },
+        copy: function () { var t = self.state.gLink; try { navigator.clipboard.writeText(t).then(function () { self.say('הקישור הועתק.'); }, function () { self.say('לא הצלחתי להעתיק. אפשר לסמן את הקישור ולהעתיק ידנית.'); }); } catch (e) { self.say('לא הצלחתי להעתיק. אפשר לסמן את הקישור ולהעתיק ידנית.'); } },
+        share: function () { var t = self.state.gLink; if (navigator.share) navigator.share({ title: 'חבילת תקווה', text: 'הכנתי לך חבילת תקווה:', url: t }).catch(function () {}); else self.say('אפשר להעתיק את הקישור ולשלוח אותו.'); } },
+      inc: s.incoming ? { has: true, fromText: s.incoming.from ? ' מ' + s.incoming.from : '', items: s.incoming.items.map(function (t) { return { t: t }; }),
+        save: function () { var st = self.state, from = st.incoming.from, id = st.nextId; var add = st.incoming.items.map(function (t, k) { return { id: id + k, type: from ? 'מתנה מ' + from : 'חבילת תקווה', text: t, img: '', t: Date.now() }; });
+          self.setState({ memories: add.concat(st.memories), nextId: id + add.length, incoming: null, memIdx: 0 }); self.say('נשמר בארכיון. מישהי חושבת עלייך.'); },
+        later: function () { self.setState({ incoming: null }); } } : { has: false },
+      bk: { summary: s.items.length + ' ציפיות, ' + s.memories.length + ' זיכרונות, ' + s.letters.length + ' מכתבים, ' + s.favs.length + ' מועדפים',
+        save: function () { var j = self.backupJson(), name = 'od-lo-avda-' + iso(today0()) + '.json', f;
+          try { f = new File([j], name, { type: 'application/json' }); } catch (e) {}
+          if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).then(function () { self.say('הגיבוי נשמר.'); }, function () {}); return; }
+          try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([j], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); self.say('קובץ הגיבוי ירד למכשיר.'); } catch (e) { self.say('לא הצלחתי לשמור קובץ. נסי להעתיק כטקסט.'); } },
+        copy: function () { try { navigator.clipboard.writeText(self.backupJson()).then(function () { self.say('הגיבוי הועתק. כדאי להדביק אותו בפתק או במייל לעצמך.'); }, function () { self.say('לא הצלחתי להעתיק.'); }); } catch (e) { self.say('לא הצלחתי להעתיק.'); } },
+        onFile: function (e) { var file = e.target.files && e.target.files[0]; if (!file) return; var r = new FileReader();
+          r.onload = function () { try { var o = JSON.parse(r.result); if (!o || o.app !== 'od-lo-avda' || !o.data) throw 0; self.setState({ pendingImport: o }); } catch (x) { self.say('הקובץ הזה לא נראה כמו גיבוי של האפליקציה.'); } }; r.readAsText(file); e.target.value = ''; },
+        hasPending: !!s.pendingImport,
+        pendingText: s.pendingImport ? 'נמצא גיבוי מ־' + fmt(s.pendingImport.at) + ' עם ' + ((s.pendingImport.data.items || []).length) + ' ציפיות, ' + ((s.pendingImport.data.memories || []).length) + ' זיכרונות ו־' + ((s.pendingImport.data.letters || []).length) + ' מכתבים.' : '',
+        apply: function () { var d = self.state.pendingImport.data, up = { pendingImport: null }; PERSIST.forEach(function (k) { if (d[k] !== undefined) up[k] = d[k]; }); self.setState(up); self.say('השחזור הושלם. הכול חזר למקום.'); },
+        cancel: function () { self.setState({ pendingImport: null }); } },
       confetti: [5, 14, 22, 31, 40, 48, 57, 64, 72, 80, 88, 95, 10, 60].map(function (x, k) { return { x: x, c: CONF[k % 4], d: (k * 0.19).toFixed(2) }; }),
       goMore: function () { self.go('more'); }, goExpect: function () { self.go('expect'); }, goWhy: function () { self.go('why'); }, goRadio: function () { self.go('radio'); },
       tabs: TABS.map(function (t) { var on = tabOf === t.id; return { label: t.label, d: t.d, bg: on ? INK : 'transparent', fg: on ? '#D9C8A0' : '#555960', go: function () { self.go(t.id); } }; }),
@@ -1142,7 +1367,7 @@ class Component extends DCLogic {
   }
 }
 
-const OK=['home','expect','why','words','more','radio','committee','archive','letters','places','hard'];
+const OK=['home','expect','why','words','more','radio','committee','archive','letters','places','hard','gift','backup'];
 const h=location.hash.slice(1);
 comp=new Component({startScreen:OK.indexOf(h)>-1?h:'home'});
 render();if(comp.componentDidMount)comp.componentDidMount();
