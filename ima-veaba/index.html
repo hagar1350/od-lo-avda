@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>אמא ואבא – עמוד מעריצים</title>
-<meta name="claude:search" content="עמוד מעריצים פרטי ולא רשמי בעברית לנעמה לזימי וליאיר גולן, בכינוי החיבה 'אמא ואבא'. יש בו ניווט כמו באפליקציה, ספירה לאחור לימי הולדת, חידון, כרטיס חבר מועדון, ציר זמן, כרטיסי רקע וקיר פתקים אישי, משחק זיכרון, עובדה יומית וכפתור שיתוף. העיצוב בצבעים חמים של אדום-עגבנייה וצהוב, עם איורים מצוירים, לבבות מרחפים ומסגרות שאפשר להעלות אליהן תמונות.">
+<title>אמא ואבא של המדינה</title>
+<meta name="claude:search" content="עמוד מעריצים פרטי ולא רשמי בעברית לנעמה לזימי וליאיר גולן, בכינוי החיבה 'אמא ואבא'. יש בו ניווט כמו באפליקציה, ספירה לאחור לימי הולדת, חידון, כרטיס חבר מועדון, ציר זמן, כרטיסי רקע וקיר פתקים אישי, מרכז משחקים (זיכרון, אמא או אבא, ציר זמן ותפיסת לבבות), עובדה יומית וכפתור שיתוף. העיצוב בצבעים חמים של אדום-עגבנייה וצהוב, עם איורים מצוירים, לבבות מרחפים ומסגרות שאפשר להעלות אליהן תמונות.">
 <meta name="theme-color" content="#e2412b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="אמא ואבא">
+<meta name="apple-mobile-web-app-title" content="אמא ואבא של המדינה">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23e2412b'/%3E%3Cpath d='M24 38S9 29 9 19a7.5 7.5 0 0 1 15-2.5A7.5 7.5 0 0 1 39 19c0 10-15 19-15 19z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -51,6 +51,8 @@ button,input,textarea,select{font:inherit}
 .hero{background:var(--red);color:#fff;padding:40px 0 56px;position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;position:relative;z-index:1}
 .hero h1{font-size:clamp(48px,9vw,92px)}
+.emb{width:.62em;height:.62em;vertical-align:.08em;margin-inline-end:.18em}
+.h1s{font-size:.5em;color:var(--sun)}
 .hero p{font-size:18px;max-width:34ch;margin:14px 0 0;opacity:.95}
 .tag{display:inline-block;background:var(--sun);color:#2a1714;border-radius:999px;padding:4px 14px;font-weight:500;font-size:14px;margin-bottom:14px}
 .greet{margin-top:18px;font-weight:500;background:rgba(255,255,255,.16);display:inline-block;padding:8px 14px;border-radius:12px}
@@ -78,7 +80,7 @@ button,input,textarea,select{font:inherit}
   <div class="wrap">
     <div>
       <span class="tag">עמוד מעריצים פרטי · לא רשמי</span>
-      <h1>אמא ואבא</h1>
+      <h1><svg class="emb" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><path d="M24 39S10 30.5 10 20.5a7 7 0 0 1 14-2.3 7 7 0 0 1 14 2.3C38 30.5 24 39 24 39z" fill="#e2412b"/><path d="M24 14.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z" fill="#ffc93c"/></svg>אמא ואבא<br><span class="h1s">של המדינה</span></h1>
       <p>נעמה לזימי ויאיר גולן, במקום אחד. כל מה שאני אוהב לדעת עליהם, עם חידון, מועדון וקיר פתקים משלי.</p>
       <div class="greet" id="greet"></div>
       <div class="hact"><button class="share" id="share">שיתוף האפליקציה</button><span id="smsg" aria-live="polite"></span></div>
@@ -221,13 +223,62 @@ button,input,textarea,select{font:inherit}
 .mc.done{outline:3px solid #2f9e5b}
 .mstat{display:flex;gap:16px;align-items:center;margin-top:16px;flex-wrap:wrap;font-weight:500}
 .mem .btn{background:#2a1714}
+.gtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.gtabs button{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid #2a1714;background:transparent;color:#2a1714;font-weight:700;cursor:pointer}
+.gtabs button[aria-selected=true]{background:#2a1714;color:var(--sun)}
+.gsub{margin:0 0 14px;color:#5a3a2a}
+.gcard{background:#fff;border-radius:22px;padding:24px;max-width:560px;box-shadow:0 10px 24px rgba(80,40,0,.15)}
+.wq{font-size:20px;font-weight:700;min-height:3.4em;display:flex;align-items:center}
+.wbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.wb{min-height:64px;border:0;border-radius:16px;font-family:"Secular One";font-size:26px;color:#fff;cursor:pointer;transition:transform .1s}
+.wb:active{transform:scale(.96)}.wb.mom{background:var(--red)}.wb.dad{background:#3d6a9c}
+.wfb{min-height:1.6em;margin-top:10px;font-weight:500}
+.olist{display:grid;gap:10px;max-width:560px}
+.ob{min-height:56px;text-align:start;padding:10px 16px;border-radius:14px;border:0;background:#fff;color:#2a1714;font-size:16px;cursor:pointer;display:flex;gap:12px;align-items:center;box-shadow:0 4px 10px rgba(80,40,0,.1)}
+.ob i{font-style:normal;width:32px;height:32px;flex:none;border-radius:50%;background:#f3e3cf;display:grid;place-items:center;font-weight:700}
+.ob.ok{background:#2f9e5b;color:#fff}.ob.ok i{background:#fff;color:#2f9e5b}
+.ob.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cwrap{position:relative;max-width:600px;border-radius:20px;overflow:hidden;box-shadow:0 10px 24px rgba(80,40,0,.2);touch-action:none}
+#cv2{display:block;width:100%;height:auto;background:#cfe6ff}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(42,23,20,.72);color:#fff;text-align:center;padding:16px}
+.cover b{font-family:"Secular One";font-size:36px}
+.cover .btn{background:var(--red)}
+
 </style>
 <section class="mem" id="game">
   <div class="wrap">
-    <h2>משחק הזיכרון של המשפחה</h2>
-    <p class="lead">מוצאים את כל הזוגות בכמה שפחות מהלכים.</p>
-    <div class="mgrid" id="mgrid"></div>
-    <div class="mstat"><span id="mmoves">מהלכים: 0</span><span id="mbest"></span><button class="btn" id="mre">משחק חדש</button></div>
+    <h2>מרכז המשחקים</h2>
+    <p class="lead">ארבעה משחקונים, ולכל אחד שיא משלו.</p>
+    <div class="gtabs" role="tablist">
+      <button role="tab" data-g="g-mem" aria-selected="true">זיכרון</button>
+      <button role="tab" data-g="g-who" aria-selected="false">אמא או אבא?</button>
+      <button role="tab" data-g="g-ord" aria-selected="false">ציר הזמן</button>
+      <button role="tab" data-g="g-catch" aria-selected="false">תופסים לבבות</button>
+    </div>
+    <div class="gpane" id="g-mem">
+      <p class="gsub">מוצאים את כל הזוגות בכמה שפחות מהלכים.</p>
+      <div class="mgrid" id="mgrid"></div>
+      <div class="mstat"><span id="mmoves">מהלכים: 0</span><span id="mbest"></span><button class="btn" id="mre">משחק חדש</button></div>
+    </div>
+    <div class="gpane" id="g-who" hidden>
+      <p class="gsub">על מי העובדה? 10 עובדות, כמה שיותר מהר.</p>
+      <div class="gcard"><div class="wq" id="wq"></div>
+        <div class="wbtns"><button class="wb mom" data-w="mom">אמא</button><button class="wb dad" data-w="dad">אבא</button></div>
+        <div class="wfb" id="wfb" aria-live="polite"></div></div>
+      <div class="mstat"><span id="wstat"></span><span id="wbest"></span><button class="btn" id="wre">מתחילים מחדש</button></div>
+    </div>
+    <div class="gpane" id="g-ord" hidden>
+      <p class="gsub">לוחצים על האירועים לפי הסדר, מהמוקדם למאוחר.</p>
+      <div class="olist" id="olist"></div>
+      <div class="mstat"><span id="ostat"></span><span id="obest"></span><button class="btn" id="ore">סבב חדש</button></div>
+    </div>
+    <div class="gpane" id="g-catch" hidden>
+      <p class="gsub">תופסים לבבות בסל במשך 30 שניות. לבבות זהב שווים 3, ענני גשם מורידים נקודה. גוררים או משתמשים בחצים.</p>
+      <div class="cwrap"><canvas id="cv2" width="600" height="400" aria-label="משחק תפיסת לבבות"></canvas>
+        <div class="cover" id="cover"><b id="ctitle">תופסים לבבות</b><span id="csub"></span><button class="btn" id="cgo">יאללה!</button></div></div>
+      <div class="mstat"><span id="cscore">נקודות: 0</span><span id="ctime">זמן: 30</span><span id="cbest"></span></div>
+    </div>
   </div>
 </section>
 
@@ -260,7 +311,7 @@ button,input,textarea,select{font:inherit}
       <div class="cmsg" id="cmsg" aria-live="polite"></div>
     </div>
     <div class="mcard" id="mcard">
-      <div class="top"><b>מועדון אמא ואבא</b>
+      <div class="top"><b>מועדון אמא ואבא של המדינה</b>
         <svg viewBox="0 0 48 48"><path d="M24 42S6 31 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z" fill="#e2412b"/><path d="M24 14l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z" fill="#ffc93c"/></svg>
       </div>
       <div><div style="font-size:14px;color:#7a5a52">חבר/ת מועדון</div><div class="nm" id="mname">השם שלך כאן</div></div>
@@ -411,7 +462,7 @@ $('cf').addEventListener('submit',e=>{e.preventDefault();const n=$('cn').value.t
  member={n,no:member?member.no:String(1000+Math.floor(Math.random()*9000)),d:member?member.d:new Date().toLocaleDateString('he-IL')};
  set('fan-member',JSON.stringify(member));drawCard();$('cmsg').textContent='הכרטיס מוכן. ברוכים הבאים למועדון!';$('greet').textContent=`${hi}, ${n}! אמא ואבא מחכים לך.`;boom()});
 $('ccopy').addEventListener('click',async()=>{if(!member){$('cmsg').textContent='קודם מנפיקים כרטיס.';return}
- const txt=`♥ מועדון אמא ואבא ♥\n${member.n}\nמס׳ חבר ${member.no} · הצטרפות ${member.d}`;
+ const txt=`♥ מועדון אמא ואבא של המדינה ♥\n${member.n}\nמס׳ חבר ${member.no} · הצטרפות ${member.d}`;
  try{await navigator.clipboard.writeText(txt);$('cmsg').textContent='הועתק!'}catch(err){$('cmsg').textContent='ההעתקה לא עבדה כאן. אפשר לצלם את הכרטיס.'}});
 
 /* photos */
@@ -437,7 +488,7 @@ $('notes').addEventListener('click',e=>{const b=e.target.closest('button[data-i]
 
 /* share */
 $('share').addEventListener('click',async()=>{const u=location.href.split('#')[0];
- if(navigator.share){try{await navigator.share({title:'אמא ואבא',url:u});return}catch(e){if(e.name==='AbortError')return}}
+ if(navigator.share){try{await navigator.share({title:'אמא ואבא של המדינה',url:u});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(u);$('smsg').textContent='הקישור הועתק!'}catch(e){$('smsg').textContent=u}});
 
 /* daily fact */
@@ -467,6 +518,71 @@ $('mgrid').addEventListener('click',e=>{const c=e.target.closest('.mc');if(!c||b
   if(done===icons.length){const best=get('fan-mem-best');if(!best||moves<+best)set('fan-mem-best',moves);upd();boom()}}
  else{busy=true;setTimeout(()=>{a.classList.remove('open');b.classList.remove('open');open=[];busy=false},800)}});
 $('mre').addEventListener('click',newGame);newGame();
+
+
+/* game tabs */
+document.querySelectorAll('.gtabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.gtabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.gpane').forEach(p=>p.hidden=p.id!==b.dataset.g);if(b.dataset.g!=='g-catch')stopCatch()}));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* who: mom or dad */
+const WF=[
+ ['נולד/ה בראשון לציון','dad'],['נולד/ה במגדל העמק','mom'],['היה/תה סגן/ית הרמטכ״ל','dad'],['כיהן/ה במועצת העיר חיפה','mom'],
+ ['נכלל/ה ברשימת TIME100 Next','mom'],['פיקד/ה על חטיבת נח״ל','dad'],['היה/תה סגן/ית שר הכלכלה','dad'],['למד/ה באוניברסיטת חיפה','mom'],
+ ['קידם/ה הצעת חוק להעלאת שכר המינימום','mom'],['אלוף/ה במילואים','dad'],['יו״ר הדמוקרטים','dad'],['עמד/ה בראש הוועדה המיוחדת לצעירים','mom'],
+ ['נולד/ה ב-1986','mom'],['נולד/ה ב-1962','dad'],['היה/תה יועץ/ת פרלמנטרי/ת לשלי יחימוביץ׳','mom'],['פיקד/ה על פיקוד העורף','dad'],
+ ['מס׳ 2 ברשימה ב-2026','mom'],['שירת/ה 38 שנים בצבא','dad'],['נכנס/ה לכנסת ב-2021','mom'],['חילץ/ה ניצולים ב-7 באוקטובר','dad']];
+let wd=[],wi=0,ws=0,wt0=0,wlock=false;
+function wStart(){wd=shuf(WF).slice(0,10);wi=0;ws=0;wt0=Date.now();wlock=false;wShow()}
+function wShow(){const b=get('fan-who-best');$('wbest').textContent=b?'השיא: '+b:'';
+ if(wi>=wd.length){const t=Math.round((Date.now()-wt0)/1000);const pts=Math.max(0,ws*10-Math.max(0,t-20));$('wq').textContent=`${ws}/10 נכונות ב-${t} שניות. ניקוד: ${pts}`;$('wfb').textContent=ws===10?'מושלם!':'';$('wstat').textContent='';
+  if(!b||pts>+b){set('fan-who-best',pts);$('wbest').textContent='שיא חדש: '+pts}if(ws===10)boom();return}
+ $('wq').textContent=wd[wi][0];$('wstat').textContent=`עובדה ${wi+1} מתוך 10 · נכונות: ${ws}`}
+document.querySelectorAll('.wb').forEach(b=>b.addEventListener('click',()=>{if(wlock||wi>=wd.length)return;wlock=true;const ok=b.dataset.w===wd[wi][1];if(ok)ws++;
+ $('wfb').textContent=ok?'נכון!':`לא, זה ${wd[wi][1]==='mom'?'אמא':'אבא'}`;$('wfb').style.color=ok?'#2f9e5b':'#e2412b';
+ setTimeout(()=>{wi++;wlock=false;$('wfb').textContent='';wShow()},650)}));
+$('wre').addEventListener('click',wStart);wStart();
+
+/* order the timeline */
+let oset=[],onext=0,omiss=0;
+function oStart(){oset=shuf(ev).slice(0,5);const sorted=[...oset].sort((a,b)=>a[0]-b[0]);onext=0;omiss=0;
+ $('olist').innerHTML=oset.map((e,i)=>`<button class="ob" data-oi="${sorted.indexOf(e)}"><i></i><span>${e[2]}</span></button>`).join('');
+ $('ostat').textContent='טעויות: 0';const b=get('fan-ord-best');$('obest').textContent=b!=null?'השיא: '+b+' טעויות':''}
+$('olist').addEventListener('click',e=>{const b=e.target.closest('.ob');if(!b||b.classList.contains('ok'))return;
+ if(+b.dataset.oi===onext){b.classList.add('ok');b.querySelector('i').textContent=onext+1;const yr=[...oset].sort((a,c)=>a[0]-c[0])[onext][0];b.querySelector('span').textContent+=` (${yr})`;onext++;
+  if(onext===5){$('ostat').textContent=omiss?`סיימת עם ${omiss} טעויות`:'בלי אף טעות!';const best=get('fan-ord-best');if(best==null||omiss<+best){set('fan-ord-best',omiss);$('obest').textContent='שיא חדש: '+omiss+' טעויות'}if(!omiss)boom()}}
+ else{omiss++;$('ostat').textContent='טעויות: '+omiss;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}});
+$('ore').addEventListener('click',oStart);oStart();
+
+/* catch hearts */
+const c2=$('cv2'),g=c2.getContext('2d'),W=600,H=400;
+let basket=W/2,items=[],score=0,tLeft=30,run=false,last=0,spawn=0,keys={},craf=0,tint=0;
+function heart(x,y,s,col){g.fillStyle=col;g.beginPath();g.moveTo(x,y+s*.35);g.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.35);g.bezierCurveTo(x-s*.5,y+s*.65,x,y+s*.85,x,y+s);g.bezierCurveTo(x,y+s*.85,x+s*.5,y+s*.65,x+s*.5,y+s*.35);g.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.35);g.fill()}
+function cloud(x,y){g.fillStyle='#7c8a99';g.beginPath();g.arc(x-10,y+12,11,0,7);g.arc(x+4,y+6,14,0,7);g.arc(x+16,y+14,10,0,7);g.fill();g.strokeStyle='#5c7fa6';g.lineWidth=2;for(let i=-1;i<2;i++){g.beginPath();g.moveTo(x+i*9,y+26);g.lineTo(x+i*9-3,y+34);g.stroke()}}
+function drawScene(){g.fillStyle='#cfe6ff';g.fillRect(0,0,W,H);g.fillStyle='#9bd16b';g.fillRect(0,H-30,W,30);
+ g.fillStyle='#ffc93c';g.beginPath();g.arc(W-60,60,30,0,7);g.fill();
+ for(const it of items){if(it.t==='c')cloud(it.x,it.y);else heart(it.x,it.y,it.s,it.t==='g'?'#ffb000':'#e2412b')}
+ g.fillStyle='#8a5a2b';g.beginPath();g.moveTo(basket-50,H-70);g.lineTo(basket+50,H-70);g.lineTo(basket+38,H-32);g.lineTo(basket-38,H-32);g.closePath();g.fill();
+ g.strokeStyle='#6b431c';g.lineWidth=3;for(let i=-30;i<=30;i+=15){g.beginPath();g.moveTo(basket+i,H-70);g.lineTo(basket+i*.8,H-32);g.stroke()}
+ g.fillStyle='#fff';g.font='bold 15px Rubik';g.textAlign='center';g.fillText('אמא ♥ אבא',basket,H-46)}
+function loop(ts){const dt=Math.min(50,ts-(last||ts));last=ts;
+ if(keys.ArrowLeft)basket-=dt*.5;if(keys.ArrowRight)basket+=dt*.5;basket=Math.max(50,Math.min(W-50,basket));
+ spawn-=dt;if(spawn<=0){const r=Math.random();items.push({x:30+Math.random()*(W-60),y:-30,s:26,v:.12+Math.random()*.12+(30-tLeft)*.006,t:r<.12?'g':r<.3?'c':'h'});spawn=420-(30-tLeft)*6}
+ for(const it of items)it.y+=it.v*dt;
+ items=items.filter(it=>{if(it.y>H-80&&it.y<H-40&&Math.abs(it.x-basket)<52){score+=it.t==='g'?3:it.t==='c'?-1:1;score=Math.max(0,score);$('cscore').textContent='נקודות: '+score;return false}return it.y<H});
+ drawScene();if(run)craf=requestAnimationFrame(loop)}
+function startCatch(){items=[];score=0;tLeft=30;last=0;spawn=0;run=true;$('cover').hidden=true;$('cscore').textContent='נקודות: 0';$('ctime').textContent='זמן: 30';
+ clearInterval(tint);tint=setInterval(()=>{tLeft--;$('ctime').textContent='זמן: '+tLeft;if(tLeft<=0)endCatch()},1000);craf=requestAnimationFrame(loop)}
+function endCatch(){run=false;clearInterval(tint);cancelAnimationFrame(craf);const b=+(get('fan-catch-best')||0);
+ $('ctitle').textContent=`${score} נקודות!`;$('csub').textContent=score>b?'שיא חדש!':`השיא שלך: ${b}`;$('cgo').textContent='עוד סיבוב';$('cover').hidden=false;
+ if(score>b){set('fan-catch-best',score);boom()}cbest()}
+function stopCatch(){if(run){run=false;clearInterval(tint);cancelAnimationFrame(craf);$('ctitle').textContent='תופסים לבבות';$('csub').textContent='';$('cgo').textContent='יאללה!';$('cover').hidden=false}}
+function cbest(){const b=get('fan-catch-best');$('cbest').textContent=b?'השיא: '+b:''}
+cbest();drawScene();
+$('cgo').addEventListener('click',startCatch);
+function ptr(e){if(!run)return;const r=c2.getBoundingClientRect();basket=(e.clientX-r.left)/r.width*W}
+c2.addEventListener('pointermove',ptr);c2.addEventListener('pointerdown',ptr);
+addEventListener('keydown',e=>{if(run&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){keys[e.key]=true;e.preventDefault()}});
+addEventListener('keyup',e=>{keys[e.key]=false});
 
 /* tab bar highlight */
 const links=[...document.querySelectorAll('.tabbar a')];
