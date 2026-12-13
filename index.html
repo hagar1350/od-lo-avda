@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="עוד לא אבדה">
+<meta name="theme-color" content="#E4E4E1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>עוד לא אבדה תקוותנו</title>
+<meta name="claude:search" content="אפליקציה בעברית לתחזוקת תקווה: ספירה לאחור לדברים שמחכים להם, מחולל סיבות לחיות עם הומור, ציטוטים מהתנ״ך ומהתרבות העברית, רדיו דמיוני, משחקון משימות, ארכיון רגעים טובים ומכתבים לעתיד. עיצוב אפור בהשראת פריז ועיתון ישן, עם חותמות ואיור של גגות ומגדל אייפל.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#C9CACB}
+input,textarea{font-size:16px!important}
+html,body{overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+@media (max-width:560px){html,body{background:#E4E4E1}}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+main{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #7A3A44;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+body{margin:0}
+a{color:#7A3A44}a:hover{color:#5A2A32}
+.pop{animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stamp{animation:stamp .55s cubic-bezier(.2,1.5,.4,1) both .15s}
+@keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(1.7)}to{opacity:.92;transform:rotate(-14deg) scale(1)}}
+.toast{animation:toast .3s ease both}
+@keyframes toast{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+.live{animation:live 1.4s ease-in-out infinite}
+@keyframes live{50%{opacity:.25}}
+.chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+button:active{transform:scale(.97)}
+[style*="Bellefair"]{font-synthesis:none;letter-spacing:.005em}
+.cobble{background:radial-gradient(circle at 50% 60%,#9A9DA3 0 38%,transparent 42%) 0 0/12px 8px,radial-gradient(circle at 50% 60%,#B4B6B9 0 38%,transparent 42%) 6px 4px/12px 8px}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div dir="rtl" style="position: relative; width: 100%; max-width: 520px; height: 100vh; height: 100dvh; margin: 0 auto; padding-top: env(safe-area-inset-top); box-sizing: border-box; display: flex; flex-direction: column; background: #E4E4E1; color: #2B2E33; font-family: 'Assistant', sans-serif; overflow: hidden">
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div class="toast" role="status" style="position: absolute; top: calc(14px + env(safe-area-inset-top)); left: 50%; z-index: 30; background: #2B2E33; color: #E4E4E1; font-size: 13px; font-weight: 500; padding: 10px 16px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 18px rgba(43,46,51,.25)">{{toast}}</div>
+</sc-if>
+
+<main style="flex: 1; min-height: 0; overflow-y: auto; padding: 18px 18px 28px; display: flex; flex-direction: column">
+
+<sc-if value="{{sub}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{goMore}}" style="align-self: flex-start; display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 4px; border: 0; background: transparent; color: #2B2E33; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>חזרה למשרדים</button>
+</sc-if>
+
+<!-- ================= HOME ================= -->
+<sc-if value="{{is.home}}" hint-placeholder-val="{{ true }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #555960; border-bottom: 1px solid #2B2E33; padding-bottom: 6px"><span>גיליון מס׳ {{issueNo}}</span><span>{{todayLabel}}</span><span>מהדורת פריז · מעונן חלקית</span></div>
+<header style="text-align: center; display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; border-bottom: 4px double #2B2E33">
+<svg aria-hidden="true" width="100%" height="78" viewBox="0 0 354 78" fill="none" stroke="#2B2E33" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#A9AAA6" stroke-width="1" stroke-dasharray="5 9"><path d="M20 2l-6 18M70 0l-6 18M120 4l-6 18M240 2l-6 18M290 0l-6 18M340 4l-6 18"></path></g>
+<path d="M177 2v9M173 11h8M175 11l-6 30-8 36M179 11l6 30 8 36M168 41h18M171 26h12M166 77q11-18 22 0M172 41l5 10 5-10"></path>
+<path d="M0 77V56h14v-7h6v7h20l6-12h24l6 12h20v-6h8v6h26l6-10h14l6 10v21M200 77V54h16l6-11h26l6 11h16v-7h7v7h22l6-10h22l6 10h18v23"></path>
+<path d="M50 52h4v6h-4zM60 52h4v6h-4zM228 50h4v6h-4zM238 50h4v6h-4zM316 52h4v6h-4z"></path>
+<path d="M150 19q3-3 6 0q3-3 6 0M206 27q2.5-2.5 5 0q2.5-2.5 5 0"></path>
+<path d="M30 77V36M26 36h8l-1-6h-6zM324 77V38M320 38h8l-1-6h-6z"></path>
+</svg>
+<h1 style="margin: 0; font-family: 'Bellefair', serif; font-weight: 400; font-size: 44px; line-height: 1.02; color: #2B2E33">עוד לא אבדה<br>תקוותנו</h1>
+<div style="font-size: 12.5px; color: #7A3A44; font-weight: 700">מרכז ארצי לתחזוקת התקווה ולמניעת ייאוש מוקדם</div>
+</header>
+
+<section style="position: relative; background: #F5F5F3; border: 1.5px solid #2B2E33; border-radius: 4px; padding: 14px 16px 16px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .06em">משרד התקווה · הודעה רשמית</div>
+<p style="margin: 8px 0 0; padding-left: 78px; font-family: 'Bellefair', serif; font-size: 18px; line-height: 1.45; font-weight: 400">{{notice}}</p>
+<div class="stamp" aria-hidden="true" style="position: absolute; left: 10px; bottom: 12px; width: 72px; height: 72px; border: 2.5px solid #7A3A44; border-radius: 50%; color: #7A3A44; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; font-weight: 800; line-height: 1.2; box-shadow: inset 0 0 0 3px #F5F5F3, inset 0 0 0 4.5px #7A3A44">אושר ע״י<br>ועדת<br>התקווה</div>
+</section>
+
+<div style="text-align: center; display: flex; flex-direction: column; gap: 6px; padding: 4px 6px">
+<div style="font-family: 'Bellefair', serif; font-size: 25px; font-weight: 400; color: #7A3A44; line-height: 1.25">עוד לא קרו לך כל הדברים הטובים.</div>
+<div style="font-size: 14px; color: #555960; line-height: 1.5">{{line}}</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button onClick="{{goExpect}}" style="text-align: right; border: 0; background: #F5F5F3; border-radius: 16px; padding: 14px; font-family: inherit; color: #2B2E33; cursor: pointer; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Bellefair', serif; font-size: 40px; font-weight: 400; line-height: 1">{{futureCount}}</span>
+<span style="font-size: 13px; font-weight: 500; line-height: 1.35">דברים מחכים לך בעתיד</span>
+</button>
+<button onClick="{{goWhy}}" style="text-align: right; border: 0; background: #F5F5F3; border-radius: 16px; padding: 14px; font-family: inherit; color: #2B2E33; cursor: pointer; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Bellefair', serif; font-size: 40px; font-weight: 400; line-height: 1">{{reasonCount}}</span>
+<span style="font-size: 13px; font-weight: 500; line-height: 1.35">סיבות להמשיך נמצאו. {{foodCount}} מהן קשורות לאוכל.</span>
+</button>
+</div>
+
+<section style="background: #2B2E33; color: #E4E4E1; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 12px; color: #D9C8A0; font-weight: 700; letter-spacing: .04em">האירוע הקרוב שיש בשבילו למה</div>
+<div style="font-family: 'Bellefair', serif; font-size: 24px; font-weight: 400; line-height: 1.2">{{hero.name}}</div>
+<sc-if value="{{hero.ticking}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{hero.clock}}" as="c" hint-placeholder-count="4">
+<div style="background: #41454C; border-radius: 12px; padding: 8px 2px; display: flex; flex-direction: column; align-items: center">
+<span style="font-family: 'Bellefair', serif; font-size: 26px; font-weight: 400; color: #D9C8A0; line-height: 1.15">{{c.n}}</span>
+<span style="font-size: 11px; color: #CBCED3">{{c.l}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<div style="font-size: 13px; color: #CBCED3; line-height: 1.5">{{hero.quip}}</div>
+</section>
+
+<button onClick="{{needReason}}" style="min-height: 64px; border: 0; border-radius: 18px; background: #7A3A44; color: #F5F5F3; font-family: 'Bellefair', serif; font-size: 22px; font-weight: 400; cursor: pointer; box-shadow: 0 4px 0 #55262E">אני צריכה סיבה להמשיך</button>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{speechRandom}}" style="min-height: 56px; border: 1.5px solid #2B2E33; border-radius: 14px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; line-height: 1.25">נאום עידוד ממלכתי</button>
+<button onClick="{{prophecy}}" style="min-height: 56px; border: 1.5px solid #2B2E33; border-radius: 14px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; line-height: 1.25">תחזית לעתיד</button>
+<button onClick="{{goRadio}}" style="min-height: 56px; border: 1.5px solid #2B2E33; border-radius: 14px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; line-height: 1.25">קול התקווה</button>
+</div>
+
+<section style="background: #F5F5F3; border-radius: 4px; border-top: 3px solid #2B2E33; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; font-weight: 700; letter-spacing: .06em">הוועדה הספרותית ממליצה</span><span style="font-size: 10px; font-weight: 700; color: #F5F5F3; background: {{hq.kindBg}}; padding: 3px 8px; border-radius: 999px">{{hq.kind}}</span></div>
+<div style="font-family: 'Bellefair', serif; font-size: 22px; font-weight: 400; line-height: 1.4">{{hq.t}}</div>
+<div style="font-size: 12.5px; color: #555960">— {{hq.who}}, {{hq.src}}</div>
+<sc-if value="{{hq.hasNote}}" hint-placeholder-val="{{ true }}">
+<div style="border-top: 1px dashed #9A9DA3; padding-top: 10px; font-size: 13px; line-height: 1.5"><b style="color: #7A3A44">הערת הוועדה:</b> {{hq.note}}</div>
+</sc-if>
+<button onClick="{{nextHomeQuote}}" style="align-self: flex-start; height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #D5D5D1; color: #2B2E33; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">המלצה אחרת</button>
+</section>
+
+<button onClick="{{nextNews}}" style="text-align: right; border: 0; background: #2B2E33; color: #E4E4E1; border-radius: 4px; padding: 12px 14px; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; justify-content: space-between; width: 100%; font-size: 11px; font-weight: 700; color: #D9C8A0"><span>מהדורת החדשות הטובות</span><span>כותרת הבאה ›</span></span>
+<span style="font-family: 'Bellefair', serif; font-size: 17px; font-weight: 400; line-height: 1.4">{{news}}</span>
+</button>
+
+<div style="text-align: center; font-family: 'Bellefair', serif; font-size: 15px; color: #555960; padding-top: 4px">בינתיים, ממשיכים.</div>
+</div>
+</sc-if>
+
+<!-- ================= EXPECT ================= -->
+<sc-if value="{{is.expect}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
+<div style="font-size: 12px; font-weight: 700; color: #7A3A44">מונה הציפיות</div>
+<h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">דברים שיש למה לחכות להם</h2>
+</header>
+
+<sc-if value="{{noForm}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{openForm}}" style="min-height: 52px; border: 2px dashed #2B2E33; border-radius: 16px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">+ להוסיף משהו לחכות לו</button>
+</sc-if>
+
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ false }}">
+<section style="background: #F5F5F3; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; font-size: 16px">{{formTitle}}</div>
+<label for="evName" style="font-size: 12px; color: #555960">למה מחכים?</label>
+<input id="evName" value="{{f.name}}" onChange="{{f.onName}}" placeholder="למשל: ארוחת שישי אצל סבתא" style="height: 44px; border: 1.5px solid #B9BAB6; border-radius: 12px; padding: 0 12px; font-size: 15px; font-family: inherit; color: #2B2E33; background: #FBFBFA">
+<label for="evDate" style="font-size: 12px; color: #555960">מתי? (אין תאריך? מעולה, זה ייכנס ל״עוד מחכה לי״)</label>
+<input id="evDate" type="date" value="{{f.date}}" onChange="{{f.onDate}}" style="height: 44px; border: 1.5px solid #B9BAB6; border-radius: 12px; padding: 0 12px; font-size: 15px; font-family: inherit; color: #2B2E33; background: #FBFBFA">
+<div style="font-size: 12px; color: #555960">קטגוריה</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{f.cats}}" as="c" hint-placeholder-count="7">
+<button onClick="{{c.pick}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid {{c.c}}; background: {{c.bg}}; color: {{c.fg}}; font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+<label for="evDesc" style="font-size: 12px; color: #555960">תיאור קצר</label>
+<textarea id="evDesc" value="{{f.desc}}" onChange="{{f.onDesc}}" rows="2" placeholder="למה זה חשוב, או סתם מה מתכננים לאכול שם" style="border: 1.5px solid #B9BAB6; border-radius: 12px; padding: 10px 12px; font-size: 14px; font-family: inherit; color: #2B2E33; background: #FBFBFA; resize: none"></textarea>
+<div style="display: flex; align-items: center; gap: 10px">
+<label style="position: relative; display: flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 12px; background: #D5D5D1; font-size: 13px; font-weight: 700; cursor: pointer">{{f.imgLabel}}<input type="file" accept="image/*" onChange="{{f.onImg}}" style="position: absolute; inset: 0; opacity: 0; cursor: pointer"></label>
+<sc-if value="{{f.hasImg}}" hint-placeholder-val="{{ false }}">
+<img src="{{f.img}}" alt="" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover">
+<button onClick="{{f.clearImg}}" style="height: 44px; border: 0; background: transparent; color: #7A3A44; font-family: inherit; font-size: 13px; cursor: pointer">להסיר</button>
+</sc-if>
+</div>
+<sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #7A3A44">{{f.err}}</div></sc-if>
+<div style="display: flex; gap: 8px">
+<button onClick="{{f.save}}" style="flex: 1; height: 48px; border: 0; border-radius: 14px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{f.saveLabel}}</button>
+<button onClick="{{f.cancel}}" style="height: 48px; padding: 0 16px; border: 1.5px solid #2B2E33; border-radius: 14px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">ביטול</button>
+</div>
+</section>
+</sc-if>
+
+<sc-for list="{{dated}}" as="e" hint-placeholder-count="3">
+<article style="background: #F5F5F3; border-radius: 18px; overflow: hidden">
+<sc-if value="{{e.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{e.img}}" alt="" style="display: block; width: 100%; height: 130px; object-fit: cover"></sc-if>
+<div style="padding: 14px; display: flex; gap: 14px; align-items: flex-start">
+<div style="flex: 0 0 64px; height: 64px; border-radius: 14px; background: #2B2E33; color: #D9C8A0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<span style="font-family: 'Bellefair', serif; font-size: 24px; font-weight: 400; line-height: 1">{{e.big}}</span>
+<span style="font-size: 10.5px; color: #E4E4E1">{{e.unit}}</span>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="align-self: flex-start; font-size: 10.5px; font-weight: 700; color: #F5F5F3; background: {{e.color}}; padding: 2px 8px; border-radius: 999px">{{e.catLabel}}</span>
+<div style="font-weight: 700; font-size: 16px; line-height: 1.3">{{e.name}}</div>
+<sc-if value="{{e.hasDesc}}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; color: #555960; line-height: 1.45">{{e.desc}}</div></sc-if>
+<div style="font-size: 12px; color: #555960">{{e.dateLabel}}</div>
+</div>
+</div>
+<div style="display: flex; border-top: 1px solid #D5D5D1">
+<button onClick="{{e.edit}}" style="flex: 1; height: 44px; border: 0; background: transparent; color: #2B2E33; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">עריכה</button>
+<button onClick="{{e.remove}}" style="flex: 1; height: 44px; border: 0; border-right: 1px solid #D5D5D1; background: transparent; color: #7A3A44; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">מחיקה</button>
+</div>
+</article>
+</sc-for>
+
+<h3 style="margin: 10px 0 0; font-family: 'Bellefair', serif; font-size: 24px; font-weight: 400">עוד מחכה לי</h3>
+<div style="font-size: 13px; color: #555960; margin-top: -8px">דברים בלי תאריך. העתיד לא חייב לוח זמנים.</div>
+<sc-for list="{{dreams}}" as="e" hint-placeholder-count="4">
+<div style="background: #F5F5F3; border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="flex: 0 0 10px; height: 10px; border-radius: 50%; background: {{e.color}}"></span>
+<div style="flex: 1; min-width: 0">
+<div style="font-weight: 700; font-size: 15px; line-height: 1.35">{{e.name}}</div>
+<div style="font-size: 12px; color: #555960">{{e.catLabel}}</div>
+</div>
+<button onClick="{{e.edit}}" aria-label="עריכה" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #D5D5D1; color: #2B2E33; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path></svg></button>
+<button onClick="{{e.remove}}" aria-label="מחיקה" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #D5D5D1; color: #7A3A44; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- ================= WHY ================= -->
+<sc-if value="{{is.why}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
+<div style="font-size: 12px; font-weight: 700; color: #7A3A44">מחולל סיבות לחיות</div>
+<h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">או לפחות לקום מהמיטה</h2>
+</header>
+<div class="chips" style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -18px; padding: 0 18px">
+<sc-for list="{{rcats}}" as="c" hint-placeholder-count="7">
+<button onClick="{{c.pick}}" style="flex: 0 0 auto; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #2B2E33; background: {{c.bg}}; color: {{c.fg}}; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+<section style="position: relative; background: #D9C8A0; border-radius: 24px; padding: 22px 20px; min-height: 230px; display: flex; flex-direction: column; gap: 12px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; background: #2B2E33; color: #D9C8A0; padding: 5px 12px; border-radius: 999px">סיבה מס׳ {{reason.no}} · {{reason.cat}}</span>
+<div style="font-family: 'Bellefair', serif; font-size: 26px; font-weight: 400; line-height: 1.3; color: #2B2E33">{{reason.t}}</div>
+<sc-if value="{{reason.hasNote}}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; line-height: 1.5; color: #3A352A; margin-top: auto">* {{reason.n}}</div></sc-if>
+</section>
+<div style="display: flex; gap: 8px">
+<button onClick="{{nextReason}}" style="flex: 1; height: 52px; border: 0; border-radius: 16px; background: #2B2E33; color: #F5F5F3; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">עוד סיבה, בבקשה</button>
+<button onClick="{{saveReason}}" style="height: 52px; padding: 0 18px; border: 2px solid #2B2E33; border-radius: 16px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{reason.saveLabel}}</button>
+</div>
+<section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<label for="myR" style="font-weight: 700; font-size: 15px">סיבה משלי</label>
+<div style="display: flex; gap: 8px">
+<input id="myR" value="{{myDraft}}" onChange="{{onMyDraft}}" placeholder="למשל: הקרואסון בפינה של הרחוב" style="flex: 1; min-width: 0; height: 44px; border: 1.5px solid #B9BAB6; border-radius: 12px; padding: 0 12px; font-size: 14px; font-family: inherit; color: #2B2E33; background: #FBFBFA">
+<button onClick="{{addMine}}" style="height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">להוסיף</button>
+</div>
+</section>
+<h3 style="margin: 6px 0 0; font-family: 'Bellefair', serif; font-size: 22px; font-weight: 400">המועדפים שלי</h3>
+<sc-if value="{{noFavs}}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; color: #555960">עוד ריק. תשמרי את אלה שעשו לך משהו בבטן.</div></sc-if>
+<sc-for list="{{favs}}" as="s" hint-placeholder-count="2">
+<div style="background: #F5F5F3; border-radius: 14px; padding: 6px 6px 6px 14px; display: flex; align-items: center; gap: 8px">
+<div style="flex: 1; padding: 6px 8px 6px 0; font-size: 14px; line-height: 1.45">{{s.t}}</div>
+<button onClick="{{s.remove}}" aria-label="להסיר מהמועדפים" style="flex: 0 0 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #7A3A44; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- ================= WORDS ================= -->
+<sc-if value="{{is.words}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
+<div style="font-size: 12px; font-weight: 700; color: #7A3A44">ארכיון התקווה הישראלית</div>
+<h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">מילים שעוד מחזיקות אותנו</h2>
+</header>
+<div style="font-size: 12px; color: #555960; line-height: 1.55; background: #D5D5D1; border-radius: 12px; padding: 10px 12px"><b>מקור</b> – ציטוט מדויק. <b>פרפרזה</b> – בלשוננו, לא מילה במילה. <b>מיוחס</b> – אמירה מפורסמת שלא אותר לה מקור כתוב מדויק. הערות הוועדה הן שלנו בלבד.</div>
+<div class="chips" style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -18px; padding: 0 18px">
+<sc-for list="{{qcats}}" as="c" hint-placeholder-count="6">
+<button onClick="{{c.pick}}" style="flex: 0 0 auto; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #2B2E33; background: {{c.bg}}; color: {{c.fg}}; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+<section style="background: #F5F5F3; border-radius: 4px; border-top: 3px solid #2B2E33; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; color: #555960">{{wq.pos}}</span><span style="font-size: 10px; font-weight: 700; color: #F5F5F3; background: {{wq.kindBg}}; padding: 3px 8px; border-radius: 999px">{{wq.kind}}</span></div>
+<div style="font-family: 'Bellefair', serif; font-size: 24px; font-weight: 400; line-height: 1.45">{{wq.t}}</div>
+<div style="font-size: 13px; color: #555960">— {{wq.who}}, {{wq.src}}</div>
+<sc-if value="{{wq.hasNote}}" hint-placeholder-val="{{ true }}"><div style="border-top: 1px dashed #9A9DA3; padding-top: 10px; font-size: 13px; line-height: 1.5"><b style="color: #7A3A44">הערת הוועדה:</b> {{wq.note}}</div></sc-if>
+<div style="display: flex; gap: 8px">
+<button onClick="{{nextQuote}}" style="flex: 1; height: 46px; border: 0; border-radius: 12px; background: #2B2E33; color: #F5F5F3; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">ציטוט הבא</button>
+<button onClick="{{saveQuote}}" style="height: 46px; padding: 0 14px; border: 1.5px solid #2B2E33; border-radius: 12px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{wq.saveLabel}}</button>
+</div>
+</section>
+
+<section style="background: #2B2E33; color: #E4E4E1; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Bellefair', serif; font-size: 22px; font-weight: 400">נאום עידוד של גדולי האומה</h3>
+<div style="font-size: 12px; color: #CBCED3; line-height: 1.5">טקסטים מקוריים של ועדת התקווה, בהשראת סגנון כללי. לא ציטוטים, ואף אחד לא אמר אותם.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{styles}}" as="s" hint-placeholder-count="5">
+<button onClick="{{s.pick}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #D9C8A0; background: {{s.bg}}; color: {{s.fg}}; font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer">{{s.label}}</button>
+</sc-for>
+</div>
+<button onClick="{{speechStyled}}" style="height: 48px; border: 0; border-radius: 14px; background: #D9C8A0; color: #2B2E33; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">לנאום!</button>
+</section>
+
+<h3 style="margin: 8px 0 0; font-family: 'Bellefair', serif; font-size: 26px; font-weight: 400">היו ימים ויהיו ימים</h3>
+<div style="font-size: 13px; color: #555960; margin-top: -8px; line-height: 1.5">היו תקופות קשות, היו רגעים יפים, ותמיד הייתה עוד דרך לעבור.</div>
+<div style="display: flex; flex-direction: column; border-right: 2px solid #2B2E33; margin-right: 6px; padding-right: 16px; gap: 18px">
+<sc-for list="{{timeline}}" as="m" hint-placeholder-count="5">
+<div style="position: relative; display: flex; flex-direction: column; gap: 4px">
+<span aria-hidden="true" style="position: absolute; right: -23px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #7A3A44; border: 2px solid #E4E4E1"></span>
+<div style="font-size: 12px; font-weight: 700; color: #7A3A44">{{m.when}}</div>
+<div style="font-family: 'Bellefair', serif; font-size: 17px; font-weight: 400; line-height: 1.5">{{m.t}}</div>
+<div style="font-size: 12px; color: #555960">{{m.src}} · <b>{{m.kind}}</b></div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- ================= MORE ================= -->
+<sc-if value="{{is.more}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
+<div style="font-size: 12px; font-weight: 700; color: #7A3A44">מדריך המשרדים</div>
+<h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">אגפי המרכז הארצי</h2>
+</header>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="6">
+<button onClick="{{t.go}}" style="text-align: right; min-height: 132px; border: 0; border-radius: 18px; background: {{t.bg}}; color: {{t.fg}}; padding: 14px; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 11px; font-weight: 700; opacity: .8">{{t.kicker}}</span>
+<span style="font-family: 'Bellefair', serif; font-size: 20px; font-weight: 400; line-height: 1.15">{{t.title}}</span>
+<span style="font-size: 12px; line-height: 1.4; opacity: .9">{{t.desc}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- ================= RADIO ================= -->
+<sc-if value="{{is.radio}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<section style="background: #2B2E33; color: #E4E4E1; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 12px; font-weight: 700; color: #D9C8A0">שידור מיוחד</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700"><span class="live" aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #C0505A"></span>בשידור</span>
+</div>
+<h2 style="margin: 0; font-family: 'Bellefair', serif; font-size: 34px; font-weight: 400; line-height: 1">קול התקווה</h2>
+<div aria-hidden="true" style="height: 26px; border-radius: 6px; background: repeating-linear-gradient(90deg, #D9C8A0 0 2px, transparent 2px 14px); opacity: .5; position: relative"><span style="position: absolute; top: -3px; bottom: -3px; right: {{radio.dial}}%; width: 3px; background: #C0505A; border-radius: 2px"></span></div>
+<p style="margin: 0; font-family: 'Bellefair', serif; font-size: 18px; line-height: 1.55">כאן קול התקווה, השעה {{radio.time}}. {{radio.greet}}</p>
+</section>
+
+<section style="background: #F5F5F3; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 11px; font-weight: 700; color: #7A3A44; letter-spacing: .05em">שיר שכדאי לשמוע עכשיו</div>
+<div style="font-family: 'Bellefair', serif; font-size: 22px; font-weight: 400">{{radio.song.t}}</div>
+<div style="font-size: 12.5px; color: #555960">{{radio.song.cr}}</div>
+<div style="font-size: 14px; line-height: 1.5">{{radio.song.why}}</div>
+<a href="{{radio.song.url}}" target="_blank" rel="noopener" style="align-self: flex-start; display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700">לחפש את השיר ›</a>
+</section>
+
+<section style="background: #F5F5F3; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 11px; font-weight: 700; color: #7A3A44; letter-spacing: .05em">שורה מהארכיון</div>
+<div style="font-family: 'Bellefair', serif; font-size: 19px; font-weight: 400; line-height: 1.45">{{radio.q.t}}</div>
+<div style="font-size: 12.5px; color: #555960">— {{radio.q.who}}, {{radio.q.src}} · {{radio.q.kind}}</div>
+</section>
+
+<section style="background: #F5F5F3; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div><div style="font-size: 11px; font-weight: 700; color: #7A3A44; letter-spacing: .05em">התחזית</div><div style="font-size: 15px; line-height: 1.5; margin-top: 4px">{{radio.forecast}}</div></div>
+<div style="border-top: 1px dashed #9A9DA3; padding-top: 10px"><div style="font-size: 11px; font-weight: 700; color: #7A3A44; letter-spacing: .05em">הודעה לציבור</div><div style="font-size: 15px; line-height: 1.5; margin-top: 4px">{{radio.announce}}</div></div>
+</section>
+<button onClick="{{newBroadcast}}" style="height: 52px; border: 0; border-radius: 16px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">שידור חדש</button>
+</div>
+</sc-if>
+
+<!-- ================= COMMITTEE ================= -->
+<sc-if value="{{is.committee}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
+<div style="font-size: 12px; font-weight: 700; color: #7A3A44">ועדת התקווה</div>
+<h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">משימה קטנה, תקווה גדולה</h2>
+</header>
+<section style="background: #2B2E33; color: #E4E4E1; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Bellefair', serif; font-size: 40px; font-weight: 400; color: #D9C8A0; line-height: 1">{{game.points}}</span><span style="font-size: 13px">נקודות תקווה</span></div>
+<div style="font-size: 14px; font-weight: 700">דרגה: {{game.rank}}</div>
+<div style="height: 8px; border-radius: 99px; background: #41454C; overflow: hidden"><div style="height: 100%; width: {{game.pct}}%; background: #D9C8A0; border-radius: 99px; transition: width .4s"></div></div>
+<div style="font-size: 12px; color: #CBCED3">{{game.nextLabel}}</div>
+</section>
+<section style="background: #F5F5F3; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 11px; font-weight: 700; color: #7A3A44; letter-spacing: .05em">המשימה שהוטלה עלייך</div>
+<div style="font-family: 'Bellefair', serif; font-size: 23px; font-weight: 400; line-height: 1.35">{{game.mission}}</div>
+<div style="display: flex; gap: 8px">
+<button onClick="{{missionDone}}" style="flex: 1; height: 48px; border: 0; border-radius: 14px; background: #4A6658; color: #F5F5F3; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">ביצעתי (+10)</button>
+<button onClick="{{missionSkip}}" style="height: 48px; padding: 0 16px; border: 1.5px solid #2B2E33; border-radius: 14px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">תני אחרת</button>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-family: 'Bellefair', serif; font-size: 22px; font-weight: 400">כרטיס גירוד של תקווה</h3>
+<div style="position: relative; height: 150px; border-radius: 18px; overflow: hidden; border: 2px dashed #7A3A44; background: #F5F5F3">
+<div style="position: absolute; inset: 0; padding: 18px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Bellefair', serif; font-size: 18px; font-weight: 400; line-height: 1.4">{{game.scratchText}}</div>
+<sc-if value="{{game.covered}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{scratch}}" style="position: absolute; inset: 0; border: 0; cursor: pointer; opacity: {{game.coverOp}}; background: repeating-linear-gradient(45deg, #A9AAA6 0 10px, #B9BAB6 10px 20px); color: #2B2E33; font-family: inherit; font-size: 16px; font-weight: 800">גרדי כאן ({{game.tapsLeft}} נגיעות)</button>
+</sc-if>
+</div>
+<sc-if value="{{game.revealed}}" hint-placeholder-val="{{ false }}"><button onClick="{{newScratch}}" style="align-self: flex-start; height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #D5D5D1; color: #2B2E33; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">כרטיס חדש</button></sc-if>
+</section>
+<h3 style="margin: 6px 0 0; font-family: 'Bellefair', serif; font-size: 22px; font-weight: 400">אותות הצטיינות · {{game.achCount}}</h3>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{game.ach}}" as="a" hint-placeholder-count="6">
+<div style="border-radius: 14px; padding: 12px; background: {{a.bg}}; color: {{a.fg}}; border: 1.5px solid {{a.bd}}; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 700">{{a.status}}</span>
+<span style="font-size: 14px; font-weight: 800; line-height: 1.3">{{a.t}}</span>
+<span style="font-size: 11.5px; line-height: 1.4; opacity: .9">{{a.d}}</span>
+</div>
+</sc-for>
+</div>
+<div style="font-size: 12px; color: #555960; line-height: 1.5">לא תחרות ולא מטלה. אפשר להתעלם מכל זה לגמרי, והוועדה לא תיעלב. הרבה.</div>
+</div>
+</sc-if>
+
+<!-- ================= ARCHIVE ================= -->
+<sc-if value="{{is.archive}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
+<div style="font-size: 12px; font-weight: 700; color: #7A3A44">ארכיון הימים הטובים</div>
+<h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 28px; font-weight: 400; line-height: 1.1">הוכחות לכך שהחיים דווקא בסדר</h2>
+</header>
+<sc-if value="{{mem.has}}" hint-placeholder-val="{{ true }}">
+<section style="background: #F5F5F3; border-radius: 6px; padding: 12px 12px 16px; box-shadow: 0 2px 0 #CFCFCB; transform: rotate(-1deg); display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{mem.cur.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{mem.cur.img}}" alt="" style="width: 100%; height: 170px; object-fit: cover; border-radius: 3px"></sc-if>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #555960"><span style="font-weight: 700; color: #7A3A44">{{mem.cur.type}}</span><span>תויק ב־{{mem.cur.date}}</span></div>
+<div style="font-family: 'Bellefair', serif; font-size: 20px; font-weight: 400; line-height: 1.45">{{mem.cur.text}}</div>
+</section>
+<button onClick="{{nextMem}}" style="align-self: flex-start; height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #D5D5D1; color: #2B2E33; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">שליפה אקראית מהארכיון</button>
+</sc-if>
+<section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; font-size: 16px">לתייק רגע חדש</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{mem.types}}" as="c" hint-placeholder-count="4">
+<button onClick="{{c.pick}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #2B2E33; background: {{c.bg}}; color: {{c.fg}}; font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+<label for="memT" style="font-size: 12px; color: #555960">מה קרה?</label>
+<textarea id="memT" value="{{mem.draft}}" onChange="{{mem.onDraft}}" rows="3" placeholder="היום צחקתי עד שיצא לי קפה מהאף." style="border: 1.5px solid #B9BAB6; border-radius: 12px; padding: 10px 12px; font-size: 14px; font-family: inherit; color: #2B2E33; background: #FBFBFA; resize: none"></textarea>
+<div style="display: flex; align-items: center; gap: 10px">
+<label style="position: relative; display: flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 12px; background: #D5D5D1; font-size: 13px; font-weight: 700; cursor: pointer">{{mem.imgLabel}}<input type="file" accept="image/*" onChange="{{mem.onImg}}" style="position: absolute; inset: 0; opacity: 0; cursor: pointer"></label>
+<sc-if value="{{mem.hasDraftImg}}" hint-placeholder-val="{{ false }}"><img src="{{mem.draftImg}}" alt="" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover"></sc-if>
+</div>
+<button onClick="{{mem.save}}" style="height: 48px; border: 0; border-radius: 14px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">לתייק בארכיון</button>
+</section>
+<h3 style="margin: 4px 0 0; font-family: 'Bellefair', serif; font-size: 20px; font-weight: 400">כל התיקים ({{mem.count}})</h3>
+<sc-for list="{{mem.list}}" as="m" hint-placeholder-count="2">
+<div style="background: #F5F5F3; border-radius: 14px; padding: 6px 6px 6px 12px; display: flex; align-items: center; gap: 10px">
+<sc-if value="{{m.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{m.img}}" alt="" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover; margin-right: 6px"></sc-if>
+<div style="flex: 1; min-width: 0; padding: 6px 8px 6px 0"><div style="font-size: 11px; font-weight: 700; color: #7A3A44">{{m.type}}</div><div style="font-size: 14px; line-height: 1.4">{{m.text}}</div></div>
+<button onClick="{{m.remove}}" aria-label="למחוק מהארכיון" style="flex: 0 0 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: #7A3A44; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- ================= LETTERS ================= -->
+<sc-if value="{{is.letters}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
+<div style="font-size: 12px; font-weight: 700; color: #7A3A44">פינת העתיד</div>
+<h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">מכתבים לעצמי של מחר</h2>
+</header>
+<section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<label for="letT" style="font-weight: 700; font-size: 16px">יקרה, אני מהעבר. רציתי להגיד ש…</label>
+<textarea id="letT" value="{{lt.draft}}" onChange="{{lt.onDraft}}" rows="5" placeholder="תקוות, חלומות, הבטחות לעצמי, או סתם לזכור שהיום היה בסדר." style="border: 1.5px solid #B9BAB6; border-radius: 12px; padding: 10px 12px; font-size: 14px; font-family: 'Bellefair', serif; color: #2B2E33; background: #FBFBFA; resize: none; line-height: 1.6"></textarea>
+<div style="font-size: 12px; color: #555960">מתי לפתוח?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{lt.when}}" as="w" hint-placeholder-count="4">
+<button onClick="{{w.pick}}" style="min-height: 38px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #2B2E33; background: {{w.bg}}; color: {{w.fg}}; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{w.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{lt.needBday}}" hint-placeholder-val="{{ false }}">
+<label for="bday" style="font-size: 12px; color: #555960">תאריך הלידה שלך (הוועדה לא תספר לאף אחד)</label>
+<input id="bday" type="date" value="{{lt.bday}}" onChange="{{lt.onBday}}" style="height: 44px; border: 1.5px solid #B9BAB6; border-radius: 12px; padding: 0 12px; font-size: 15px; font-family: inherit; color: #2B2E33; background: #FBFBFA">
+</sc-if>
+<sc-if value="{{lt.needCustom}}" hint-placeholder-val="{{ false }}">
+<label for="lcus" style="font-size: 12px; color: #555960">תאריך הפתיחה</label>
+<input id="lcus" type="date" value="{{lt.custom}}" onChange="{{lt.onCustom}}" style="height: 44px; border: 1.5px solid #B9BAB6; border-radius: 12px; padding: 0 12px; font-size: 15px; font-family: inherit; color: #2B2E33; background: #FBFBFA">
+</sc-if>
+<sc-if value="{{lt.hasErr}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #7A3A44">{{lt.err}}</div></sc-if>
+<button onClick="{{lt.send}}" style="height: 48px; border: 0; border-radius: 14px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">לחתום ולשלוח לעתיד</button>
+</section>
+<sc-for list="{{lt.list}}" as="l" hint-placeholder-count="2">
+<article style="position: relative; background: #F5F5F3; border-radius: 6px; padding: 16px; border: 1px solid #CFCFCB; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{l.open}}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 11px; font-weight: 700; color: #4A6658">נפתח · {{l.meta}}</div>
+<div style="font-family: 'Bellefair', serif; font-size: 17px; line-height: 1.6; white-space: pre-line">{{l.text}}</div>
+</sc-if>
+<sc-if value="{{l.sealed}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 14px">
+<div aria-hidden="true" style="flex: 0 0 58px; height: 58px; border-radius: 50%; background: #7A3A44; color: #E4E4E1; display: flex; align-items: center; justify-content: center; font-family: 'Bellefair', serif; font-size: 13px; font-weight: 400; box-shadow: inset 0 0 0 4px #93505A">חתום</div>
+<div style="display: flex; flex-direction: column; gap: 3px"><div style="font-weight: 800; font-size: 16px">ייפתח בעוד {{l.days}} ימים</div><div style="font-size: 12px; color: #555960">{{l.meta}}</div></div>
+</div>
+</sc-if>
+<button onClick="{{l.remove}}" style="align-self: flex-start; height: 36px; padding: 0 4px; border: 0; background: transparent; color: #7A3A44; font-family: inherit; font-size: 12px; cursor: pointer">למחוק מכתב</button>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- ================= PLACES ================= -->
+<sc-if value="{{is.places}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 14px">
+<header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
+<div style="font-size: 12px; font-weight: 700; color: #7A3A44">דרכון של מקומות</div>
+<h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">עוד לא הייתי שם</h2>
+</header>
+<div style="font-size: 14px; line-height: 1.5">{{pl.count}} מקומות מחכים לך. העולם לא הולך לשום מקום. ברובו.</div>
+<section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<label for="plN" style="font-size: 12px; color: #555960">איפה?</label>
+<input id="plN" value="{{pl.name}}" onChange="{{pl.onName}}" placeholder="למשל: ליסבון" style="height: 44px; border: 1.5px solid #B9BAB6; border-radius: 12px; padding: 0 12px; font-size: 15px; font-family: inherit; color: #2B2E33; background: #FBFBFA">
+<label for="plW" style="font-size: 12px; color: #555960">ומה עושים שם?</label>
+<input id="plW" value="{{pl.why}}" onChange="{{pl.onWhy}}" placeholder="לשבת בחשמלית צהובה בלי מטרה" style="height: 44px; border: 1.5px solid #B9BAB6; border-radius: 12px; padding: 0 12px; font-size: 15px; font-family: inherit; color: #2B2E33; background: #FBFBFA">
+<button onClick="{{pl.add}}" style="height: 48px; border: 0; border-radius: 14px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">להחתים בדרכון</button>
+</section>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 4px">
+<sc-for list="{{pl.list}}" as="p" hint-placeholder-count="4">
+<div style="position: relative; transform: rotate({{p.rot}}deg); border: 2.5px dashed {{p.c}}; border-radius: 10px; padding: 12px 10px 10px; color: {{p.c}}; background: #F5F5F3; display: flex; flex-direction: column; gap: 4px; text-align: center; min-height: 112px">
+<span style="font-size: 9.5px; font-weight: 800; letter-spacing: .08em">ויזת תקווה · {{p.no}}</span>
+<span style="font-family: 'Bellefair', serif; font-size: 18px; font-weight: 400; line-height: 1.2">{{p.name}}</span>
+<span style="font-size: 11.5px; line-height: 1.35; color: #2B2E33">{{p.why}}</span>
+<button onClick="{{p.remove}}" aria-label="להסיר מקום" style="position: absolute; top: -12px; left: -12px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: #D5D5D1; color: #7A3A44; cursor: pointer; font-size: 16px; font-family: inherit">×</button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- ================= HARD DAY ================= -->
+<sc-if value="{{is.hard}}" hint-placeholder-val="{{ false }}">
+<div class="pop" style="display: flex; flex-direction: column; gap: 12px">
+<header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
+<div style="font-size: 12px; font-weight: 700; color: #7A3A44">מוקד החירום של התקווה</div>
+<h2 style="margin: 2px 0 0; font-family: 'Bellefair', serif; font-size: 30px; font-weight: 400; line-height: 1.1">יום של ״אין לי כוח״?</h2>
+</header>
+<div style="font-size: 14px; color: #555960; line-height: 1.5">לא חייבים להיות מאושרים בכל רגע. גם להחזיק מעמד זה הישג. בואי נעשה בדיקת מערכות קטנה:</div>
+<sc-for list="{{checks}}" as="k" hint-placeholder-count="4">
+<button onClick="{{k.toggle}}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; border: 0; border-radius: 16px; background: #F5F5F3; padding: 10px 14px; text-align: right; font-family: inherit; color: #2B2E33; cursor: pointer">
+<span style="flex: 0 0 28px; height: 28px; border-radius: 8px; box-sizing: border-box; border: 2px solid {{k.bd}}; background: {{k.bg}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#F5F5F3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">{{k.label}}</span><span style="font-size: 12px; color: #555960">{{k.sub}}</span></span>
+</button>
+</sc-for>
+<div style="background: #2B2E33; color: #D9C8A0; border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.5; font-weight: 500">{{checkMsg}}</div>
+<section style="background: #F5F5F3; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; font-weight: 700; line-height: 1.45">ואם כבד באמת – זה לא משהו שצריך לסחוב לבד.</div>
+<a href="tel:1201" style="display: flex; align-items: center; justify-content: space-between; min-height: 50px; padding: 0 14px; border-radius: 14px; background: #7A3A44; color: #F5F5F3; text-decoration: none; font-weight: 700">ער״ן – עזרה נפשית, 24/7<span style="font-family: 'Bellefair', serif; font-size: 22px; font-weight: 400">1201</span></a>
+<a href="https://sahar.org.il" target="_blank" rel="noopener" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 14px; background: #D5D5D1; color: #2B2E33; text-decoration: none; font-weight: 500; font-size: 14px">סה״ר – צ׳אט אנונימי באתר sahar.org.il</a>
+</section>
+</div>
+</sc-if>
+
+</main>
+
+<div class="cobble" aria-hidden="true" style="flex: 0 0 8px; opacity: .7"></div>
+<nav style="flex: 0 0 auto; padding: 8px 10px calc(12px + env(safe-area-inset-bottom)); background: #F5F5F3; border-top: 1.5px solid #2B2E33; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button onClick="{{t.go}}" aria-label="{{t.label}}" style="height: 54px; border: 0; border-radius: 14px; background: {{t.bg}}; color: {{t.fg}}; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.d}}"></path></svg>
+<span>{{t.label}}</span>
+</button>
+</sc-for>
+</nav>
+
+<sc-if value="{{hasModal}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 20; background: rgba(43,46,51,.55); display: flex; align-items: flex-end">
+<section class="pop" role="dialog" aria-label="{{modal.title}}" style="width: 100%; box-sizing: border-box; background: #E4E4E1; border-radius: 26px 26px 0 0; padding: 22px 20px calc(26px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; max-height: 88%; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 800; color: #7A3A44; letter-spacing: .05em">{{modal.title}}</span>
+<button onClick="{{closeModal}}" aria-label="סגירה" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #D5D5D1; color: #2B2E33; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="font-family: 'Bellefair', serif; font-size: 25px; font-weight: 400; line-height: 1.4; white-space: pre-line">{{modal.text}}</div>
+<sc-if value="{{modal.hasNote}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #555960; line-height: 1.5">{{modal.note}}</div></sc-if>
+<div style="display: flex; gap: 8px; margin-top: 4px">
+<button onClick="{{modalAgain}}" style="flex: 1; height: 50px; border: 0; border-radius: 14px; background: #2B2E33; color: #F5F5F3; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{modal.again}}</button>
+<sc-if value="{{modal.canSave}}" hint-placeholder-val="{{ true }}"><button onClick="{{modalSave}}" style="height: 50px; padding: 0 16px; border: 2px solid #2B2E33; border-radius: 14px; background: transparent; color: #2B2E33; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{modal.saveLabel}}</button></sc-if>
+</div>
+</section>
+</div>
+</sc-if>
+
+</div>
+</template>
+<script>
+{
+
+const SVGNS='http://www.w3.org/2000/svg',WH=/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/,ANY=/\{\{\s*([^}]+?)\s*\}\}/g;
+function get(sc,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;const ps=p.split('.');let v=sc[ps[0]];for(let i=1;i<ps.length&&v!=null;i++)v=v[ps[i]];return v;}
+function interp(str,sc){return str.replace(ANY,(m,p)=>{const v=get(sc,p);return v==null?'':String(v);});}
+function kids(n,sc,ns,out){for(const ch of n.childNodes)build(ch,sc,ns,out);}
+function build(n,sc,ns,out){
+  if(n.nodeType===3){out.push({t:'#',v:interp(n.nodeValue,sc)});return;}
+  if(n.nodeType!==1)return;
+  const tag=n.localName;
+  if(tag==='sc-if'){const m=WH.exec(n.getAttribute('value')||'');if(m&&get(sc,m[1]))kids(n,sc,ns,out);return;}
+  if(tag==='sc-for'){const m=WH.exec(n.getAttribute('list')||'');const list=(m&&get(sc,m[1]))||[];const as=n.getAttribute('as')||'item';list.forEach((it,i)=>{const s2=Object.create(sc);s2[as]=it;s2.$index=i;kids(n,s2,ns,out);});return;}
+  const v={t:tag,ns:(tag==='svg'||ns)?'svg':null,a:{},e:{},c:[]};
+  for(const at of n.attributes){const k=at.name;if(k.indexOf('hint-')===0)continue;const m=WH.exec(at.value);const val=m?get(sc,m[1]):interp(at.value,sc);
+    if(k.indexOf('on')===0){if(typeof val==='function')v.e[k.slice(2)]=val;continue;}v.a[k]=val;}
+  kids(n,sc,v.ns,v.c);out.push(v);
+}
+function evn(el,k){return k==='change'&&(el.localName==='textarea'||(el.localName==='input'&&el.type!=='file'))?'input':k;}
+function create(v){if(v.t==='#')return document.createTextNode(v.v);const el=v.ns?document.createElementNS(SVGNS,v.t):document.createElement(v.t);el.__a={};el.__e={};upd(el,v);return el;}
+function upd(el,v){
+  const o=el.__a;for(const k in o)if(!(k in v.a))el.removeAttribute(k);
+  for(const k in v.a){let x=v.a[k];
+    if(k==='value'&&!v.ns){x=x==null?'':String(x);if(el.value!==x)el.value=x;continue;}
+    if(x===false||x==null){el.removeAttribute(k);continue;}x=String(x);if(o[k]!==x)el.setAttribute(k,x);}
+  el.__a=v.a;
+  const oe=el.__e,ne={};for(const k in oe)if(!v.e[k])el.removeEventListener(evn(el,k),oe[k].h);
+  for(const k in v.e){const w=oe[k]||{};w.fn=v.e[k];if(!w.h){w.h=ev=>w.fn(ev);el.addEventListener(evn(el,k),w.h);}ne[k]=w;}el.__e=ne;
+  patch(el,v.c);
+}
+function patch(p,vs){let i=0;for(;i<vs.length;i++){const v=vs[i],el=p.childNodes[i];
+  if(!el){p.appendChild(create(v));continue;}
+  if(v.t==='#'?el.nodeType===3:(el.nodeType===1&&el.localName===v.t&&el.__a)){if(v.t==='#'){if(el.nodeValue!==v.v)el.nodeValue=v.v;}else upd(el,v);}
+  else p.replaceChild(create(v),el);}
+  while(p.childNodes.length>vs.length)p.removeChild(p.lastChild);}
+let comp,queued=false,prevS=null,lastScreen=null;const tpl=document.getElementById('tpl'),app=document.getElementById('app');
+function render(){const out=[];kids(tpl.content,comp.renderVals(),null,out);patch(app,out);
+  if(comp.state.screen!==lastScreen){lastScreen=comp.state.screen;const m=app.querySelector('main');if(m)m.scrollTop=0;}}
+class DCLogic{constructor(p){this.props=p||{};this.state={};}
+  setState(u){const prev=this.state;const part=typeof u==='function'?u(prev,this.props):u;this.state=Object.assign({},prev,part);
+    if(!comp||this!==comp)return;if(!queued){queued=true;prevS=prev;queueMicrotask(()=>{queued=false;const ps=prevS;render();if(comp.componentDidUpdate)comp.componentDidUpdate(comp.props,ps);});}}
+  forceUpdate(){this.setState({});}}
+
+
+var DAY = 86400000, KEY = 'od-lo-avda-tikvatenu-v1';
+var INK = '#2B2E33', PAPER = '#F5F5F3', RED = '#7A3A44';
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function today0() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function plus(n) { var d = today0(); d.setDate(d.getDate() + n); return iso(d); }
+function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getTime(); }
+function dd(s) { return Math.round((parse(s) - today0().getTime()) / DAY); }
+function fmt(t) { return new Date(t).toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' }); }
+function rnd(len, not) { if (len < 2) return 0; var n; do { n = Math.floor(Math.random() * len); } while (n === not); return n; }
+function chip(on) { return on ? { bg: INK, fg: PAPER } : { bg: 'transparent', fg: INK }; }
+
+var CATS = [
+  { id: 'trip', label: 'טיולים וחופשות', c: '#2B2E33' }, { id: 'love', label: 'אנשים שאני אוהבת', c: '#7A3A44' },
+  { id: 'show', label: 'הופעות וסרטים', c: '#5E5470' }, { id: 'food', label: 'אוכל וחוויות', c: '#7E5A3C' },
+  { id: 'goal', label: 'מטרות אישיות', c: '#4A6658' }, { id: 'small', label: 'דברים קטנים', c: '#4F5A6E' },
+  { id: 'dream', label: 'חלומות לעתיד', c: '#4B6478' }];
+function cat(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i]; return CATS[5]; }
+
+var RCATS = [['all', 'הכול'], ['dark', 'הומור שחור במידה'], ['love', 'תקווה רומנטית'], ['adv', 'הרפתקאות'], ['il', 'הומור ישראלי'], ['phil', 'פילוסופי'], ['mine', 'שלי']];
+var REASONS = [
+  { c: 'dark', t: 'עוד לא ראית את כל הפרקים של הסדרה שאת אוהבת.', n: 'והעונה הבאה כבר בצילומים.' },
+  { c: 'dark', t: 'מישהו צריך לאכול את כל האוכל הטעים הזה.', f: 1 },
+  { c: 'dark', t: 'את לא יכולה לתת ליום שלישי לנצח.' },
+  { c: 'dark', t: 'יש עוד אנשים שצריכים לשמוע את הדעות הלא מבוקשות שלך.' },
+  { c: 'dark', t: 'עוד לא החזרת את הספר לספרייה. יש לך התחייבויות.' },
+  { c: 'dark', t: 'מישהו צריך להחזיר לאמא שלך את קופסת הטאפרוור.', n: 'היא זוכרת. היא תמיד זוכרת.' },
+  { c: 'dark', t: 'את עוד לא יודעת איזה אוכל תאכלי בחופשה הבאה. חבל למות בלי המידע הזה.', f: 1 },
+  { c: 'dark', t: 'יום אחד תצחקי על התקופה הזאת. בתקווה לא בקול רם מדי.' },
+  { c: 'dark', t: 'עוד לא טעמת את כל הקינוחים.', n: 'חלקם עוד לא הומצאו. מישהו צריך לבדוק אותם.', f: 1 },
+  { c: 'love', t: 'אולי עוד תפגשי מישהו שיגרום לך להרגיש שהגעת הביתה.' },
+  { c: 'love', t: 'יש עוד שיחות של ארבע שעות שעדיין לא התקיימו.' },
+  { c: 'love', t: 'יש אנשים שעוד לא יודעים כמה הם הולכים לאהוב אותך.' },
+  { c: 'love', t: 'יש אנשים שעוד לא פגשת, והם הולכים להיות החברים הכי טובים שלך.' },
+  { c: 'love', t: 'יש עוד חתונות לרקוד בהן, טיסות לאחר אליהן, שירים לצרוח באוטו ואנשים להתאהב בהם.' },
+  { c: 'adv', t: 'יש בעולם מקומות שעוד לא ראית.' },
+  { c: 'adv', t: 'עוד לא ישבת במסעדה קטנה בעיר זרה והרגשת שהגעת למקום הנכון.', f: 1 },
+  { c: 'adv', t: 'עוד לא שרת את השיר הזה מול קהל שלם.' },
+  { c: 'adv', t: 'עוד לא קנית כרטיס טיסה בהחלטה של רגע.' },
+  { c: 'adv', t: 'עוד לא ראית את כל השקיעות היפות בעולם. לא חבל?' },
+  { c: 'adv', t: 'מתישהו יהיה לך יום חופש באמצע השבוע. תחשבי על זה.' },
+  { c: 'il', t: 'עוד לא הגיע הזמן להגיד ״היה פה יותר טוב פעם״.' },
+  { c: 'il', t: 'יש עוד פקקים לעבור ועוד קפה לשתות.', f: 1 },
+  { c: 'il', t: 'המדינה הזאת עוד תפתיע אותך. לא בהכרח לטובה, אבל תפתיע.' },
+  { c: 'il', t: 'ההמנון שלנו נקרא ״התקווה״. לא ״אולי״. לא ״נראה״.', n: 'אפילו המדינה הימרה על זה.' },
+  { c: 'il', t: 'בורקס חם ביום שישי בבוקר.', n: 'אין לזה הערת שוליים. זה פשוט נכון.', f: 1 },
+  { c: 'il', t: 'יש סיכוי לא רע שמחר יהיה פחות גרוע. סטטיסטית, אנחנו חייבות לתת לזה צ׳אנס.' },
+  { c: 'il', t: 'עוד לא אכלת את הסביח הכי טוב בחיים שלך.', n: 'הוא קיים. הוועדה בודקת סניפים.', f: 1 },
+  { c: 'phil', t: 'העולם גדול יותר מהשבוע האחרון שלך.' },
+  { c: 'phil', t: 'לא כל מה שטוב עוד קרה.' },
+  { c: 'phil', t: 'החיים לא חייבים להיות מופלאים בכל יום כדי להיות מופלאים בסך הכול.' },
+  { c: 'phil', t: 'לא עבדת כל כך קשה כדי להפסיד את הפרק שבו הדברים מתחילים להסתדר.' },
+  { c: 'phil', t: 'חכי לפחות עד שתראי איך הסיפור הזה נגמר.' },
+  { c: 'phil', t: 'ההיסטוריה מלאה באנשים שלא ידעו שבדיוק עכשיו הם חיים את הפרק המעניין.' },
+  { c: 'phil', t: 'הכול זמני. גם הפקקים, גם המבוכה, וגם התחושה שהכול תקוע.' },
+  { c: 'phil', t: 'אין לך מושג כמה דברים טובים עדיין לא קרו לך.' }];
+
+var LINES = ['החיים הם לא תמיד פיקניק, אבל לפעמים יש פיקניק.', 'המצב אולי לא מזהיר, אבל לפחות יש לנו עבר מפואר ועתיד לא ידוע.', 'תני לעולם עוד הזדמנות להרשים אותך.', 'יום אחד יהיה לך סיפור מצחיק על היום הזה.', 'היקום עוד לא סיים להגיש לך הפתעות. חלקן אפילו נעימות.', 'יש עוד שירים שלא שמעת, ושעתידים לשנות לך את החיים.', 'לא אופטימיות נאיבית. אופטימיות עקשנית.', 'עוד לא ראינו הכול. עוד לא היינו בכל המקומות. עוד לא הכרנו את כל האנשים.'];
+var NOTICES = ['לאחר דיון ממושך הוחלט כי יש הצדקה להמשיך לפחות עד סוף השבוע.', 'הוועדה בחנה את המצב וקבעה: הוא לא מזהיר, אבל יש על מה לדבר.', 'בהתאם לתקנה 4(ב), חל איסור על ייאוש לפני הקפה של הבוקר.', 'בקשתך לוותר על הכול נדחתה. ניתן להגיש ערעור בעוד כשלושים שנה.', 'התקווה עודכנה בהצלחה. לא נדרשת פעולה נוספת מצדך.', 'הודעה לציבור: עומס זמני בייאוש. הצוותים שלנו פועלים לתיקון התקלה.', 'הוחלט פה אחד: גם יום סתמי נחשב יום. אין צורך להצדיק אותו.'];
+var PROPHECIES = ['בחודשים הקרובים צפויה עלייה חדה בצריכת קפה, נסיעות לא מתוכננות ואפשרות להיכרות מעניינת.', 'הכוכבים מסתדרים לטובתך. בכל זאת מומלץ לבדוק את מצב הכביסה.', 'בשבוע הבא תצחקי ממשהו שלא היה אמור להיות מצחיק, במקום הכי לא מתאים.', 'צפויה לך שיחה ארוכה מהמתוכנן עם מישהו שמבין אותך. הסוללה לא תספיק.', 'תחזית לטווח ארוך: יותר טוב ממה שנדמה כרגע. רמת ודאות: עקשנית.', 'מישהו מהעבר יפתיע אותך. נקווה שבטוב, ולא ב״היי, מה נשמע?״ בשתיים בלילה.'];
+var NEWS = ['מקורות מדווחים: צפוי יום יפה מתישהו בקרוב. הציבור מתבקש להישאר רגוע.', 'דרמה בשוק: מחיר הייאוש צנח לשפל של כל הזמנים.', 'מחקר חדש: רוב השקיעות בעולם עדיין לא נצפו על ידך.', 'גורמים במערכת: ״הפקק באיילון זמני. כמו הכול.״', 'בלעדי: האביב אישר את הגעתו. יגיע באיחור קל, כמקובל.', 'דיווח: חתול ברחוב שלך שוקל ברצינות לתת לך ללטף אותו.'];
+var ANNOUNCE = ['הציבור מתבקש שלא להסיק מסקנות לגבי עתידו על סמך יום שלישי.', 'במקומות מסוימים צפויה התרגשות בלתי מוסברת, ובדרום הארץ ייתכנו געגועים לירושלים.', 'נהגות בכביש החוף מתבקשות לפתוח חלון, להגביר את השיר ולצרוח. זה מותר.', 'מבזק: טרם נמצא אדם שהתחרט על כוס מים. החקירה נמשכת.', 'בצפון ובמרכז עננות חלקית של ספקות. לקראת הערב צפויה התבהרות.'];
+var SONGS = [
+  { t: 'עוד לא תמו כל פלאייך', cr: 'מילים: יורם טהרלב · לחן: רמי קלינשטיין', why: 'שיר אהבה לארץ שעוד לא נגמרו לה ההפתעות. השם לבד שווה האזנה.' },
+  { t: 'העיר באפור', cr: 'מילים ולחן: נעמי שמר · ביצוע: שלישיית גשר הירקון', why: 'נכתב בפריז של סוף 1964, בסתיו אפור. השיר שהאפליקציה הזאת לבשה את צבעיו.' },
+  { t: 'מחר', cr: 'מילים ולחן: נעמי שמר', why: 'שיר שכולו ציפייה למחר שעוד יבוא. מומלץ במיוחד בערבים ארוכים.' },
+  { t: 'לו יהי', cr: 'מילים ולחן: נעמי שמר', why: 'משאלה קטנה שהפכה לשיר של דור שלם.' },
+  { t: 'על כל אלה', cr: 'מילים ולחן: נעמי שמר', why: 'שיר תודה על המתוק ועל המר, יחד.' },
+  { t: 'בשנה הבאה', cr: 'מילים: אהוד מנור · לחן: נורית הירש', why: 'רשימת משאלות לשנה שעוד לא הגיעה. כלומר, בדיוק מה שהאפליקציה הזאת עושה.' },
+  { t: 'אין לי ארץ אחרת', cr: 'מילים: אהוד מנור · לחן: קורין אלאל', why: 'על אהבה לארץ גם כשהיא לא פשוטה.' },
+  { t: 'שיר לשלום', cr: 'מילים: יעקב רוטבליט · לחן: יאיר רוזנבלום', why: 'נכתב ללהקת הנח״ל ולא הפסיק להיות מושר מאז.' },
+  { t: 'יהיה טוב', cr: 'מילים: יהונתן גפן ודוד ברוזה · לחן: דוד ברוזה', why: 'השם אומר הכול. השיר אומר גם למה.' },
+  { t: 'אני ואתה', cr: 'מילים: אריק איינשטיין · לחן: מיקי גבריאלוב', why: 'שני אנשים, תוכנית לשנות את העולם, וכנות על זה שזה לא פשוט.' },
+  { t: 'מילה טובה', cr: 'מילים: יעקב גלעד · לחן: יהודית רביץ', why: 'על הכוח של מילה טובה אחת ברגע הנכון.' },
+  { t: 'שיר בוקר', cr: 'מילים: נתן אלתרמן · לחן: דניאל סמבורסקי', why: 'שמש, עבודה ובנייה. האנרגיה של בוקר שעוד לא החליט להיות רע.' },
+  { t: 'הליכה לקיסריה', cr: 'מילים: חנה סנש · לחן: דוד זהבי', why: 'שיר-תפילה קצר שנכתב על חוף הים, על הרצון שהדברים היפים לא ייגמרו.' },
+  { t: 'גשר צר מאוד', cr: 'מילים: רבי נחמן מברסלב · לחן: ברוך חייט', why: 'העולם צר, הגשר צר, והעיקר — את יודעת את ההמשך.' }];
+
+var QCATS = [['all', 'הכול'], ['good', 'עוד יהיה טוב'], ['notlost', 'לא הכול אבוד'], ['road', 'לצאת לדרך'], ['long', 'געגוע למה שעוד לא קרה'], ['land', 'אהבת הארץ והחיים'], ['brave', 'אומץ להמשיך'], ['days', 'ימים יפים עוד לפנינו'], ['cyn', 'קצת ציניות על החיים'], ['unseen', 'תקווה גם כשלא רואים'], ['small', 'רגעים קטנים של אושר']];
+var Q = [
+  { c: 'notlost', t: 'עוֹד לֹא אָבְדָה תִּקְוָתֵנוּ', who: 'נפתלי הרץ אימבר', src: '״התקווה״ (נוסח ההמנון)', k: 'מקור', n: 'נכון למועד פרסום ההודעה, טרם התקבלו ראיות חד-משמעיות, אך הוחלט להמשיך במעקב.' },
+  { c: 'good', t: 'וְיֵשׁ תִּקְוָה לְאַחֲרִיתֵךְ', who: 'תנ״ך', src: 'ירמיהו לא, טז', k: 'מקור', n: 'הסעיף לא כולל תאריך יעד. אבל הוא כן כולל ״יש״.' },
+  { c: 'unseen', t: 'שׁוּבוּ לְבִצָּרוֹן אֲסִירֵי הַתִּקְוָה', who: 'תנ״ך', src: 'זכריה ט, יב', k: 'מקור', n: 'אסירות התקווה: הכינוי הרשמי של משתמשות האפליקציה. אין שחרור מוקדם.' },
+  { c: 'good', t: 'בָּעֶרֶב יָלִין בֶּכִי וְלַבֹּקֶר רִנָּה', who: 'תנ״ך', src: 'תהלים ל, ו', k: 'מקור', n: 'שעות הפעילות של הבכי: ערב בלבד. בבוקר רינה, או לפחות קפה.' },
+  { c: 'brave', t: 'הַזֹּרְעִים בְּדִמְעָה בְּרִנָּה יִקְצֹרוּ', who: 'תנ״ך', src: 'תהלים קכו, ה', k: 'מקור', n: 'מועד הקציר המדויק לא נמסר. הוועדה ממליצה להשקות בינתיים.' },
+  { c: 'small', t: 'וּמָתוֹק הָאוֹר וְטוֹב לַעֵינַיִם לִרְאוֹת אֶת הַשָּׁמֶשׁ', who: 'תנ״ך', src: 'קהלת יא, ז', k: 'מקור', n: 'אפילו קהלת, שחשב שהכול הבל, עשה חריג לשמש.' },
+  { c: 'long', t: 'תּוֹחֶלֶת מְמֻשָּׁכָה מַחֲלָה לֵב, וְעֵץ חַיִּים תַּאֲוָה בָאָה', who: 'תנ״ך', src: 'משלי יג, יב', k: 'מקור', n: 'ההסבר הלא רשמי לקיומו של מונה הציפיות.' },
+  { c: 'road', t: 'כִּי קָרוֹב אֵלֶיךָ הַדָּבָר מְאֹד, בְּפִיךָ וּבִלְבָבְךָ לַעֲשֹׂתוֹ', who: 'תנ״ך', src: 'דברים ל, יד', k: 'מקור', n: 'לא בשמיים ולא מעבר לים. כלומר, אין תירוץ של טיסה בהמתנה.' },
+  { c: 'land', t: 'עֵץ חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ, וְתֹמְכֶיהָ מְאֻשָּׁר', who: 'תנ״ך', src: 'משלי ג, יח', k: 'מקור', n: 'המלצת הוועדה: להחזיק חזק. גם אם לפעמים יש קוצים.' },
+  { c: 'brave', t: 'וְקוֹוֵי ה׳ יַחֲלִיפוּ כֹחַ', who: 'תנ״ך', src: 'ישעיהו מ, לא', k: 'מקור', n: 'תקווה כאנרגיה מתחדשת. משרד האנרגיה עוד לא חזר אלינו.' },
+  { c: 'cyn', t: 'לַכֹּל זְמָן, וְעֵת לְכָל חֵפֶץ תַּחַת הַשָּׁמָיִם', who: 'תנ״ך', src: 'קהלת ג, א', k: 'מקור', n: 'כולל עת לשבת על הספה ולא לעשות כלום. זה כתוב.' },
+  { c: 'small', t: 'זֶה הַיּוֹם עָשָׂה ה׳, נָגִילָה וְנִשְׂמְחָה בוֹ', who: 'תנ״ך', src: 'תהלים קיח, כד', k: 'מקור', n: 'גם אם זה יום שלישי. במיוחד אם זה יום שלישי.' },
+  { c: 'good', t: 'חֲדָשִׁים לַבְּקָרִים, רַבָּה אֱמוּנָתֶךָ', who: 'תנ״ך', src: 'איכה ג, כג', k: 'מקור', n: 'גם מהספר הכי עצוב בתנ״ך יוצא בוקר חדש.' },
+  { c: 'road', t: 'קוּמִי אוֹרִי כִּי בָא אוֹרֵךְ', who: 'תנ״ך', src: 'ישעיהו ס, א', k: 'מקור', n: 'הוראה ברורה: לקום. ההארה תגיע בהמשך.' },
+  { c: 'brave', t: 'חֲזַק וֶאֱמָץ, אַל תַּעֲרֹץ וְאַל תֵּחָת', who: 'תנ״ך', src: 'יהושע א, ט', k: 'מקור', n: 'נאמר ליהושע לפני כניסה לארץ. תקף גם לפני ישיבת צוות.' },
+  { c: 'days', t: 'כִּי הִנֵּה הַסְּתָו עָבָר, הַגֶּשֶׁם חָלַף הָלַךְ לוֹ. הַנִּצָּנִים נִרְאוּ בָאָרֶץ', who: 'תנ״ך', src: 'שיר השירים ב, יא–יב', k: 'מקור', n: 'תחזית עתיקה, ועדיין מדויקת יותר מהאפליקציה בטלפון.' },
+  { c: 'land', t: 'עֹד כָּל יְמֵי הָאָרֶץ, זֶרַע וְקָצִיר וְקֹר וָחֹם וְקַיִץ וָחֹרֶף וְיוֹם וָלַיְלָה לֹא יִשְׁבֹּתוּ', who: 'תנ״ך', src: 'בראשית ח, כב', k: 'מקור', n: 'ההבטחה הרשמית הראשונה שגם החורף הזה ייגמר.' },
+  { c: 'unseen', t: 'קַוֵּה אֶל ה׳, חֲזַק וְיַאֲמֵץ לִבֶּךָ, וְקַוֵּה אֶל ה׳', who: 'תנ״ך', src: 'תהלים כז, יד', k: 'מקור', n: 'ההוראה מופיעה פעמיים באותו פסוק. כנראה ידעו שנשכח.' },
+  { c: 'small', t: 'לֵב שָׂמֵחַ יֵיטִיב גֵּהָה', who: 'תנ״ך', src: 'משלי יז, כב', k: 'מקור', n: 'אישור מוקדם לכך שצחוק הוא תרופה. קופות החולים טרם הגיבו.' },
+  { c: 'long', t: 'וְיָשְׁבוּ אִישׁ תַּחַת גַּפְנוֹ וְתַחַת תְּאֵנָתוֹ וְאֵין מַחֲרִיד', who: 'תנ״ך', src: 'מיכה ד, ד', k: 'מקור', n: 'החזון המקורי של מרפסת שקטה.' },
+  { c: 'notlost', t: 'וְנָתַתִּי רוּחִי בָכֶם וִחְיִיתֶם', who: 'תנ״ך', src: 'יחזקאל לז, יד', k: 'מקור', n: 'מתוך חזון העצמות היבשות. אם הן קמו, גם את תקומי מהספה.' },
+  { c: 'cyn', t: 'לֹא עָלֶיךָ הַמְּלָאכָה לִגְמֹר, וְלֹא אַתָּה בֶן חוֹרִין לִבָּטֵל מִמֶּנָּה', who: 'רבי טרפון', src: 'משנה, אבות ב, טז', k: 'מקור', n: 'התקדים ההיסטורי הראשון ל״לא חייבים לסיים את כל הרשימה היום״.' },
+  { c: 'road', t: 'וְאִם לֹא עַכְשָׁיו, אֵימָתַי?', who: 'הלל', src: 'משנה, אבות א, יד', k: 'מקור', n: 'שאלה רטורית. אבל אם בכל זאת תעני ״מחר״, זה גם בסדר.' },
+  { c: 'notlost', t: 'אֵין שׁוּם יֵאוּשׁ בָּעוֹלָם כְּלָל', who: 'רבי נחמן מברסלב', src: 'ליקוטי מוהר״ן תניינא, תורה ע״ח', k: 'מקור', n: 'הוועדה בדקה: נמצאו כמה ייאושים קטנים, כולם בלי רישיון.' },
+  { c: 'days', t: 'מִצְוָה גְּדוֹלָה לִהְיוֹת בְּשִׂמְחָה תָּמִיד', who: 'רבי נחמן מברסלב', src: 'ליקוטי מוהר״ן תניינא, תורה כ״ד', k: 'מקור', n: '״תמיד״ זה יעד שאפתני. הוועדה תסתפק בלפעמים.' },
+  { c: 'brave', t: 'כָּל הָעוֹלָם כֻּלּוֹ גֶּשֶׁר צַר מְאֹד, וְהָעִקָּר לֹא יִתְפַּחֵד כְּלָל', who: 'רבי נחמן מברסלב', src: 'ליקוטי מוהר״ן תניינא, תורה מ״ח', k: 'מקור', n: 'בגרסה המושרת: ״והעיקר לא לפחד כלל״. הוועדה מאשרת את שתיהן.' },
+  { c: 'unseen', t: 'שַׂחֲקִי, שַׂחֲקִי עַל הַחֲלוֹמוֹת, זוּ אֲנִי הַחוֹלֵם שָׂח', who: 'שאול טשרניחובסקי', src: '״אני מאמין״ (1892)', k: 'מקור', n: 'מותר לצחוק על החלומות. אסור להפסיק לחלום אותם.' },
+  { c: 'road', t: 'אִם תִּרְצוּ, אֵין זוֹ אַגָּדָה', who: 'בנימין זאב הרצל', src: 'המוטו של ״אלטנוילנד״ (1902), בתרגום העברי המקובל', k: 'מקור', n: 'תנאי שימוש: צריך לרצות בפועל. רצון תיאורטי לא נחשב.' },
+  { c: 'good', t: 'רבין אמר שתמיד האמין שרוב העם רוצה בשלום ומוכן ליטול סיכונים למענו.', who: 'יצחק רבין', src: 'מדבריו בעצרת השלום בתל אביב, 4 בנובמבר 1995', k: 'פרפרזה', n: '' },
+  { c: 'cyn', t: 'במזרח התיכון, מי שלא מאמין בניסים אינו ריאליסט.', who: 'דוד בן־גוריון', src: 'אמירה מפורסמת; לא אותר מקור כתוב מדויק, והנוסח משתנה ממקור למקור', k: 'מיוחס', n: 'ניתוח הוועדה: כנראה הדבר הכי ריאליסטי שנאמר באזור.' }];
+var KIND_BG = { 'מקור': '#4A6658', 'פרפרזה': '#4B6478', 'מיוחס': '#7E5A3C' };
+
+var TIMELINE = [
+  { when: 'גלות בבל', t: 'מַחְשְׁבוֹת שָׁלוֹם וְלֹא לְרָעָה, לָתֵת לָכֶם אַחֲרִית וְתִקְוָה', src: 'ירמיהו כט, יא, מתוך המכתב לגולים', kind: 'מקור' },
+  { when: 'שיבת ציון', t: 'בְּשׁוּב ה׳ אֶת שִׁיבַת צִיּוֹן, הָיִינוּ כְּחֹלְמִים', src: 'תהלים קכו, א', kind: 'מקור' },
+  { when: 'סוף שנות ה־70 של המאה ה־19', t: 'משורר צעיר ונודד בשם נפתלי הרץ אימבר כותב שיר בשם ״תקוותנו״. בתוך כמה עשורים הוא יהפוך להמנון של עם.', src: 'רקע היסטורי', kind: 'תיאור' },
+  { when: '1892', t: 'שאול טשרניחובסקי, משורר צעיר, כותב את ״אני מאמין״: שיר שמתחיל בצחוק על החלומות ונגמר באמונה בעתיד.', src: 'רקע היסטורי', kind: 'תיאור' },
+  { when: '3 בספטמבר 1897 · אחרי הקונגרס בבאזל', t: 'הרצל כותב ביומנו שבבאזל ייסד את מדינת היהודים; אם יאמר זאת היום בקול יצחקו לו, אבל בעוד חמישים שנה כולם יבינו.', src: 'יומני הרצל', kind: 'פרפרזה' },
+  { when: '14 במאי 1948', t: 'ביום הכרזת המדינה כותב בן־גוריון ביומנו שבזמן שכל הארץ חוגגת, הוא מרגיש כמו אבל בין השמחים. גם ביום הכי גדול מותר להרגיש מורכב.', src: 'יומן בן־גוריון', kind: 'פרפרזה' },
+  { when: '4 בנובמבר 1995 · כיכר מלכי ישראל', t: 'בעצרת השלום אומר רבין שלחם כל עוד לא היה סיכוי לשלום, ושהוא מאמין שעכשיו יש סיכוי, סיכוי גדול. העצרת ננעלת ב״שיר לשלום״.', src: 'מנאום רבין בעצרת', kind: 'פרפרזה' },
+  { when: 'היום', t: 'וזה הפרק שלך. עוד לא כתוב.', src: 'ועדת התקווה', kind: 'הערת הוועדה' }];
+
+var STYLES = [
+  { id: 'zion', label: 'נאום ציוני דרמטי', texts: ['אחיותיי! בנותיי! בנות דודתי!\nעמדנו מול מדבר, ביצה ותור בדואר. נעמוד גם מול השבוע הזה.\nההיסטוריה מביטה בך, והיא מחכה שתקומי מהספה. לא חייבים מהר. רק לקום.', 'גבירותיי, ובעיקר גבירתי:\nאת הדרך הזאת לא סללו כדי שתוותרי עליה ביום רביעי בצהריים.\nקדימה. בצעד בטוח, ואם אפשר, עם קפה.'] },
+  { id: 'poet', label: 'מונולוג של משורר בבית קפה', texts: ['ערב יורד על העיר כמו כובע גדול מדי.\nבבית קפה אחד עוד דולק אור, ומישהו שם בטוח שמחר יהיה אחרת.\nתני לו להיות צודק הפעם.', 'הלילה הזה לא שלך, אבל הבוקר שאחריו כן.\nהוא כבר בדרך, עם עיתון מתחת לבית השחי וריח של לחמניות.'] },
+  { id: 'bench', label: 'עצה של משוררת על ספסל בשדרה', texts: ['שבי רגע. תסתכלי על העץ הזה:\nגם הוא לא פורח כל השנה, ואף אחד לא כועס עליו.\nגם עלייך לא.', 'אל תמהרי לסכם את היום.\nימים נוטים להשתנות לקראת הערב, כמו אנשים טובים.'] },
+  { id: 'pm', label: 'הודעה ממשרד ראש ועדת התקווה', texts: ['ראש ועדת התקווה מסר הערב:\n״המצב אינו מזהיר, אך יציב. החלטנו להמשיך.\nבהתאם, אושר תקציב חירום של שוקולד אחד.״', 'לשכת ראש ועדת התקווה מודיעה:\nבשל עומס רגשי, יום שלישי הוכרז כיום לא מחייב.\nההחלטה נכנסת לתוקף מיד.'] },
+  { id: 'palmach', label: 'מפקד פלמ״ח לפני יציאה לדרך', texts: ['חבר׳ה, תקשיבו.\nהדרך ארוכה והמימייה חצי מלאה. אני אומר: חצי מלאה.\nיוצאים בשקט, שרים בעלייה, ולא משאירים אף אחת מאחור. במיוחד לא אותך.', 'בלי נאומים. רק דבר אחד:\nמי שהגיעה עד כאן, תגיע גם לגבעה הבאה.\nקדימה, צעד אחרי צעד. פינג׳אן מחכה למעלה.'] }];
+var SPEECH_NOTE = 'טקסט מקורי של ועדת התקווה, בהשראת סגנון כללי. לא ציטוט, ואף אחד לא אמר אותו.';
+
+var MISSIONS = ['מצאי משהו יפה בדרך הביתה.', 'שלחי הודעה למישהו שלא דיברת איתו מזמן.', 'אכלי משהו שאת אוהבת. לאט.', 'שימי שיר שאת אוהבת ורקדי שלוש דקות. אף אחד לא מסתכל.', 'מצאי סיבה אחת לצחוק היום.', 'תכנני משהו קטן שאת מחכה לו, והוסיפי אותו למונה.', 'צאי למרפסת והסתכלי על השמיים דקה שלמה. בלי טלפון.', 'הכיני תה ושתי אותו כשהוא עוד חם. אירוע נדיר.', 'כתבי שלושה דברים שהיו בסדר היום.', 'צלמי משהו מכוער ומצאי בו משהו יפה.', 'תגידי תודה בקול למישהו. גם נהג האוטובוס נחשב.'];
+var SCRATCH = ['הפתעה: היום מותר קינוח לפני האוכל. באישור הוועדה.', 'משימה: הזמיני את עצמך לקפה במקום שלא היית בו אף פעם.', 'חוויה: לכי ברחוב שאת אף פעם לא הולכת בו.', 'זכית ב־15 דקות בלי שום דבר מועיל. חובה לנצל.', 'נבדק ואושר: את יותר מצחיקה ממה שאת חושבת.', 'משימה: שמעי אלבום שלם, מההתחלה עד הסוף, כמו פעם.', 'זכית ב: תנומה. לא חייבים לממש היום, אבל זה בתוקף.'];
+var RANKS = [[0, 'מועמדת לתקווה'], [30, 'תושבת זמנית של התקווה'], [80, 'אזרחית מן המניין'], [150, 'אזרחית ותיקה של התקווה'], [300, 'חברת כבוד בוועדה']];
+var CHECKS = [['שתיתי מים', 'לא קפה. מים. שקופים כאלה.'], ['אכלתי משהו שיש לו צבע', 'במבה נחשבת. בקושי.'], ['יצאתי לחמש דקות של אור', 'גם מרפסת נחשבת. גם חלון, בימים קשים.'], ['שלחתי הודעה למישהו שאוהב אותי', 'אפילו סטיקר. במיוחד סטיקר.']];
+var CHECK_MSGS = ['בסדר גמור. מתחילים מכוס מים. רק אחת.', 'יופי. המערכת מאתחלת.', 'חצי דרך. זה כבר יותר ממה שרוב ימי ראשון עושים.', 'כמעט אדם חדש. טוב, אותו אדם, עם יותר מים.', 'מבחינה טכנית את מתפקדת להפליא. היום עשית מספיק.'];
+var MEM_TYPES = ['רגע טוב', 'משהו מצחיק', 'משפט ששמעתי', 'זיכרון'];
+var TABS = [
+  { id: 'home', label: 'בית', d: 'M4 11l8-7 8 7v9h-5v-6h-6v6H4z' },
+  { id: 'expect', label: 'ציפיות', d: 'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9' },
+  { id: 'why', label: 'סיבות', d: 'M12 3l2.2 5.6L20 9.3l-4.5 3.9L17 19l-5-3.1L7 19l1.5-5.8L4 9.3l5.8-.7z' },
+  { id: 'words', label: 'מילים', d: 'M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z' },
+  { id: 'more', label: 'משרדים', d: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' }];
+var SUBS = { radio: 1, committee: 1, archive: 1, letters: 1, places: 1, hard: 1 };
+
+function seed() {
+  var now = Date.now();
+  return {
+    items: [
+      { id: 1, name: 'סוף השבוע. שקשוקה. שקט.', date: plus(2), cat: 'small', desc: '' },
+      { id: 2, name: 'ארוחת שישי אצל סבתא', date: plus(6), cat: 'love', desc: 'הקציצות. אין צורך להרחיב.' },
+      { id: 3, name: 'החופשה באילת', date: plus(12), cat: 'trip', desc: 'ים, דגים, ושום מייל.' },
+      { id: 4, name: 'הופעה בקיסריה', date: plus(40), cat: 'show', desc: 'לצרוח את כל המילים, גם את אלה שאני לא יודעת.' },
+      { id: 5, name: 'סיום הקורס', date: plus(75), cat: 'goal', desc: '' },
+      { id: 6, name: 'לראות את הזוהר הצפוני', date: '', cat: 'dream', desc: '' },
+      { id: 7, name: 'לגור תקופה בחו״ל', date: '', cat: 'dream', desc: '' },
+      { id: 8, name: 'לפגוש אנשים חדשים', date: '', cat: 'love', desc: '' },
+      { id: 9, name: 'לצאת להרפתקה לא מתוכננת', date: '', cat: 'trip', desc: '' },
+      { id: 10, name: 'למצוא את המקום שבו ארגיש בבית', date: '', cat: 'dream', desc: '' }],
+    memories: [
+      { id: 11, type: 'משהו מצחיק', text: 'הפעם ההיא שצחקתי עד שיצא לי קפה מהאף. (דוגמה מהוועדה. אפשר למחוק.)', img: '', t: now },
+      { id: 12, type: 'רגע טוב', text: 'שקיעה בים, ומישהו ניגן בגיטרה לא רע בכלל. (דוגמה מהוועדה.)', img: '', t: now }],
+    letters: [{ id: 13, text: 'אם את קוראת את זה, סימן שפתחת את האפליקציה. זה כבר יותר ממה שהרבה אנשים עשו היום.\nהוועדה גאה בך.\nבינתיים, ממשיכים.\n\n— ועדת התקווה', openAt: now - 1000, t: now }],
+    places: [
+      { id: 14, name: 'הזוהר הצפוני', why: 'טרומסו, נורווגיה. בחורף. עם תרמוס.' },
+      { id: 15, name: 'שוק בפלרמו', why: 'לאכול משהו שאין לי מושג מה הוא.' },
+      { id: 16, name: 'קיוטו', why: 'באביב, כשהדובדבנים פורחים.' }],
+    favs: [], mine: [], points: 0, days: [], early: false, birthday: '', added: 0, memAdded: 0, wrote: 0, nextId: 100
+  };
+}
+var PERSIST = ['items', 'memories', 'letters', 'places', 'favs', 'mine', 'points', 'days', 'early', 'birthday', 'added', 'memAdded', 'wrote', 'nextId'];
+function load() { try { var s = window.localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function readImg(file, cb) {
+  if (!file) return;
+  var r = new FileReader();
+  r.onload = function () {
+    var im = new Image();
+    im.onload = function () {
+      var m = 520, sc = Math.min(1, m / Math.max(im.width, im.height));
+      var cv = document.createElement('canvas'); cv.width = Math.round(im.width * sc); cv.height = Math.round(im.height * sc);
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      cb(cv.toDataURL('image/jpeg', 0.72));
+    };
+    im.src = r.result;
+  };
+  r.readAsDataURL(file);
+}
+function nextBday(b) {
+  if (!b) return 0; var p = b.split('-'); var t = today0(); var d = new Date(t.getFullYear(), +p[1] - 1, +p[2]);
+  if (d.getTime() <= t.getTime()) d = new Date(t.getFullYear() + 1, +p[1] - 1, +p[2]); return d.getTime();
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var base = Object.assign(seed(), load() || {});
+    var td = iso(today0());
+    if (base.days.indexOf(td) === -1) base.days = base.days.concat([td]);
+    if (new Date().getHours() < 10) base.early = true;
+    this.state = Object.assign(base, {
+      screen: (props && props.startScreen) || 'home', now: Date.now(),
+      notice: rnd(NOTICES.length), line: rnd(LINES.length), news: rnd(NEWS.length), hq: rnd(Q.length),
+      rcat: 'all', reason: null, rno: 1, myDraft: '',
+      qcat: 'all', wq: 0, style: 'zion',
+      showForm: false, editId: null, fName: '', fDate: '', fCat: 'small', fDesc: '', fImg: '', fErr: '',
+      modal: null, toast: '',
+      mission: rnd(MISSIONS.length), sc: rnd(SCRATCH.length), taps: 0,
+      radio: { song: rnd(SONGS.length), q: rnd(Q.length), f: rnd(PROPHECIES.length), a: rnd(ANNOUNCE.length) },
+      memIdx: 0, memType: 'רגע טוב', memDraft: '', memImg: '',
+      lText: '', lWhen: 'month', lCustom: '', lErr: '',
+      pName: '', pWhy: '', checks: [false, false, false, false]
+    });
+    this.state.reason = this.pickReason('all', null);
+    this.state.memIdx = rnd(this.state.memories.length);
+  }
+  componentDidMount() { this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000); this.persist(); }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.tt); }
+  componentDidUpdate(pp, ps) { for (var i = 0; i < PERSIST.length; i++) if (ps[PERSIST[i]] !== this.state[PERSIST[i]]) { this.persist(); return; } }
+  persist() { var o = {}; var s = this.state; PERSIST.forEach(function (k) { o[k] = s[k]; }); try { window.localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  say(msg) { clearTimeout(this.tt); this.setState({ toast: msg }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  pool(c) {
+    var mine = (this.state ? this.state.mine : []).map(function (t) { return { c: 'mine', t: t }; });
+    var all = REASONS.concat(mine);
+    return c === 'all' ? all : all.filter(function (r) { return r.c === c; });
+  }
+  pickReason(c, cur) {
+    var p = this.pool(c); if (!p.length) return { c: 'mine', t: 'עוד אין כאן סיבות משלך. הוסיפי אחת למטה, הוועדה מחכה.' };
+    var i, tries = 0; do { i = Math.floor(Math.random() * p.length); tries++; } while (cur && p[i].t === cur.t && p.length > 1 && tries < 20);
+    return p[i];
+  }
+  fav(t) { var s = this.state; if (s.favs.indexOf(t) !== -1) return; this.setState({ favs: [t].concat(s.favs) }); this.say('נשמר במועדפים. הוועדה מאשרת.'); }
+  qpool() { var c = this.state.qcat; return c === 'all' ? Q : Q.filter(function (q) { return q.c === c; }); }
+  speech(id) { var st = STYLES.filter(function (x) { return x.id === id; })[0] || STYLES[Math.floor(Math.random() * STYLES.length)]; this.setState({ modal: { kind: 'speech', style: st.id, title: st.label, text: st.texts[Math.floor(Math.random() * st.texts.length)], note: SPEECH_NOTE } }); }
+  go(sc) { this.setState({ screen: sc, modal: null }); }
+
+  renderVals() {
+    var self = this, s = this.state, now = s.now;
+    var rcLabel = {}; RCATS.forEach(function (r) { rcLabel[r[0]] = r[1]; });
+    // expectations
+    var withD = s.items.filter(function (i) { return i.date; }).map(function (i) { return Object.assign({}, i, { d: dd(i.date) }); }).sort(function (a, b) { return (a.d < 0) - (b.d < 0) || (a.d < 0 ? b.d - a.d : a.d - b.d); });
+    var noD = s.items.filter(function (i) { return !i.date; });
+    var upcoming = withD.filter(function (i) { return i.d >= 0; });
+    var heroI = upcoming[0];
+    var hero = { name: 'כרגע אין כלום בספירה', ticking: false, clock: [], quip: 'זה הזמן להמציא משהו לחכות לו. אפילו פיצה זה לגיטימי.' };
+    if (heroI) {
+      var ms = parse(heroI.date) - now;
+      hero.name = heroI.name;
+      if (heroI.d === 0) { hero.quip = 'זה היום! הוועדה מבקשת ליהנות ולדווח.'; }
+      else {
+        hero.ticking = true;
+        hero.clock = [{ n: Math.floor(ms / DAY), l: 'ימים' }, { n: pad(Math.floor(ms % DAY / 3600000)), l: 'שעות' }, { n: pad(Math.floor(ms % 3600000 / 60000)), l: 'דקות' }, { n: pad(Math.floor(ms % 60000 / 1000)), l: 'שניות' }];
+        hero.quip = heroI.d <= 7 ? 'השבוע. מותר כבר להתחיל להתרגש. ' + fmt(parse(heroI.date)) : 'עד אז: לשתות מים ולא לוותר. ' + fmt(parse(heroI.date));
+      }
+    }
+    function evMap(i) {
+      var c = cat(i.cat), big = '', unit = '';
+      if (i.date) { if (i.d > 1) { big = i.d; unit = 'ימים'; } else if (i.d === 1) { big = 'מחר'; unit = ''; } else if (i.d === 0) { big = 'היום'; unit = '!'; } else { big = '✓'; unit = 'קרה'; } }
+      return {
+        name: i.name, desc: i.desc, hasDesc: !!i.desc, img: i.img, hasImg: !!i.img, color: c.c, catLabel: c.label, big: big, unit: unit,
+        dateLabel: i.date ? (i.d < 0 ? 'היה ב־' : '') + fmt(parse(i.date)) : '',
+        edit: function () { self.setState({ showForm: true, editId: i.id, fName: i.name, fDate: i.date || '', fCat: i.cat, fDesc: i.desc || '', fImg: i.img || '', fErr: '' }); },
+        remove: function () { self.setState(function (st) { return { items: st.items.filter(function (x) { return x.id !== i.id; }) }; }); self.say('נמחק. אבל התקווה נשארה.'); }
+      };
+    }
+    var f = {
+      name: s.fName, date: s.fDate, desc: s.fDesc, img: s.fImg, hasImg: !!s.fImg, imgLabel: s.fImg ? 'להחליף תמונה' : '+ תמונה (לא חובה)',
+      err: s.fErr, hasErr: !!s.fErr, saveLabel: s.editId ? 'לשמור שינויים' : 'להוסיף לספירה',
+      cats: CATS.map(function (c) { var on = s.fCat === c.id; return { label: c.label, c: c.c, bg: on ? c.c : 'transparent', fg: on ? PAPER : c.c, pick: function () { self.setState({ fCat: c.id }); } }; }),
+      onName: function (e) { self.setState({ fName: e.target.value, fErr: '' }); },
+      onDate: function (e) { self.setState({ fDate: e.target.value, fErr: '' }); },
+      onDesc: function (e) { self.setState({ fDesc: e.target.value }); },
+      onImg: function (e) { readImg(e.target.files && e.target.files[0], function (u) { self.setState({ fImg: u }); }); },
+      clearImg: function () { self.setState({ fImg: '' }); },
+      cancel: function () { self.setState({ showForm: false, editId: null, fName: '', fDate: '', fDesc: '', fImg: '', fErr: '' }); },
+      save: function () {
+        var st = self.state; if (!st.fName.trim()) { self.setState({ fErr: 'צריך לפחות שם. אנחנו אופטימיות, לא מתקשרות.' }); return; }
+        var rec = { name: st.fName.trim(), date: st.fDate, cat: st.fCat, desc: st.fDesc.trim(), img: st.fImg };
+        if (st.editId) { self.setState({ items: st.items.map(function (x) { return x.id === st.editId ? Object.assign({}, x, rec) : x; }) }); self.say('התקווה עודכנה בהצלחה.'); }
+        else { self.setState({ items: st.items.concat([Object.assign({ id: st.nextId }, rec)]), nextId: st.nextId + 1, added: st.added + 1 }); self.say(st.fDate ? 'התקווה עודכנה בהצלחה. הספירה החלה.' : 'נוסף ל״עוד מחכה לי״. העתיד מתמלא.'); }
+        self.setState({ showForm: false, editId: null, fName: '', fDate: '', fDesc: '', fImg: '', fErr: '' });
+      }
+    };
+    // reasons
+    var r = s.reason || { t: '', c: 'all' };
+    var reasonTotal = REASONS.length + s.mine.length;
+    var foodCount = REASONS.filter(function (x) { return x.f; }).length;
+    // quotes
+    var qp = this.qpool(); var wqi = Math.min(s.wq, qp.length - 1); var wqq = qp[wqi] || Q[0];
+    function qv(q) { return { t: q.t, who: q.who, src: q.src, kind: q.k, kindBg: KIND_BG[q.k], note: q.n, hasNote: !!q.n }; }
+    var hq = qv(Q[s.hq]);
+    var wq = Object.assign(qv(wqq), { pos: (wqi + 1) + ' מתוך ' + qp.length, saveLabel: s.favs.indexOf(wqq.t) !== -1 ? 'נשמר' : 'לשמור' });
+    // radio
+    var hr = new Date(now).getHours();
+    var greet = hr >= 5 && hr < 12 ? 'בוקר טוב. השמש זרחה במזרח, כמתוכנן, בלי שום עזרה מאיתנו.' : hr >= 12 && hr < 17 ? 'צהריים טובים. זה הזמן המושלם לאכול משהו ולהעמיד פנים שזו הפסקה מתוכננת.' : hr >= 17 && hr < 21 ? 'ערב טוב. היום כמעט מאחורינו, וזה כבר הישג.' : 'הלילה צפוי להיות מעט ארוך, אך מחר תזרח השמש במזרח כרגיל.';
+    var song = SONGS[s.radio.song], rq = Q[s.radio.q];
+    var radio = {
+      time: pad(hr) + ':' + pad(new Date(now).getMinutes()), greet: greet, dial: 12 + (s.radio.song * 6) % 76,
+      song: { t: song.t, cr: song.cr, why: song.why, url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.t + ' ' + song.cr.replace(/מילים|לחן|ולחן|:|·/g, ' ')) },
+      q: { t: rq.t, who: rq.who, src: rq.src, kind: rq.k }, forecast: PROPHECIES[s.radio.f], announce: ANNOUNCE[s.radio.a]
+    };
+    // game
+    var rank = RANKS[0], nextR = null;
+    for (var i = 0; i < RANKS.length; i++) { if (s.points >= RANKS[i][0]) { rank = RANKS[i]; nextR = RANKS[i + 1] || null; } }
+    var pct = nextR ? Math.round((s.points - rank[0]) / (nextR[0] - rank[0]) * 100) : 100;
+    var ACH = [
+      ['שרדתי עוד יום', 'נכנסת לאפליקציה. זה נחשב.', s.days.length >= 1],
+      ['לא התייאשתי לפני הקפה', 'פתחת את האפליקציה לפני עשר בבוקר.', s.early],
+      ['שבוע של עקשנות', 'שבעה ימים שונים של כניסה.', s.days.length >= 7],
+      ['יש לי תוכניות', 'הוספת בעצמך 3 דברים לחכות להם.', s.added >= 3],
+      ['אספנית למה־ים', 'שמרת 5 סיבות או ציטוטים.', s.favs.length >= 5],
+      ['ארכיונאית', 'תייקת 3 רגעים טובים.', s.memAdded >= 3],
+      ['כותבת לעתיד', 'חתמת על מכתב לעצמך.', s.wrote >= 1],
+      ['דרכון בתנועה', '5 מקומות שעוד לא היית בהם.', s.places.length >= 5],
+      ['אזרחית ותיקה של התקווה', 'צברת 100 נקודות תקווה.', s.points >= 100]];
+    var got = ACH.filter(function (a) { return a[2]; }).length;
+    var game = {
+      points: s.points, rank: rank[1], pct: pct, nextLabel: nextR ? 'עוד ' + (nextR[0] - s.points) + ' נקודות לדרגת ״' + nextR[1] + '״' : 'הגעת לדרגה העליונה. הוועדה עומדת על הרגליים.',
+      mission: MISSIONS[s.mission], scratchText: SCRATCH[s.sc], covered: s.taps < 4, revealed: s.taps >= 4, coverOp: (1 - s.taps * 0.22).toFixed(2), tapsLeft: 4 - s.taps,
+      achCount: got + ' מתוך ' + ACH.length,
+      ach: ACH.map(function (a) { return { t: a[0], d: a[1], status: a[2] ? 'הוענק ✓' : 'עוד לא', bg: a[2] ? INK : 'transparent', fg: a[2] ? PAPER : '#555960', bd: a[2] ? INK : '#A9AAA6' }; })
+    };
+    // archive
+    var mems = s.memories, cur = mems[Math.min(s.memIdx, mems.length - 1)];
+    var mem = {
+      has: mems.length > 0, count: mems.length,
+      cur: cur ? { text: cur.text, type: cur.type, img: cur.img, hasImg: !!cur.img, date: new Date(cur.t).toLocaleDateString('he-IL') } : {},
+      types: MEM_TYPES.map(function (t) { var c = chip(s.memType === t); return { label: t, bg: c.bg, fg: c.fg, pick: function () { self.setState({ memType: t }); } }; }),
+      draft: s.memDraft, onDraft: function (e) { self.setState({ memDraft: e.target.value }); },
+      draftImg: s.memImg, hasDraftImg: !!s.memImg, imgLabel: s.memImg ? 'להחליף תמונה' : '+ תמונה',
+      onImg: function (e) { readImg(e.target.files && e.target.files[0], function (u) { self.setState({ memImg: u }); }); },
+      save: function () {
+        var st = self.state; if (!st.memDraft.trim() && !st.memImg) { self.say('הארכיון לא מקבל תיקים ריקים. אפילו משפט אחד.'); return; }
+        self.setState({ memories: [{ id: st.nextId, type: st.memType, text: st.memDraft.trim(), img: st.memImg, t: Date.now() }].concat(st.memories), nextId: st.nextId + 1, memAdded: st.memAdded + 1, memDraft: '', memImg: '', memIdx: 0 });
+        self.say('תויק בארכיון הלאומי של הימים הטובים.');
+      },
+      list: mems.map(function (m) { return { text: m.text, type: m.type, img: m.img, hasImg: !!m.img, remove: function () { self.setState(function (st) { return { memories: st.memories.filter(function (x) { return x.id !== m.id; }), memIdx: 0 }; }); } }; })
+    };
+    // letters
+    var WHEN = [['month', 'בעוד חודש'], ['bday', 'ביום ההולדת'], ['year', 'בעוד שנה'], ['custom', 'תאריך אחר']];
+    var lt = {
+      draft: s.lText, onDraft: function (e) { self.setState({ lText: e.target.value, lErr: '' }); },
+      when: WHEN.map(function (w) { var c = chip(s.lWhen === w[0]); return { label: w[1], bg: c.bg, fg: c.fg, pick: function () { self.setState({ lWhen: w[0], lErr: '' }); } }; }),
+      needBday: s.lWhen === 'bday', needCustom: s.lWhen === 'custom', bday: s.birthday, custom: s.lCustom,
+      onBday: function (e) { self.setState({ birthday: e.target.value, lErr: '' }); }, onCustom: function (e) { self.setState({ lCustom: e.target.value, lErr: '' }); },
+      err: s.lErr, hasErr: !!s.lErr,
+      send: function () {
+        var st = self.state, at = 0, d;
+        if (!st.lText.trim()) { self.setState({ lErr: 'מכתב ריק זה מאוד זן, אבל בכל זאת. כתבי משהו.' }); return; }
+        if (st.lWhen === 'month') { d = today0(); d.setMonth(d.getMonth() + 1); at = d.getTime(); }
+        else if (st.lWhen === 'year') { d = today0(); d.setFullYear(d.getFullYear() + 1); at = d.getTime(); }
+        else if (st.lWhen === 'bday') { if (!st.birthday) { self.setState({ lErr: 'צריך תאריך לידה כדי לדעת מתי לפתוח.' }); return; } at = nextBday(st.birthday); }
+        else { if (!st.lCustom || parse(st.lCustom) <= Date.now()) { self.setState({ lErr: 'בחרי תאריך בעתיד. זה כל הקטע.' }); return; } at = parse(st.lCustom); }
+        self.setState({ letters: [{ id: st.nextId, text: st.lText.trim(), openAt: at, t: Date.now() }].concat(st.letters), nextId: st.nextId + 1, wrote: st.wrote + 1, lText: '' });
+        self.say('המכתב נחתם ונשלח לעתיד. דמי משלוח: אפס.');
+      },
+      list: s.letters.slice().sort(function (a, b) { return a.openAt - b.openAt; }).map(function (l) {
+        var open = l.openAt <= now;
+        return { open: open, sealed: !open, text: l.text, days: Math.max(1, Math.ceil((l.openAt - now) / DAY)), meta: open ? 'נכתב ב־' + fmt(l.t) : 'נחתם ב־' + fmt(l.t) + ' · ייפתח ב־' + fmt(l.openAt),
+          remove: function () { self.setState(function (st) { return { letters: st.letters.filter(function (x) { return x.id !== l.id; }) }; }); } };
+      })
+    };
+    // places
+    var PC = ['#2B2E33', '#7A3A44', '#4A6658', '#5E5470'];
+    var pl = {
+      count: s.places.length, name: s.pName, why: s.pWhy,
+      onName: function (e) { self.setState({ pName: e.target.value }); }, onWhy: function (e) { self.setState({ pWhy: e.target.value }); },
+      add: function () { var st = self.state; if (!st.pName.trim()) { self.say('לאן? גם ״לאנשהו״ זו תשובה, אבל נסי להיות ספציפית.'); return; }
+        self.setState({ places: st.places.concat([{ id: st.nextId, name: st.pName.trim(), why: st.pWhy.trim() }]), nextId: st.nextId + 1, pName: '', pWhy: '' }); self.say('הוחתם בדרכון. העולם עודכן.'); },
+      list: s.places.map(function (p, k) { return { name: p.name, why: p.why, no: pad(k + 1), c: PC[k % PC.length], rot: [-3, 2, -1.5, 3][k % 4], remove: function () { self.setState(function (st) { return { places: st.places.filter(function (x) { return x.id !== p.id; }) }; }); } }; })
+    };
+    // modal
+    var m = s.modal, modal = {};
+    if (m) {
+      if (m.kind === 'reason') modal = { title: 'סיבה להמשיך · אושרה ע״י הוועדה', text: m.r.t, note: m.r.n ? '* ' + m.r.n : '', again: 'עוד אחת', canSave: true, saveLabel: s.favs.indexOf(m.r.t) !== -1 ? 'נשמר' : 'לשמור' };
+      else if (m.kind === 'speech') modal = { title: m.title, text: m.text, note: m.note, again: 'עוד נאום', canSave: false };
+      else modal = { title: 'תחזית לעתיד · השירות המטאורולוגי של התקווה', text: m.text, note: 'התחזית אינה מחייבת. גם לא את העתיד.', again: 'עוד תחזית', canSave: false };
+      modal.hasNote = !!modal.note;
+    }
+    var tabOf = SUBS[s.screen] ? 'more' : s.screen;
+    var is = {}; ['home', 'expect', 'why', 'words', 'more', 'radio', 'committee', 'archive', 'letters', 'places', 'hard'].forEach(function (k) { is[k] = s.screen === k; });
+    var TILES = [
+      ['radio', 'שידור חי', 'קול התקווה', 'שיר, שורה, תחזית והודעה לציבור.', INK, PAPER],
+      ['committee', 'משחקון', 'ועדת התקווה', 'משימות קטנות, נקודות ואותות.', RED, PAPER],
+      ['archive', 'זיכרונות', 'ארכיון הימים הטובים', 'הוכחות שהחיים דווקא בסדר.', '#D9C8A0', INK],
+      ['letters', 'דואר עתידי', 'מכתבים לעצמי', 'לפתוח בעוד חודש, שנה או ביום ההולדת.', '#B4BCC5', INK],
+      ['places', 'דרכון', 'עוד לא הייתי שם', 'מקומות שמחכים לך בעולם.', '#4A6658', PAPER],
+      ['hard', 'מוקד חירום', 'יום קשה', 'בדיקת מערכות עדינה, ועזרה אמיתית.', '#D5D5D1', INK]];
+
+    return {
+      is: is, sub: !!SUBS[s.screen],
+      goMore: function () { self.go('more'); }, goExpect: function () { self.go('expect'); }, goWhy: function () { self.go('why'); }, goRadio: function () { self.go('radio'); },
+      tabs: TABS.map(function (t) { var on = tabOf === t.id; return { label: t.label, d: t.d, bg: on ? INK : 'transparent', fg: on ? '#D9C8A0' : '#555960', go: function () { self.go(t.id); } }; }),
+      tiles: TILES.map(function (t) { return { kicker: t[1], title: t[2], desc: t[3], bg: t[4], fg: t[5], go: function () { self.go(t[0]); } }; }),
+      toast: s.toast, hasToast: !!s.toast,
+      issueNo: 100 + s.days.length, todayLabel: new Date(now).toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'numeric' }),
+      notice: NOTICES[s.notice], line: LINES[s.line], news: NEWS[s.news],
+      nextNews: function () { self.setState({ news: rnd(NEWS.length, self.state.news) }); },
+      futureCount: upcoming.length + noD.length, reasonCount: reasonTotal, foodCount: foodCount,
+      hero: hero, hq: hq,
+      nextHomeQuote: function () { self.setState({ hq: rnd(Q.length, self.state.hq) }); },
+      needReason: function () { self.setState({ modal: { kind: 'reason', r: self.pickReason('all', null) } }); },
+      speechRandom: function () { self.speech(null); },
+      prophecy: function () { self.setState({ modal: { kind: 'prophecy', text: PROPHECIES[rnd(PROPHECIES.length)] } }); },
+      hasModal: !!m, modal: modal,
+      closeModal: function () { self.setState({ modal: null }); },
+      modalAgain: function () { var mm = self.state.modal; if (mm.kind === 'reason') self.setState({ modal: { kind: 'reason', r: self.pickReason('all', mm.r) } }); else if (mm.kind === 'speech') self.speech(mm.style); else self.setState({ modal: { kind: 'prophecy', text: PROPHECIES[rnd(PROPHECIES.length, PROPHECIES.indexOf(mm.text))] } }); },
+      modalSave: function () { self.fav(self.state.modal.r.t); },
+      // expect
+      showForm: s.showForm, noForm: !s.showForm, formTitle: s.editId ? 'עריכת ציפייה' : 'ציפייה חדשה', f: f,
+      openForm: function () { self.setState({ showForm: true, editId: null, fName: '', fDate: '', fCat: 'small', fDesc: '', fImg: '', fErr: '' }); },
+      dated: withD.map(evMap), dreams: noD.map(evMap),
+      // why
+      rcats: RCATS.map(function (c) { var x = chip(s.rcat === c[0]); return { label: c[1], bg: x.bg, fg: x.fg, pick: function () { self.setState({ rcat: c[0], reason: self.pickReason(c[0], null), rno: self.state.rno + 1 }); } }; }),
+      reason: { t: r.t, n: r.n || '', hasNote: !!r.n, no: s.rno, cat: rcLabel[r.c] || 'שלי', saveLabel: s.favs.indexOf(r.t) !== -1 ? 'נשמר' : 'לשמור' },
+      nextReason: function () { self.setState({ reason: self.pickReason(self.state.rcat, self.state.reason), rno: self.state.rno + 1 }); },
+      saveReason: function () { self.fav(self.state.reason.t); },
+      myDraft: s.myDraft, onMyDraft: function (e) { self.setState({ myDraft: e.target.value }); },
+      addMine: function () { var t = self.state.myDraft.trim(); if (!t) return; self.setState({ mine: self.state.mine.concat([t]), myDraft: '', rcat: 'mine', reason: { c: 'mine', t: t } }); self.say('נוסף למאגר הלאומי. הוועדה מתרגשת.'); },
+      favs: s.favs.map(function (t) { return { t: t, remove: function () { self.setState({ favs: self.state.favs.filter(function (x) { return x !== t; }) }); } }; }), noFavs: !s.favs.length,
+      // words
+      qcats: QCATS.map(function (c) { var x = chip(s.qcat === c[0]); return { label: c[1], bg: x.bg, fg: x.fg, pick: function () { self.setState({ qcat: c[0], wq: 0 }); } }; }),
+      wq: wq, nextQuote: function () { var n = self.qpool().length; self.setState({ wq: (Math.min(self.state.wq, n - 1) + 1) % n }); },
+      saveQuote: function () { self.fav(wqq.t + ' — ' + wqq.who); },
+      styles: STYLES.map(function (x) { var on = s.style === x.id; return { label: x.label, bg: on ? '#D9C8A0' : 'transparent', fg: on ? INK : '#D9C8A0', pick: function () { self.setState({ style: x.id }); } }; }),
+      speechStyled: function () { self.speech(self.state.style); },
+      timeline: TIMELINE,
+      // radio
+      radio: radio,
+      newBroadcast: function () { var rr = self.state.radio; self.setState({ radio: { song: rnd(SONGS.length, rr.song), q: rnd(Q.length, rr.q), f: rnd(PROPHECIES.length, rr.f), a: rnd(ANNOUNCE.length, rr.a) } }); },
+      // committee
+      game: game,
+      missionDone: function () { var st = self.state; self.setState({ points: st.points + 10, mission: rnd(MISSIONS.length, st.mission) }); self.say('+10 נקודות תקווה. המצב לא מזהיר, אבל יש על מה לדבר.'); },
+      missionSkip: function () { self.setState({ mission: rnd(MISSIONS.length, self.state.mission) }); self.say('בסדר. הוועדה מבינה. הוועדה תמיד מבינה.'); },
+      scratch: function () { var t = self.state.taps + 1; self.setState({ taps: t }); if (t === 4) { self.setState({ points: self.state.points + 5 }); self.say('+5 נקודות על גירוד אחראי.'); } },
+      newScratch: function () { self.setState({ sc: rnd(SCRATCH.length, self.state.sc), taps: 0 }); },
+      // archive / letters / places
+      mem: mem, nextMem: function () { self.setState({ memIdx: rnd(self.state.memories.length, self.state.memIdx) }); },
+      lt: lt, pl: pl,
+      // hard
+      checks: CHECKS.map(function (c, k) { var on = s.checks[k]; return { label: c[0], sub: c[1], bg: on ? '#4A6658' : 'transparent', bd: on ? '#4A6658' : '#9A9DA3', toggle: function () { var a = self.state.checks.slice(); a[k] = !a[k]; self.setState({ checks: a }); } }; }),
+      checkMsg: CHECK_MSGS[s.checks.filter(Boolean).length]
+    };
+  }
+}
+
+
+const OK=['home','expect','why','words','more','radio','committee','archive','letters','places','hard'];
+const h=location.hash.slice(1);
+comp=new Component({startScreen:OK.indexOf(h)>-1?h:'home'});
+render();if(comp.componentDidMount)comp.componentDidMount();
+
+}
+</script>
+</body>
+</html>
