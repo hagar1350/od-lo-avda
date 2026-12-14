@@ -133,7 +133,7 @@ button:active{transform:scale(.97)}
 </div>
 
 <section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 16px; font-weight: 700">מד התקווה: איך את היום?</h2>
+<h2 style="font-family: 'Karantina', sans-serif; margin: 0; font-size: 26px; font-weight: 700; line-height: 1.05">מד התקווה: איך את היום?</h2>
 <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
 <sc-for list="{{moods}}" as="m" hint-placeholder-count="5">
 <button onClick="{{m.pick}}" aria-pressed="{{m.sel}}" aria-label="{{m.aria}}" style="height: 52px; border-radius: 12px; border: 1.5px solid #2B2E33; background: {{m.bg}}; color: {{m.fg}}; font-size: 24px; cursor: pointer; font-weight: 500">{{m.n}}</button>
@@ -197,7 +197,7 @@ button:active{transform:scale(.97)}
 <div class="pop" style="display: flex; flex-direction: column; gap: 14px">
 <header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">מונה הציפיות</div>
-<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 35px; font-weight: 700; line-height: 1">דברים שיש למה לחכות להם</h2>
+<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 46px; font-weight: 700; line-height: 1">דברים שיש למה לחכות להם</h2>
 </header>
 
 <sc-if value="{{noForm}}" hint-placeholder-val="{{ true }}">
@@ -257,7 +257,7 @@ button:active{transform:scale(.97)}
 </article>
 </sc-for>
 
-<h3 style="margin: 10px 0 0; font-size: 24px; font-weight: 500">עוד מחכה לי</h3>
+<h3 style="font-family: 'Karantina', sans-serif; margin: 10px 0 0; font-size: 37px; font-weight: 700; line-height: 1.05">עוד מחכה לי</h3>
 <div style="font-size: 13px; color: #555960; margin-top: -8px">דברים בלי תאריך. העתיד לא חייב לוח זמנים.</div>
 <sc-for list="{{dreams}}" as="e" hint-placeholder-count="4">
 <div style="background: #F5F5F3; border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 10px">
@@ -278,7 +278,7 @@ button:active{transform:scale(.97)}
 <div class="pop" style="display: flex; flex-direction: column; gap: 14px">
 <header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">מחולל סיבות לחיות</div>
-<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 35px; font-weight: 700; line-height: 1">או לפחות לקום מהמיטה</h2>
+<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 46px; font-weight: 700; line-height: 1">או לפחות לקום מהמיטה</h2>
 </header>
 <div role="tablist" aria-label="סוג הלמה" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #D5D5D1; border-radius: 14px; padding: 4px">
 <sc-for list="{{seg}}" as="g" hint-placeholder-count="2"><button role="tab" aria-selected="{{g.sel}}" onClick="{{g.go}}" style="min-height: 44px; border: 0; border-radius: 11px; background: {{g.bg}}; color: {{g.fg}}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{g.label}}</button></sc-for>
@@ -305,7 +305,7 @@ button:active{transform:scale(.97)}
 <button onClick="{{addMine}}" style="height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">להוסיף</button>
 </div>
 </section>
-<h3 style="margin: 6px 0 0; font-size: 22px; font-weight: 500">המועדפים שלי</h3>
+<h3 style="font-family: 'Karantina', sans-serif; margin: 6px 0 0; font-size: 34px; font-weight: 700; line-height: 1.05">המועדפים שלי</h3>
 <sc-if value="{{noFavs}}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; color: #555960">עוד ריק. תשמרי את אלה שעשו לך משהו בבטן.</div></sc-if>
 <sc-for list="{{favs}}" as="s" hint-placeholder-count="2">
 <div style="background: #F5F5F3; border-radius: 14px; padding: 6px 6px 6px 14px; display: flex; align-items: center; gap: 8px">
@@ -321,7 +321,7 @@ button:active{transform:scale(.97)}
 <div class="pop" style="display: flex; flex-direction: column; gap: 14px">
 <header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">ארכיון התקווה הישראלית</div>
-<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 35px; font-weight: 700; line-height: 1">מילים שעוד מחזיקות אותנו</h2>
+<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 46px; font-weight: 700; line-height: 1">מילים שעוד מחזיקות אותנו</h2>
 </header>
 <div role="tablist" aria-label="סוג הלמה" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #D5D5D1; border-radius: 14px; padding: 4px">
 <sc-for list="{{seg}}" as="g" hint-placeholder-count="2"><button role="tab" aria-selected="{{g.sel}}" onClick="{{g.go}}" style="min-height: 44px; border: 0; border-radius: 11px; background: {{g.bg}}; color: {{g.fg}}; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{g.label}}</button></sc-for>
@@ -345,7 +345,7 @@ button:active{transform:scale(.97)}
 </section>
 
 <section style="background: #2B2E33; color: #E4E4E1; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 500">נאום עידוד של גדולי האומה</h3>
+<h3 style="font-family: 'Karantina', sans-serif; margin: 0; font-size: 34px; font-weight: 700; line-height: 1.05">נאום עידוד של גדולי האומה</h3>
 <div style="font-size: 13px; color: #CBCED3; line-height: 1.5">טקסטים מקוריים של ועדת התקווה, בהשראת סגנון כללי. לא ציטוטים, ואף אחד לא אמר אותם.</div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 <sc-for list="{{styles}}" as="s" hint-placeholder-count="5">
@@ -375,16 +375,16 @@ button:active{transform:scale(.97)}
 <div class="pop" style="display: flex; flex-direction: column; gap: 14px">
 <header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">מדריך המשרדים</div>
-<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 35px; font-weight: 700; line-height: 1">אגפי המרכז הארצי</h2>
+<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 46px; font-weight: 700; line-height: 1">אגפי המרכז הארצי</h2>
 </header>
 <section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 16px; font-weight: 700">נגישות: גודל הטקסט</h3>
+<h3 style="font-family: 'Karantina', sans-serif; margin: 0; font-size: 26px; font-weight: 700; line-height: 1.05">נגישות: גודל הטקסט</h3>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
 <sc-for list="{{sizes}}" as="z" hint-placeholder-count="3"><button onClick="{{z.pick}}" aria-pressed="{{z.sel}}" style="min-height: 48px; border-radius: 12px; border: 1.5px solid #2B2E33; background: {{z.bg}}; color: {{z.fg}}; font-family: inherit; font-size: {{z.fs}}px; font-weight: 700; cursor: pointer">{{z.label}}</button></sc-for>
 </div>
 </section>
 <section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 16px; font-weight: 700">מצב תצוגה: פריז ביום או בלילה</h3>
+<h3 style="font-family: 'Karantina', sans-serif; margin: 0; font-size: 26px; font-weight: 700; line-height: 1.05">מצב תצוגה: פריז ביום או בלילה</h3>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
 <sc-for list="{{modes}}" as="z" hint-placeholder-count="3"><button onClick="{{z.pick}}" aria-pressed="{{z.sel}}" style="min-height: 48px; border-radius: 12px; border: 1.5px solid #2B2E33; background: {{z.bg}}; color: {{z.fg}}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{z.label}}</button></sc-for>
 </div>
@@ -394,7 +394,7 @@ button:active{transform:scale(.97)}
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="6">
 <button onClick="{{t.go}}" style="text-align: right; min-height: 132px; border: 0; border-radius: 18px; background: {{t.bg}}; color: {{t.fg}}; padding: 14px; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 13.5px; font-weight: 700; opacity: .8">{{t.kicker}}</span>
-<span style="font-size: 20px; font-weight: 500; line-height: 1.15">{{t.title}}</span>
+<span style="font-family: 'Karantina', sans-serif; font-size: 30px; font-weight: 700; line-height: 1">{{t.title}}</span>
 <span style="font-size: 13px; line-height: 1.4; opacity: .9">{{t.desc}}</span>
 </button>
 </sc-for>
@@ -443,10 +443,10 @@ button:active{transform:scale(.97)}
 <div class="pop" style="display: flex; flex-direction: column; gap: 14px">
 <header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">ועדת התקווה</div>
-<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 35px; font-weight: 700; line-height: 1">משימה קטנה, תקווה גדולה</h2>
+<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 46px; font-weight: 700; line-height: 1">משימה קטנה, תקווה גדולה</h2>
 </header>
 <section aria-labelledby="strH" style="background: #F5F5F3; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Karantina', sans-serif; font-size: 52px; line-height: 1; font-weight: 700">{{streak.n}}</span><h3 id="strH" style="margin: 0; font-size: 16px; font-weight: 700">{{streak.unit}}</h3></div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Karantina', sans-serif; font-size: 52px; line-height: 1; font-weight: 700">{{streak.n}}</span><h3 id="strH" style="font-family: 'Karantina', sans-serif; margin: 0; font-size: 26px; font-weight: 700; line-height: 1.05">{{streak.unit}}</h3></div>
 <div style="font-size: 14px; color: #555960; line-height: 1.5">{{streak.note}}</div>
 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px">
 <sc-for list="{{streak.cal}}" as="c" hint-placeholder-count="14"><div role="img" aria-label="{{c.aria}}" style="aspect-ratio: 1; border-radius: 9px; border: 1.5px {{c.bs}} {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; line-height: 1.1"><span>{{c.day}}</span><span style="font-size: 10px">{{c.mark}}</span></div></sc-for>
@@ -467,7 +467,7 @@ button:active{transform:scale(.97)}
 </div>
 </section>
 <section style="display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 500">כרטיס גירוד של תקווה</h3>
+<h3 style="font-family: 'Karantina', sans-serif; margin: 0; font-size: 34px; font-weight: 700; line-height: 1.05">כרטיס גירוד של תקווה</h3>
 <div style="position: relative; height: 150px; border-radius: 18px; overflow: hidden; border: 2px dashed #7A3A44; background: #F5F5F3">
 <div style="position: absolute; inset: 0; padding: 18px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 500; line-height: 1.4">{{game.scratchText}}</div>
 <sc-if value="{{game.covered}}" hint-placeholder-val="{{ true }}">
@@ -476,7 +476,7 @@ button:active{transform:scale(.97)}
 </div>
 <sc-if value="{{game.revealed}}" hint-placeholder-val="{{ false }}"><button onClick="{{newScratch}}" style="align-self: flex-start; height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #D5D5D1; color: #2B2E33; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">כרטיס חדש</button></sc-if>
 </section>
-<h3 style="margin: 6px 0 0; font-size: 22px; font-weight: 500">אותות הצטיינות · {{game.achCount}}</h3>
+<h3 style="font-family: 'Karantina', sans-serif; margin: 6px 0 0; font-size: 34px; font-weight: 700; line-height: 1.05">אותות הצטיינות · {{game.achCount}}</h3>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{game.ach}}" as="a" hint-placeholder-count="6">
 <div style="border-radius: 14px; padding: 12px; background: {{a.bg}}; color: {{a.fg}}; border: 1.5px solid {{a.bd}}; display: flex; flex-direction: column; gap: 4px">
@@ -520,7 +520,7 @@ button:active{transform:scale(.97)}
 </div>
 <button onClick="{{mem.save}}" style="height: 48px; border: 0; border-radius: 14px; background: #7A3A44; color: #F5F5F3; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">לתייק בארכיון</button>
 </section>
-<h3 style="margin: 4px 0 0; font-size: 20px; font-weight: 500">כל התיקים ({{mem.count}})</h3>
+<h3 style="font-family: 'Karantina', sans-serif; margin: 4px 0 0; font-size: 31px; font-weight: 700; line-height: 1.05">כל התיקים ({{mem.count}})</h3>
 <sc-for list="{{mem.list}}" as="m" hint-placeholder-count="2">
 <div style="background: #F5F5F3; border-radius: 14px; padding: 6px 6px 6px 12px; display: flex; align-items: center; gap: 10px">
 <sc-if value="{{m.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{m.img}}" alt="" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover; margin-right: 6px"></sc-if>
@@ -536,7 +536,7 @@ button:active{transform:scale(.97)}
 <div class="pop" style="display: flex; flex-direction: column; gap: 14px">
 <header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">פינת העתיד</div>
-<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 35px; font-weight: 700; line-height: 1">מכתבים לעצמי של מחר</h2>
+<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 46px; font-weight: 700; line-height: 1">מכתבים לעצמי של מחר</h2>
 </header>
 <section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
 <label for="letT" style="font-weight: 700; font-size: 16px">יקרה, אני מהעבר. רציתי להגיד ש…</label>
@@ -581,7 +581,7 @@ button:active{transform:scale(.97)}
 <div class="pop" style="display: flex; flex-direction: column; gap: 14px">
 <header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">דרכון של מקומות</div>
-<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 35px; font-weight: 700; line-height: 1">עוד לא הייתי שם</h2>
+<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 46px; font-weight: 700; line-height: 1">עוד לא הייתי שם</h2>
 </header>
 <div style="font-size: 14px; line-height: 1.5">{{pl.count}} מקומות מחכים לך. העולם לא הולך לשום מקום. ברובו.</div>
 <section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
@@ -609,7 +609,7 @@ button:active{transform:scale(.97)}
 <div class="pop" style="display: flex; flex-direction: column; gap: 14px">
 <header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">חבילת תקווה</div>
-<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 35px; font-weight: 700; line-height: 1">מתנה לחברה</h2>
+<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 46px; font-weight: 700; line-height: 1">מתנה לחברה</h2>
 </header>
 <div style="font-size: 15px; line-height: 1.55">כותבים לה כמה סיבות וזיכרונות משותפים ומקבלים קישור. כשהיא פותחת אותו, הכול נכנס לארכיון הימים הטובים שלה.</div>
 <section style="background: #F5F5F3; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
@@ -638,7 +638,7 @@ button:active{transform:scale(.97)}
 <div class="pop" style="display: flex; flex-direction: column; gap: 14px">
 <header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">גיבוי</div>
-<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 35px; font-weight: 700; line-height: 1">שמירת הכול בצד</h2>
+<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 46px; font-weight: 700; line-height: 1">שמירת הכול בצד</h2>
 </header>
 <div style="font-size: 15px; line-height: 1.55">כל מה שבאפליקציה נשמר רק בטלפון הזה. אם מוחקים את נתוני הדפדפן או מחליפים טלפון, הכול נעלם. כדאי לשמור עותק מדי פעם.</div>
 <div style="font-size: 14px; color: #555960">כרגע שמורים: {{bk.summary}}</div>
@@ -660,7 +660,7 @@ button:active{transform:scale(.97)}
 <div class="pop" style="display: flex; flex-direction: column; gap: 12px">
 <header style="border-bottom: 4px double #2B2E33; padding-bottom: 10px">
 <div style="font-size: 13px; font-weight: 700; color: #7A3A44">מוקד החירום של התקווה</div>
-<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 35px; font-weight: 700; line-height: 1">יום של ״אין לי כוח״?</h2>
+<h2 style="margin: 2px 0 0; font-family: 'Karantina', sans-serif; font-size: 46px; font-weight: 700; line-height: 1">יום של ״אין לי כוח״?</h2>
 </header>
 <div style="font-size: 14px; color: #555960; line-height: 1.5">לא חייבים להיות מאושרים בכל רגע. גם להחזיק מעמד זה הישג. בואי נעשה בדיקת מערכות קטנה:</div>
 <sc-for list="{{checks}}" as="k" hint-placeholder-count="4">
