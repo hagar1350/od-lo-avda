@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=IBM+Plex+Sans+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
@@ -49,7 +49,7 @@ button:active{transform:scale(.97)}
 <body>
 <div id="app"></div>
 <template id="tpl">
-<div dir="rtl" class="{{rootClass}}" style="position: relative; width: 100%; max-width: 520px; height: 100vh; height: 100dvh; margin: 0 auto; padding-top: env(safe-area-inset-top); box-sizing: border-box; display: flex; flex-direction: column; background: #E4E4E1; color: #2B2E33; font-family: 'IBM Plex Sans Hebrew', sans-serif; overflow: hidden">
+<div dir="rtl" class="{{rootClass}}" style="position: relative; width: 100%; max-width: 520px; height: 100vh; height: 100dvh; margin: 0 auto; padding-top: env(safe-area-inset-top); box-sizing: border-box; display: flex; flex-direction: column; background: #E4E4E1; color: #2B2E33; font-family: 'Heebo', sans-serif; overflow: hidden">
 
 <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
 <div class="toast" role="status" style="position: absolute; top: calc(14px + env(safe-area-inset-top)); left: 50%; z-index: 30; background: #2B2E33; color: #E4E4E1; font-size: 13px; font-weight: 500; padding: 10px 16px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 18px rgba(43,46,51,.25)">{{toast}}</div>
@@ -995,21 +995,21 @@ function makeCard(o, cb) {
     x.fillStyle = '#E4E4E1'; x.fillRect(0, 0, W, H); x.direction = 'rtl';
     x.strokeStyle = '#2B2E33'; x.lineWidth = 3; x.strokeRect(50, 50, W - 100, H - 100); x.lineWidth = 1.5; x.strokeRect(62, 62, W - 124, H - 124);
     x.textAlign = 'center'; x.fillStyle = '#2B2E33'; x.font = '700 92px Karantina, sans-serif'; x.fillText('עוד לא אבדה תקוותנו', W / 2, 180);
-    x.font = '700 30px "IBM Plex Sans Hebrew", sans-serif'; x.fillStyle = '#7A3A44'; x.fillText(o.kicker || 'מרכז ארצי לתחזוקת התקווה', W / 2, 232);
+    x.font = '700 30px Heebo, sans-serif'; x.fillStyle = '#7A3A44'; x.fillText(o.kicker || 'מרכז ארצי לתחזוקת התקווה', W / 2, 232);
     x.fillStyle = '#2B2E33'; x.fillRect(140, 268, W - 280, 4); x.fillRect(140, 280, W - 280, 2);
     var len = String(o.text).length, size = len > 220 ? 34 : len > 140 ? 40 : len > 70 ? 48 : 58;
-    x.font = '500 ' + size + 'px "IBM Plex Sans Hebrew", sans-serif'; x.textAlign = 'right'; x.fillStyle = '#2B2E33';
+    x.font = '500 ' + size + 'px Heebo, sans-serif'; x.textAlign = 'right'; x.fillStyle = '#2B2E33';
     var lines = wrapLines(x, o.text, W - 280), lh = size * 1.38, y = Math.max(380, 360 + (620 - lines.length * lh) / 2);
     lines.forEach(function (l) { x.fillText(l, W - 140, y); y += lh; });
-    if (o.credit) { x.font = '500 30px "IBM Plex Sans Hebrew", sans-serif'; x.fillStyle = '#555960'; y += 10; wrapLines(x, '— ' + o.credit, W - 280).forEach(function (l) { x.fillText(l, W - 140, y); y += 42; }); }
+    if (o.credit) { x.font = '500 30px Heebo, sans-serif'; x.fillStyle = '#555960'; y += 10; wrapLines(x, '— ' + o.credit, W - 280).forEach(function (l) { x.fillText(l, W - 140, y); y += 42; }); }
     x.save(); x.translate(240, H - 270); x.rotate(-0.24); x.strokeStyle = '#7A3A44'; x.fillStyle = '#7A3A44'; x.textAlign = 'center';
     if (o.stamp) { x.lineWidth = 7; x.strokeRect(-150, -66, 300, 132); x.lineWidth = 2.5; x.strokeRect(-138, -54, 276, 108); x.font = '700 100px Karantina, sans-serif'; x.fillText(o.stamp, 0, 32); }
-    else { x.lineWidth = 6; x.beginPath(); x.arc(0, 0, 108, 0, Math.PI * 2); x.stroke(); x.lineWidth = 2.5; x.beginPath(); x.arc(0, 0, 92, 0, Math.PI * 2); x.stroke(); x.font = '700 25px "IBM Plex Sans Hebrew", sans-serif'; x.fillText('אושר ע״י', 0, -24); x.fillText('ועדת', 0, 10); x.fillText('התקווה', 0, 44); }
+    else { x.lineWidth = 6; x.beginPath(); x.arc(0, 0, 108, 0, Math.PI * 2); x.stroke(); x.lineWidth = 2.5; x.beginPath(); x.arc(0, 0, 92, 0, Math.PI * 2); x.stroke(); x.font = '700 25px Heebo, sans-serif'; x.fillText('אושר ע״י', 0, -24); x.fillText('ועדת', 0, 10); x.fillText('התקווה', 0, 44); }
     x.restore();
-    x.direction = 'ltr'; x.textAlign = 'center'; x.font = '500 28px "IBM Plex Sans Hebrew", sans-serif'; x.fillStyle = '#555960'; x.fillText('hagar1350.github.io/od-lo-avda', W / 2, H - 100);
+    x.direction = 'ltr'; x.textAlign = 'center'; x.font = '500 28px Heebo, sans-serif'; x.fillStyle = '#555960'; x.fillText('hagar1350.github.io/od-lo-avda', W / 2, H - 100);
     cb(c.toDataURL('image/png'));
   };
-  try { Promise.all([document.fonts.load('700 92px Karantina'), document.fonts.load('500 40px "IBM Plex Sans Hebrew"'), document.fonts.load('700 30px "IBM Plex Sans Hebrew"')]).then(go, go); } catch (e) { go(); }
+  try { Promise.all([document.fonts.load('700 92px Karantina'), document.fonts.load('500 40px Heebo'), document.fonts.load('700 30px Heebo')]).then(go, go); } catch (e) { go(); }
 }
 function dataToFile(url, name) { var p = url.split(','), bin = atob(p[1]), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new File([u], name, { type: 'image/png' }); }
 function achList(s) {
