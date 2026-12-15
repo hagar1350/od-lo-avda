@@ -1327,7 +1327,8 @@ const BS0={n:S.bs.n,ll:S.bs.ll.slice()};let origin=store.get('origin',null);
 function applyOrigin(){const o=origin||BS0;S.bs.n=o.n;S.bs.ll=o.ll;S.bs.art=origin?'pin':'desert';S.bs.d=origin?'נקודת היציאה שלכם.':'יוצאים צפונה בכביש 60 דרך מעבר מיתר.';S.bs.q=o.q||o.n;const pl=typeof PLACES!=='undefined'&&PLACES.find(p=>p.id==='bs');if(pl){pl.n=o.n;pl.ll=o.ll;pl.t=S.bs.d}}
 applyOrigin();
 let dmeta=store.get('days3',null),plan=store.get('plan3',null);
-if(plan&&!dmeta)dmeta=Object.keys(plan).map(id=>({id,mode:'drive'}));if(!dmeta||!plan){dmeta=[{id:'d1',mode:'drive',nodate:1}];plan={d1:['bs']}}
+if(plan&&!dmeta)dmeta=Object.keys(plan).map(id=>({id,mode:'drive'}));if(!dmeta||!plan){dmeta=[{id:'d1',mode:'drive',nodate:1}];plan={d1:[]}}
+if(!store.get('origin',null))Object.keys(plan).forEach(k=>plan[k]=plan[k].filter(id=>id!=='bs'));
 let custom=store.get('custom',[]),done=store.get('done',{}),notes=store.get('notes',{}),packed=store.get('pack',{}),crew=store.get('crew',{people:[],cars:[],who:{}}),start=store.get('start',(()=>{const t=new Date();return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`})()),road=store.get('road',null);
 {const t=new Date(),tk=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;if(start==='2026-12-10'&&tk>start){start=tk;store.set('start',start)}dmeta.forEach(x=>{if(x.date==='2026-12-10'&&tk>x.date&&dmeta.length===1){x.date=tk;x.nodate=1}})}
 let cats=new Set(store.get('cats4',['heritage','spring','view','fun','cafe','food','wine','nature'])),shOnly=store.get('shOnly',false),kosOnly=store.get('kosOnly',false),dayHide=new Set(store.get('dayHide',[]));
@@ -1584,7 +1585,7 @@ function openOrigin(){sel=null;const seen=new Set(ORIGINS.map(o=>o[0]));const ca
  $('oGeo').onclick=()=>{try{if(!navigator.geolocation)throw 0;$('oErr').textContent='מאתר מיקום…';navigator.geolocation.getCurrentPosition(p=>setOrigin({n:'המיקום שלי',ll:[+p.coords.latitude.toFixed(4),+p.coords.longitude.toFixed(4)]}),()=>{$('oErr').textContent='לא הצלחתי לקבל מיקום — אפשר לבחור עיר או להדביק קישור.'},{timeout:8000})}catch(e){$('oErr').textContent='המכשיר לא מאפשר שיתוף מיקום כאן — בחרו עיר מהרשימה.'}};
  $('oSet').onclick=()=>{const ll=parseLL($('oLL').value);if(!ll){$('oErr').textContent='לא הצלחתי לקרוא מיקום';return}setOrigin({n:'הבית',ll})};
  const r=$('oReset');if(r)r.onclick=()=>setOrigin(null)}
-function setOrigin(o){origin=o?{n:o.n,ll:o.ll,q:o.q}:null;store.set('origin',origin);applyOrigin();Object.keys(RC).forEach(k=>delete RC[k]);if(!dayOf('bs'))plan[DAYS[0].id].unshift('bs');savePlan();closeSheet();refresh();fly(routeView());showToast(`נקודת היציאה: ${S.bs.n}`)}
+function setOrigin(o){origin=o?{n:o.n,ll:o.ll,q:o.q}:null;store.set('origin',origin);applyOrigin();Object.keys(RC).forEach(k=>delete RC[k]);if(!origin){Object.keys(plan).forEach(k=>plan[k]=plan[k].filter(id=>id!=='bs'))}else if(!dayOf('bs'))plan[DAYS[0].id].unshift('bs');savePlan();closeSheet();refresh();fly(routeView());showToast(origin?`נקודת היציאה: ${S.bs.n}`:'בלי נקודת יציאה')}
 $('originBtn').onclick=openOrigin;
 /* ===== road mode ===== */
 function eta(d,fromIdx,toIdx,now){let t=now.getTime();for(let j=fromIdx;j<toIdx;j++){t+=(legs[d][j]?.m||0)*6e4;if(j+1<toIdx)t+=(stop(plan[d][j+1]).dw||30)*6e4}return new Date(t)}
@@ -1677,9 +1678,9 @@ $('vAll').onclick=()=>fly(viewFor([[33.33,34.3],[29.49,35.85]],{t:60,b:50,l:20,r
 new ResizeObserver(()=>{const R=svgRect();if(!R.w)return;const cx=v.x+v.w/2;v.w=v.h*R.w/R.h;v.x=cx-v.w/2;render()}).observe(box);
 
 /* ===== boot ===== */
-function refresh(){$('originName').textContent=S.bs.n;rebuild();drawItin();drawRoad();render();drawSun();drawLegend();if($('v-places').classList.contains('on'))drawPlaces()}
+function refresh(){$('originName').textContent=origin?S.bs.n:'בחרו נקודת יציאה';rebuild();drawItin();drawRoad();render();drawSun();drawLegend();if($('v-places').classList.contains('on'))drawPlaces()}
 [['#songs',SONGS],['#songsJ',SONGS_J]].forEach(([q,L])=>{const el=document.querySelector(q);if(el)el.innerHTML=L.map(([e,t,a,d])=>`<li><span class="n">${e}</span><div><b>${esc(t)}</b> · ${esc(a)}<p>${esc(d)}</p></div><a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t+' '+a)}" target="_blank" rel="noopener">▶ האזנה</a></li>`).join('')});
-$('originName').textContent=S.bs.n;rebuild();drawChips();drawLegend();drawItin();drawRoad();drawSun();drawCrew();drawPack();
+$('originName').textContent=origin?S.bs.n:'בחרו נקודת יציאה';rebuild();drawChips();drawLegend();drawItin();drawRoad();drawSun();drawCrew();drawPack();
 v=viewFor([[32.2,34.5],[31.15,35.55]],{t:50,b:40,l:20,r:20});render();
 const h0=location.hash.slice(1);if(VIEWS.includes(h0)&&h0!=='route')go(h0,false);
 setTimeout(()=>{if(!sel&&!ptr.size)fly(routeView())},1200);
@@ -1698,7 +1699,7 @@ function openAI(){sel=null;const ds=DAYS.map(d=>`<option value="${d.id}" ${aiSt.
  <h4>חשוב לנו</h4><div class="chs" id="aiO">${AIO.map(([k,t])=>`<button data-o="${k}" aria-pressed="${aiSt.opts.has(k)}">${t}</button>`).join('')}</div>
  <h4>לאיזה יום?</h4><select id="aiD">${ds}</select>
  <button class="go" id="aiGo">✨ בנו לי מסלול</button><div id="aiR"></div>
- <p class="tip" style="margin-top:8px">יוצאים מ: <b>${esc(S.bs.n)}</b> · אפשר לשנות בכפתור "יוצאים מ" מתחת למפה</p></div>`;
+ <p class="tip" style="margin-top:8px">${origin?`יוצאים מ: <b>${esc(S.bs.n)}</b>`:'עוד לא נבחרה נקודת יציאה'} · אפשר לשנות בכפתור "יוצאים מ" מתחת למפה</p></div>`;
  sheet.classList.add('on');sheet.querySelector('.x').onclick=closeSheet;
  $('aiQ').oninput=e=>aiSt.q=e.target.value;$('aiH').onchange=e=>aiSt.hours=e.target.value;$('aiF').onchange=e=>aiSt.from=e.target.value;$('aiD').onchange=e=>aiSt.day=e.target.value;
  sheet.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.a;aiSt.areas.has(k)?aiSt.areas.delete(k):aiSt.areas.add(k);b.setAttribute('aria-pressed',aiSt.areas.has(k))});
@@ -1921,7 +1922,7 @@ function parseTrip(code){try{const T=JSON.parse(b64d(code));return T&&T.d?T:null
 function applyTrip(T){dmeta.length=0;Object.keys(plan).forEach(k=>delete plan[k]);
  T.d.forEach((x,i)=>{const id='d'+(Date.now()+i).toString(36);const m={id,mode:'drive'};if(x.t)m.date=x.t;else m.nodate=1;dmeta.push(m);
   plan[id]=x.s.map(s=>{if(typeof s==='string')return PIDX['P:'+s]!=null?'P:'+s:null;const cid='c'+Math.random().toString(36).slice(2,8);custom.push({id:cid,n:s.n,ll:s.ll});return cid}).filter(Boolean)});
- store.set('custom',custom);plan[dmeta[0].id].unshift('bs');syncDays();savePlan();if(T.o)setOrigin(T.o);else refresh();showToast('הטיול ששותף איתכם נפתח 🎉')}
+ store.set('custom',custom);if(T.o)plan[dmeta[0].id].unshift('bs');syncDays();savePlan();if(T.o)setOrigin(T.o);else{setOrigin(null)}showToast('הטיול ששותף איתכם נפתח 🎉')}
 function importTrip(code){const T=parseTrip(code);if(!T)return;const n=T.d.reduce((a,x)=>a+x.s.length,0);
  sheet.innerHTML=`<div class="bd" style="padding-top:16px"><h3>📩 קיבלתם טיול</h3><p>${T.d.length===1?'יום אחד':T.d.length+' ימים'} · ${n} עצירות${T.o?` · יציאה מ${esc(T.o.n)}`:''}</p><p class="sub" style="text-align:start">הטיול ייפתח כטיול נפרד — הטיולים שלכם לא ישתנו.</p><div class="row"><button class="btn" id="tiY">לפתוח את הטיול</button><button class="btn o" id="tiN">לא עכשיו</button></div></div>`;
  sheet.classList.add('on');$('tiN').onclick=()=>{closeSheet();history.replaceState(null,'',location.pathname+location.search)};
