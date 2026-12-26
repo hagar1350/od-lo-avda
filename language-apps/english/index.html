@@ -23,6 +23,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 .wrap{max-width:780px;margin:0 auto}
 h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
 .sub{margin:0 0 18px;opacity:.88;max-width:56ch}
+.trip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#ffffff1f;border-radius:16px;padding:10px 14px;margin:0 0 16px;cursor:pointer;border:0;color:#fff;width:100%;text-align:start}
+.trip b{font-size:22px}.trip .meter{flex:1 1 140px;background:#ffffff33;margin:0;height:9px}.trip .meter i{background:var(--sun)}
+.mis{display:grid;gap:8px;margin:12px 0}.mis button{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;min-height:48px;cursor:pointer;text-align:start}.mis button.ok{border-color:var(--ok)}
 .stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:18px}
 .stat b{display:block;font-size:26px;line-height:1.1;font-weight:700}.stat span{font-size:13px;opacity:.85}
 .tabs{display:flex;gap:2px;overflow-x:auto}
@@ -33,6 +36,7 @@ h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px;font-weight:80
 <header class="band"><div class="wrap">
 <h1>אנגלית בקול</h1>
 <p class="sub">המאמן האישי שלך להחזיר את האנגלית לשוטף: מבטא, אוצר מילים ושיחה, כמה דקות ביום ובקול רם.</p>
+<div id="trip"></div>
 <div class="stats" id="stats"></div>
 <nav class="tabs" role="tablist" id="tabs">
 <button role="tab" data-t="today" aria-selected="true">היום</button>
@@ -164,6 +168,15 @@ const SCEN=[['free','שיחה חופשית','a relaxed, curious chat about the l
 const TOPICS=['Describe your ideal weekend in detail.','What\'s a skill you\'d love to learn, and why?','Talk about a book, series or film that changed the way you think.','Should remote work become the norm? Argue your view.','Describe your job to someone who knows nothing about it.','What\'s the best piece of advice you\'ve ever received?','How has technology changed friendships?','What would you change about the city you live in?','Describe a time you had to make a difficult decision.','Is it better to be a generalist or a specialist?','What makes a good teacher?','Tell me about a tradition in your family.','If you could live anywhere for a year, where would it be and why?','What\'s something overrated, and something underrated?','Describe a person who has influenced you.','What do you think daily life will look like in 20 years?'];
 
 const GOALS={
+london:{he:'לונדון ✈️',en:'a trip to London in May: getting around, ordering, hotels, chatting with Londoners, and understanding British English',
+ scens:[['l-border','ביקורת דרכונים בהית׳רו','passport control at Heathrow; you are a UK Border Force officer asking the usual questions one at a time (purpose of visit, length of stay, where she is staying, return ticket)','Good afternoon. Can I see your passport, please? What brings you to the UK?'],
+  ['l-tube','ברכבת התחתית','at a London Underground station; you are a helpful TfL staff member, and she needs directions, the right line and how to pay (contactless or Oyster)','Hiya, you look a bit lost. Where are you trying to get to?'],
+  ['l-pub','בפאב','ordering food and drinks at a traditional London pub; you are a chatty bartender','Evening! What can I get you?'],
+  ['l-hotel','צ׳ק-אין במלון','checking in at a London hotel where there is a small problem (the room is not ready, or it is the wrong type); you are the receptionist','Hello, welcome to the Kensington Gardens Hotel. Checking in?'],
+  ['l-local','המלצות מלונדונית','chatting with a friendly Londoner at a café who gives recommendations (markets, museums, neighbourhoods, theatre) and asks about her trip','Oh, you\'re visiting? Lovely! How long are you in London for?'],
+  ['l-shop','החזרת מוצר בחנות','returning or exchanging an item in a shop on Oxford Street; you are the shop assistant and need the receipt','Hi there, how can I help?']],
+ topics:['Describe your perfect day in London.','What are you most excited to see in London, and why?','Plan your first evening in London out loud.','Explain to a Londoner what you do and where you are from.'],
+ words:[['queue','תור (לעמוד בתור)','There\'s a long [queue] for the London Eye.'],['the Tube','הרכבת התחתית של לונדון','It\'s quicker to take [the Tube].'],['mind the gap','שימו לב לרווח (ברכבת)','You\'ll hear "[mind the gap]" at every station.'],['top up','להטעין (כרטיס)','I need to [top up] my Oyster card.'],['cheers','תודה (בריטי)','[Cheers], that\'s really kind.'],['loo','שירותים','Excuse me, where\'s the [loo]?'],['lift','מעלית','Let\'s take the [lift] to the fourth floor.'],['takeaway','אוכל לקחת','Shall we just get a [takeaway] tonight?'],['return ticket','כרטיס הלוך-חזור','A [return ticket] to Oxford, please.'],['quid','פאונד (סלנג)','It only cost ten [quid].'],['chips','צ׳יפס','Fish and [chips], please.'],['crisps','חטיף צ׳יפס','A packet of [crisps], please.'],['fancy','מתחשק ל…','Do you [fancy] a cup of tea?'],['brilliant','מעולה','That sounds [brilliant]!'],['knackered','גמורה מעייפות','After all that walking, I\'m [knackered].'],['sorted','מסודר, טופל','Don\'t worry, it\'s all [sorted].']]},
 general:{he:'כללי',en:'general fluency in everyday life and conversation',words:[],topics:[],scens:[]},
 relocation:{he:'חיים בחו״ל',en:'everyday life abroad at a high level: renting, bureaucracy, banks, doctors, phone calls, complaints, neighbours and making friends',
  scens:[['g-rel','מול בעל דירה','renting an apartment abroad; you are the landlord showing the flat and discussing the lease, deposit, utilities and house rules','Come on in! So, this is the living room. Have you been looking for a place for long?'],
@@ -195,12 +208,13 @@ const PASSAGES=[
 {title:'A Town Without Cars',text:'A few years ago, a small town decided to ban private cars from its centre. Many residents were skeptical at first; shop owners in particular were worried they would run out of customers. In the long run, however, the opposite happened. With quieter streets, people started walking and cycling more, cafés put tables outside, and new businesses moved in. The change wasn\'t entirely smooth, and some older residents still complain about parking. Even so, most locals now acknowledge that the town feels more alive than it used to.'},
 {title:'The Seminar That Changed Her Mind',text:'In her first term abroad, Noa dreaded seminars. Everyone else seemed to jump in effortlessly, while she was still putting her thoughts into words. Her tutor pointed out that the best contributions were often short: a question, a counterargument, or a link to another reading. So Noa set herself a modest goal of one comment per session. At first her heart was pounding, but within a few weeks she was taking issue with the authors and drawing on her own experience. By the end of the year, she admitted that the seminars had become her favourite part of the course.'},
 {title:'Sorting Out the Internet',text:'When Tom moved to Dublin, getting the internet connected turned into a month-long hassle. The provider kept overcharging him for a service he had never received, and every phone call ended with a promise that someone would get back to him. Eventually he put everything in writing, listed the dates and the amounts, and politely asked what he was entitled to. Within two days the company sorted out the problem and refunded the difference. His neighbour laughed and said he was finally getting the hang of how things work there.'},
+{title:'Lost on the Tube',text:'On her first morning in London, Dana decided to take the Tube to a market everyone had recommended. She tapped in with her phone, hopped on the first train that arrived, and only realised twenty minutes later that she was heading in the wrong direction. Rather than panicking, she asked a woman sitting next to her for help. The woman not only explained which line to change to, but also suggested a little café near the market. By the time Dana got there, she had a new favourite breakfast spot and a story to tell.'},
 {title:'Learning to Say No',text:'For years, Daniel found it almost impossible to turn down requests at work. Whenever a colleague asked for help, he agreed, and he ended up staying late several nights a week. Eventually he burned out and had to take a month off. When he came back, he made a simple rule: before saying yes, he would ask himself whether he really had the bandwidth. To his surprise, nobody was offended. In fact, his manager told him his work had become more focused, and that setting boundaries was a sign of professionalism, not weakness.'}];
 const DIAG_TOPIC='Tell me about yourself: what you do, what you enjoy, and why you want to improve your English.';
 
 /* ---------- state ---------- */
 let S={cards:{},custom:[],units:{},stress:[0,0],sent:{},flu:[],mist:[],days:{},goal:'general',diag:null,last:0,streak:0,saved:0};
-const fix=()=>{for(const k of ['custom','flu','mist'])if(!Array.isArray(S[k]))S[k]=[];for(const k of ['cards','units','sent','days'])if(!S[k]||typeof S[k]!=='object')S[k]={};if(!Array.isArray(S.goals))S.goals=S.goal&&S.goal!=='general'&&GOALS[S.goal]?[S.goal]:['relocation','academic']};
+const fix=()=>{for(const k of ['custom','flu','mist'])if(!Array.isArray(S[k]))S[k]=[];for(const k of ['cards','units','sent','days'])if(!S[k]||typeof S[k]!=='object')S[k]={};if(!Array.isArray(S.goals))S.goals=S.goal&&S.goal!=='general'&&GOALS[S.goal]?[S.goal]:['relocation','academic'];if(!S.lnd){S.lnd=1;if(!S.goals.includes('london'))S.goals=['london'].concat(S.goals)}if(!/^\d{4}-\d{2}-\d{2}$/.test(S.flight||''))S.flight='2027-05-01';if(!S.lmis||typeof S.lmis!=='object')S.lmis={}};
 try{const j=JSON.parse(localStorage.getItem('eb-progress')||'null');if(j&&typeof j==='object')S=Object.assign(S,j)}catch(e){}fix();
 let ref=null,chain=Promise.resolve(),saveT=0,T=null,D=null,SAMPLE=null,ready=false;
 function save(){S.saved=Date.now();const lim=today()-120;for(const k in S.days)if(+k<lim)delete S.days[k];try{localStorage.setItem('eb-progress',JSON.stringify(S))}catch(e){}
@@ -223,7 +237,16 @@ const mistDue=()=>S.mist.filter(m=>!m.c||m.c.due<=today());
 function addMistakes(list){let n=0;for(const x of list||[]){const said=String(x.said||'').trim(),better=String(x.better||'').trim();if(!said||!better||norm(said).join(' ')===norm(better).join(' '))continue;
  if(S.mist.some(m=>m.said.toLowerCase()===said.toLowerCase()))continue;S.mist.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),said,better,why:String(x.why_he||''),c:null,d:today()});n++}
  if(S.mist.length>300)S.mist=S.mist.slice(-300);if(n)mark();return n}
-function stats(){let ec=S.stress[0],et=S.stress[1];for(const k in S.units){ec+=S.units[k].ear[0];et+=S.units[k].ear[1]}
+const LSC=()=>GOALS.london.scens;
+function daysLeft(){const f=new Date(S.flight+'T00:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((f-n)/864e5)}
+const misDone=id=>(S.lmis[id]||0)>=3;
+function readiness(){const m=LSC().filter(x=>misDone(x[0])).length/LSC().length,lw=GOALS.london.words,w=lw.filter(x=>S.cards[x[0]]&&S.cards[x[0]].reps>=2).length/lw.length,t=today();let pd=0;for(let d=t-13;d<=t;d++)if(S.days[d])pd++;
+ return Math.round(m*50+w*30+Math.min(1,pd/10)*20)}
+function drawTrip(){const el=$('#trip');if(!el)return;const d=daysLeft();
+ if(d<-14){el.innerHTML='';return}
+ el.innerHTML=`<button class="trip" id="tripb">${d>0?`✈️ <b>${d}</b> ימים ללונדון`:d===0?'✈️ <b>היום טסים ללונדון!</b>':'🇬🇧 <b>את בלונדון!</b>'}<span class="meter" title="מוכנות ללונדון"><i style="width:${readiness()}%"></i></span><span>מוכנות: ${readiness()}%</span></button>`;
+ $('#tripb').onclick=()=>{setTab('today');setTimeout(()=>{const c=$('#lcard');if(c)c.scrollIntoView({behavior:'smooth'})},50)}}
+function stats(){drawTrip();let ec=S.stress[0],et=S.stress[1];for(const k in S.units){ec+=S.units[k].ear[0];et+=S.units[k].ear[1]}
  const t=today(),ws=allWords(),due=ws.filter(w=>S.cards[w[0]]&&S.cards[w[0]].due<=t).length+S.mist.filter(m=>m.c&&m.c.due<=t).length,learned=ws.filter(w=>S.cards[w[0]]&&S.cards[w[0]].reps>=2).length,streak=S.last>=t-1?S.streak:0;
  $('#stats').innerHTML=[[streak,'ימים ברצף'],[et?Math.round(ec/et*100)+'%':'–','דיוק שמיעה'],[learned,'מילים שנלמדו'],[due,'לחזרה היום']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}
 
@@ -282,6 +305,7 @@ function render(){drawBanner();({today:rToday,accent:rAccent,sent:rSent,flu:rFlu
 function sessSteps(){const t=today(),st=[{tab:'accent',l:'חימום שמיעה',m:2,go:()=>{unit='auto';mode='ear';item=null}},{tab:'sent',l:'3 משפטים',m:3,go:()=>{si=weakSent()}},
  t%2?{tab:'flu',l:'ספרי במילים שלך',m:4,go:()=>{fluMode='retell';fres=null}}:{tab:'flu',l:'דקה אחת',m:3,go:()=>{fluMode='topic';topic=null;fres=null}}];
  const md=mistDue().length;if(md)st.push({tab:'rev',l:'הטעויות שלי',m:3,go:()=>{revMode='mist';mq=null}});
+ const nx=LSC().find(x=>!misDone(x[0]));if(daysLeft()>0&&nx)st.push({tab:'talk',l:'משימת לונדון',m:4,go:()=>{if(!goalKeys().includes('london'))S.goals=['london'].concat(goalKeys());sc=nx;msgs=[]}});
  st.push({tab:'rev',l:'מילים',m:4,go:()=>{revMode='words'}});return st}
 function startSession(){sess={i:0,st:sessSteps()};goStep()}
 function goStep(){const s=sess.st[sess.i];s.go();setTab(s.tab)}
@@ -301,12 +325,26 @@ function rToday(){const t=today(),done=S.days[t]&&S.days[t].done,st=sessSteps(),
  <section class="card"><h2>${done?'✓ סיימת את האימון של היום':'האימון של היום'}</h2><p class="tip">${done?'כל הכבוד. אפשר לחזור על כל תרגיל מהלשוניות, או לעשות סבב נוסף.':'כ-'+st.reduce((a,s)=>a+s.m,0)+' דקות, מכוון למה שהכי צריך אצלך חיזוק. פשוט עוברים משלב לשלב.'}</p>
  <ol>${st.map(s=>`<li>${s.l} <span class="small">· ${s.m} דק׳</span></li>`).join('')}</ol>
  <div class="row" style="justify-content:flex-start"><button class="btn pri" id="go">${done?'סבב נוסף':'להתחיל'}</button></div></section>
+ ${londonHTML()}
  ${S.diag?profHTML():''}
  <section class="card"><h2>בשביל מה את צריכה את האנגלית?</h2><p class="tip">אפשר לבחור כמה מטרות. הן קובעות אילו מילים, נושאים, פסקאות ותרחישי שיחה תקבלי.</p><div class="chips" style="margin:0">${Object.entries(GOALS).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="${k==='general'?!goalKeys().length:goalKeys().includes(k)}">${v.he}</button>`).join('')}</div></section>`;
- $('#go').onclick=startSession;
+ $('#go').onclick=startSession;wireLondon();
  $('#view').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const k=b.dataset.g;S.goals=k==='general'?[]:goalKeys().includes(k)?goalKeys().filter(x=>x!==k):goalKeys().concat(k);q=null;topic=null;sc=null;rp=null;mark();rToday()});
  const rd=$('#rediag');if(rd)rd.onclick=()=>{dg=newDiag();rToday();$('#dg').scrollIntoView({behavior:'smooth'})};
  if(showDg)drawDiag()}
+function londonHTML(){const d=daysLeft(),r=readiness(),done=LSC().filter(x=>misDone(x[0])).length,t=today();let wk=0;for(let x=t-6;x<=t;x++)if(S.days[x])wk++;
+ const sess=d>0?Math.round(d/7*5):0;
+ const head=d>0?`<h2>✈️ עוד ${d} ימים ללונדון</h2><p class="tip">${wk>=5?'שבוע מצוין: '+wk+' ימי תרגול מתוך 7. ככה מגיעים ללונדון מוכנה.':wk>0?'השבוע תרגלת '+wk+' ימים. המטרה: 5 ימים בשבוע.':'עוד לא תרגלת השבוע. 15 דקות היום, וזה כבר צעד.'} בקצב של 5 אימונים בשבוע, נשארו לך בערך ${sess} אימונים עד הנחיתה.</p>`
+  :d===0?'<h2>✈️ היום טסים!</h2><p class="tip">נסיעה טובה! כל מה שתרגלת מחכה לך שם. Enjoy every conversation.</p>'
+  :'<h2>🇬🇧 את בלונדון!</h2><p class="tip">זה הזמן להשתמש בכל מה שתרגלת. כשתחזרי, ספרי בדיבור החופשי איך היה.</p>';
+ return `<section class="card" id="lcard">${head}
+ <p style="margin:0 0 4px"><b>מוכנות ללונדון: ${r}%</b></p><div class="meter" style="height:12px"><i style="width:${r}%;background:var(--sun)"></i></div>
+ <p class="small" style="margin:6px 0 0">מורכב ממשימות שיחה (50%), מילים בריטיות שלמדת (30%) ותרגול קבוע בשבועיים האחרונים (20%).</p>
+ <h3 style="font-size:17px;margin:16px 0 0">משימות לונדון · ${done} מתוך ${LSC().length}</h3><p class="small" style="margin:2px 0 0">משימה הושלמה אחרי 3 תשובות שלך בשיחה.</p>
+ <div class="mis">${LSC().map(x=>{const n=S.lmis[x[0]]||0;return `<button class="${misDone(x[0])?'ok':''}" data-lm="${x[0]}"><span>${misDone(x[0])?'✅':'⬜'} ${x[1]}</span><span class="small">${misDone(x[0])?'הושלם':n?n+'/3':'לתרגל ←'}</span></button>`}).join('')}</div>
+ <label class="small">תאריך הטיסה: <input type="date" id="fdate" value="${esc(S.flight)}" style="border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px;min-height:44px"></label></section>`}
+function wireLondon(){$('#view').querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{if(!goalKeys().includes('london'))S.goals=['london'].concat(goalKeys());sc=GOALS.london.scens.find(x=>x[0]===b.dataset.lm);msgs=[];setTab('talk')});
+ const f=$('#fdate');if(f)f.onchange=()=>{if(/^\d{4}-\d{2}-\d{2}$/.test(f.value)){S.flight=f.value;mark();rToday()}}}
 function profHTML(){const p=S.diag;return `<section class="card prof"><h2>הפרופיל שלך</h2><p class="small">מהאבחון מ-${dayStr(p.d)}</p>
  ${p.level?`<p>רמת דיבור משוערת: <span class="lvl en">${esc(p.level)}</span></p>`:''}${p.summary?`<p>${esc(p.summary)}</p>`:''}
  ${p.patterns&&p.patterns.length?`<h3>דפוסים שחוזרים אצלך</h3><ul>${p.patterns.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
@@ -484,7 +522,7 @@ function rTalk(){if(!sc||!scens().includes(sc)){sc=scens()[0];msgs=[]}if(!msgs.l
  drawLog();micUI()}
 function drawLog(){const lg=$('#log');if(!lg)return;
  lg.innerHTML=msgs.map((m,i)=>{let h=`<div class="bub ${m.who}"><span class="en">${esc(m.text)}</span>${m.who==='ai'?`<button class="ico" data-p="${i}" aria-label="השמעה">${IC.spk}</button>`:''}</div>`;
-  const f=m.fb;if(f&&(f.correction_he||f.better||f.accent_he||(f.words&&f.words.length)))h+=`<div class="fbk">${f.correction_he?`<p>✏️ ${esc(f.correction_he)}</p>`:''}${f.better?`<p>דובר רהוט היה אומר: <span class="en">${esc(f.better)}</span> <button class="ico" data-b="${i}" aria-label="השמעה">${IC.spk}</button></p>`:''}${f.saved?'<p class="small">✓ נשמר במחברת הטעויות</p>':''}${f.accent_he?`<p>🗣️ ${esc(f.accent_he)}</p>`:''}${wordsHTML(f.words,i)}</div>`;
+  const f=m.fb;if(f&&(f.correction_he||f.better||f.accent_he||f.mission||(f.words&&f.words.length)))h+=`<div class="fbk">${f.correction_he?`<p>✏️ ${esc(f.correction_he)}</p>`:''}${f.better?`<p>דובר רהוט היה אומר: <span class="en">${esc(f.better)}</span> <button class="ico" data-b="${i}" aria-label="השמעה">${IC.spk}</button></p>`:''}${f.saved?'<p class="small">✓ נשמר במחברת הטעויות</p>':''}${f.mission?`<p><b>🎉 משימת לונדון הושלמה: ${esc(f.mission)}!</b></p>`:''}${f.accent_he?`<p>🗣️ ${esc(f.accent_he)}</p>`:''}${wordsHTML(f.words,i)}</div>`;
   return h}).join('')+(busy?'<div class="bub ai small">…</div>':'');
  lg.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>say(msgs[+b.dataset.p].text));
  lg.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>say(msgs[+b.dataset.b].fb.better));
@@ -492,7 +530,7 @@ function drawLog(){const lg=$('#log');if(!lg)return;
 async function send(){const tx=$('#tx'),t=tx.value.trim();if(!t||busy||!SAMPLE)return;tx.value='';const me={who:'me',text:t};msgs.push(me);busy=true;drawLog();
  const hist=msgs.map(m=>(m.who==='ai'?'Partner: ':'Learner: ')+m.text).join('\n');
  const prompt=`You are a warm English conversation partner for a Hebrew-speaking learner. She is NOT a beginner: she scored very high on Israel's academic English exam (Amiram 142, roughly C1 reading level), but her speaking is rusty and some vocabulary has faded with the years. She wants to sound fluent and natural again, with a better accent. Her goals: ${goal().en}. Don't simplify for her, and don't praise basic correctness.
-Scenario: ${sc[2]}. Speak at this level: ${LV[lvl]}. Reply naturally in 1-3 short sentences and usually end with a question that keeps the conversation going.
+Scenario: ${sc[2]}.${sc[0].startsWith('l-')?' Speak natural, friendly British English as a Londoner would, using common British words and expressions (and if she uses an American word, mention the British one in correction_he).':''} Speak at this level: ${LV[lvl]}. Reply naturally in 1-3 short sentences and usually end with a question that keeps the conversation going.
 The learner's lines come from speech recognition, so a strange word may be a mis-heard word. If a word looks like a mis-recognition of a similar-sounding word (for example "sink" for "think", "tree" for "three", "vest" for "west", "sheep" for "ship", "bed" for "bad"), treat it as a likely pronunciation problem and mention it in accent_he.
 
 Conversation so far:
@@ -506,7 +544,8 @@ Return only JSON with these keys:
 "accent_he": in Hebrew, one short practical pronunciation tip for a Hebrew speaker about one specific word from the learner's last line or from your reply (th, w vs v, short i vs ee, the cat vowel, -ing, American r, or word stress), naming the word in English.`;
  try{const r=await SAMPLE.json(prompt);me.fb={correction_he:String(r.correction_he||''),better:String(r.better||''),accent_he:String(r.accent_he||''),words:Array.isArray(r.words)?r.words.slice(0,3).map(x=>({en:String(x.en||''),he:String(x.he||''),ex:String(x.ex||'')})).filter(x=>x.en):[]};
   if(me.fb.better&&me.fb.correction_he)me.fb.saved=addMistakes([{said:t,better:me.fb.better,why_he:me.fb.correction_he}])>0;
-  const rep=String(r.reply||'').trim();if(rep){msgs.push({who:'ai',text:rep});if(autoSpeak)say(rep)}mark()}
+  const rep=String(r.reply||'').trim();if(rep){msgs.push({who:'ai',text:rep});if(autoSpeak)say(rep)}
+  if(sc[0].startsWith('l-')){const was=misDone(sc[0]);S.lmis[sc[0]]=(S.lmis[sc[0]]||0)+1;if(!was&&misDone(sc[0]))me.fb.mission=sc[1]}mark()}
  catch(e){me.fb={correction_he:e&&e.code==='rate_limited'?'רגע, יותר מדי בקשות. נסי שוב בעוד דקה.':'לא הצלחתי לקבל תשובה. נסי שוב.'};if(e&&e.code==='not_granted')SAMPLE=null}
  busy=false;drawLog()}
 
