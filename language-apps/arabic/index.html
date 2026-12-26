@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ערבית בקול</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient, warm teacher for a beginner — short Hebrew instructions, Arabic set large with transliteration
+   IDEA: a language-lab booth with a teacher's notebook: every screen is a drill with a speaker and a big round mic
+   PICTURE: the live drill card itself, opening the page under the band
+   COLOUR and TYPE: deep teal band, white cards, sunshine-yellow mic; Rubik for Hebrew, Noto Naskh Arabic for Arabic
+   LAYOUT: band with title and stats, tab row, one drill column up to 780px, Arabic keyboard docked at the foot */
+:root{color-scheme:light dark;--bg:light-dark(#f1f7f7,#08191b);--card:light-dark(#fff,#10292c);--ink:light-dark(#0f2426,#e8f5f5);--mute:light-dark(#4f6a6d,#9dbcbe);--blue:light-dark(#0b6f78,#5cc6cf);--band:light-dark(#0b5f67,#0d3539);--soft:light-dark(#e2f0f0,#173a3e);--sun:#ffd23f;--ok:light-dark(#0b7d47,#55d89b);--bad:light-dark(#bf2a1f,#ff8478);--line:light-dark(#d3e5e5,#24484c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+.ar{font-family:'Noto Naskh Arabic','Geeza Pro','Arial',serif;direction:rtl;unicode-bidi:isolate;line-height:1.7}
+.tr{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.band{background:var(--band);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px) 0}
+.wrap{max-width:780px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h1 .ar{font-weight:700;opacity:.85;font-size:.7em;margin-inline-start:10px}
+.sub{margin:0 0 18px;opacity:.88;max-width:56ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:18px}
+.stat b{display:block;font-size:26px;line-height:1.1;font-weight:700}.stat span{font-size:13px;opacity:.85}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:transparent;color:#fff;opacity:.8;padding:12px 15px;border-radius:14px 14px 0 0;cursor:pointer;font-weight:500;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.tabs button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+</style>
+<header class="band"><div class="wrap">
+<h1>ערבית בקול<span class="ar">العربية بِصوت</span></h1>
+<p class="sub">המורה האישית שלך לערבית מההתחלה: הגייה, מילים ושיחה, במדוברת ובספרותית, כמה דקות ביום ובקול רם.</p>
+<div class="stats" id="stats"></div>
+<nav class="tabs" role="tablist" id="tabs">
+<button role="tab" data-t="today" aria-selected="true">היום</button>
+<button role="tab" data-t="accent" aria-selected="false">הגייה</button>
+<button role="tab" data-t="sent" aria-selected="false">משפטים</button>
+<button role="tab" data-t="flu" aria-selected="false">דיבור חופשי</button>
+<button role="tab" data-t="talk" aria-selected="false">שיחה</button>
+<button role="tab" data-t="rev" aria-selected="false">חזרות</button>
+<button role="tab" data-t="prog" aria-selected="false">התקדמות</button>
+</nav></div></header>
+
+<style>
+main{padding:22px max(5vw,16px) 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3.5vw,30px);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+h2{font-size:24px;line-height:1.2;margin:0 0 8px}
+.tip{color:var(--mute);margin:0 0 16px;max-width:62ch}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:18px}
+.seg button{border:0;background:transparent;padding:9px 16px;border-radius:10px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--card);font-weight:700;box-shadow:0 1px 3px #0002}
+.big{font-size:clamp(42px,10vw,68px);font-weight:700;line-height:1.3;text-align:center;margin:8px 0 6px}
+.sub2{text-align:center;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.btn{border:0;border-radius:14px;padding:11px 18px;min-height:46px;cursor:pointer;background:var(--soft);font-weight:500;display:inline-flex;gap:8px;align-items:center}
+.btn.pri{background:var(--blue);color:#fff}.btn[disabled]{opacity:.55;cursor:default}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible,.chip:focus-visible,.mic:focus-visible,.opt:focus-visible,.k:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mic{width:92px;height:92px;border-radius:50%;border:0;background:var(--sun);color:#121a33;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 0 #d9a900;transition:transform .15s}
+.mic svg{width:38px;height:38px}.mic.on{animation:pulse 1.1s infinite;background:#ff5a4e;color:#fff;box-shadow:0 6px 0 #b3281f}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.mic[disabled]{opacity:.4;cursor:not-allowed}
+.live{min-height:28px;text-align:center;color:var(--mute);margin:12px 0 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 14px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px 10px;font-size:34px;font-weight:700;cursor:pointer;min-height:84px}
+.opt small{display:block;font:500 14px/1.4 Rubik,sans-serif;color:var(--mute)}
+.opt.good{border-color:var(--ok);color:var(--ok)}.opt.wrong{border-color:var(--bad);color:var(--bad)}
+.fb{text-align:center;font-weight:500;min-height:26px;margin:10px 0}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.meter{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--blue)}
+.small{font-size:13px;color:var(--mute)}
+.note{background:var(--soft);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:15px}
+.tag{display:inline-block;font-size:12px;border-radius:8px;padding:1px 8px;background:var(--soft);color:var(--mute);vertical-align:middle}
+.bn{background:var(--card);border:2px solid var(--blue);border-radius:18px;padding:12px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bn[hidden]{display:none}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.steps button{border:0;border-radius:999px;padding:6px 12px;background:var(--soft);cursor:pointer;font-size:14px;min-height:36px}
+.steps button.cur{background:var(--blue);color:#fff}.steps button.done{opacity:.6;text-decoration:line-through}
+</style>
+<main><div class="wrap"><div id="bn" class="bn" hidden></div><div id="view"></div></div></main>
+
+<style>
+.sentence{font-size:clamp(26px,5.4vw,36px);text-align:center;margin:6px 0 4px}
+.sentence .hit{color:var(--ok);text-decoration:underline 3px}.sentence .miss{color:var(--bad);text-decoration:underline wavy 2px}
+.score{font-size:44px;font-weight:800;text-align:center;line-height:1}
+.log{display:flex;flex-direction:column;gap:10px;margin:14px 0;max-height:min(60vh,560px);overflow-y:auto;padding:4px}
+.bub{max-width:88%;border-radius:18px;padding:12px 16px}
+.bub.ai{align-self:flex-end;background:var(--soft)}
+.bub.me{align-self:flex-start;background:var(--blue);color:#fff}
+.bub .ar{display:block;font-size:21px}.bub .tr,.bub .he{display:block;font-size:14px}
+.bub.me .tr{color:#fff;opacity:.85}
+.fbk{align-self:flex-start;max-width:88%;border:1px dashed var(--line);border-radius:16px;padding:10px 14px;font-size:15px;background:var(--card)}
+.fbk p{margin:6px 0}.fbk .ar{font-size:19px}
+.say{display:flex;gap:8px;align-items:flex-end}
+.say textarea{flex:1;min-height:56px;max-height:160px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;font-size:20px;resize:vertical}
+.say .mic{width:56px;height:56px;box-shadow:0 4px 0 #d9a900}.say .mic svg{width:26px;height:26px}
+.ico{border:0;background:transparent;cursor:pointer;padding:6px;border-radius:8px;vertical-align:middle;color:inherit;min-width:36px;min-height:36px}
+.ico svg{width:18px;height:18px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form input{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 11px;font-size:16px;min-height:46px}
+.form input.ar{font-size:20px}
+.form .full{grid-column:1/-1}
+.ex{text-align:center;color:var(--mute);margin:6px 0 14px}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.passage{font-size:22px;background:var(--soft);border-radius:16px;padding:14px 18px;margin:0 0 8px;transition:filter .2s}
+.passage.hid{filter:blur(8px);user-select:none}
+.prof h3{font-size:17px;margin:16px 0 4px}.prof ul{margin:4px 0;padding-inline-start:20px}
+.lvl{display:inline-block;background:var(--sun);color:#121a33;border-radius:10px;padding:2px 12px;font-weight:800;font-size:22px;direction:ltr}
+.cal{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;max-width:460px}
+.cal i{aspect-ratio:1;border-radius:5px;background:var(--line)}.cal i.act{background:color-mix(in srgb,var(--blue) 40%,transparent)}.cal i.done{background:var(--blue)}.cal i.now{outline:2px solid var(--sun)}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:8px 0}
+.bar .meter{margin:0;height:12px}.bar b{text-align:left;font-size:14px}
+.list{list-style:none;padding:0;margin:0}.list li{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.fig{position:relative;min-height:230px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
+/* keyboard */
+.kbt{position:fixed;inset-inline-start:16px;bottom:16px;z-index:20;border:0;border-radius:16px;background:var(--band);color:#fff;padding:10px 16px;min-height:48px;cursor:pointer;font-weight:700;box-shadow:0 4px 14px #0004;display:flex;gap:8px;align-items:center}
+.kbt .ar{font-size:20px;line-height:1}
+.kb{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px #0003;padding:8px 6px calc(8px + env(safe-area-inset-bottom));direction:ltr}
+.kb[hidden],.kbt[hidden]{display:none}
+body.kbopen main{padding-bottom:310px}
+.kb .kr{display:grid;gap:5px;margin:0 auto 5px;max-width:760px}
+.k{border:0;border-radius:9px;background:var(--soft);min-height:46px;font:600 22px/1 'Noto Naskh Arabic',serif;cursor:pointer;padding:0;color:var(--ink);position:relative}
+.k:active{background:var(--blue);color:#fff}
+.k.f{font:500 14px/1 Rubik,sans-serif}.k.on{background:var(--blue);color:#fff}
+.kbh{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto 6px;direction:rtl;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.form{grid-template-columns:1fr}.rate{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{font-size:28px}.bar{grid-template-columns:6em minmax(0,1fr) 3em}.cal{grid-template-columns:repeat(7,minmax(0,1fr))}.k{font-size:18px;min-height:42px}}
+</style>
+<button class="kbt" id="kbt" aria-expanded="false" aria-controls="kb"><span class="ar">ع</span> מקלדת ערבית</button>
+<div class="kb" id="kb" hidden role="group" aria-label="מקלדת ערבית"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const dayStr=d=>new Date(d*864e5).toLocaleDateString('he-IL',{timeZone:'UTC',day:'numeric',month:'numeric'});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const IC={
+spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+slow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',
+mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>'};
+
+/* ---------- content ---------- */
+const TRCONV='Hebrew-letter transliteration in the Israeli school convention: ח for ح, ח׳ for خ, ה for ه, ע for ع, ע׳ for غ, א for ء, ק for ق, כ for ك, צ for ص, צ׳ for ض, ט for ط, ט׳ for ظ, ת for ت, ת׳ for ث, ד׳ for ذ, ג׳ for ج, ש for ش; long vowels with א/ו/י';
+const UNITS=[
+{id:'ha',name:'ح / ه',t:'ح (ח) מול ه (ה)',tip:'ح היא ח חלקה מעומק הגרון, בלי החספוס של ח/כ בעברית: כמו נשיפה חזקה על זכוכית כדי לאדות אותה. ه היא ה׳ קלה, ומבטאים אותה גם באמצע ובסוף מילה, לא בולעים אותה כמו בעברית.',
+ pairs:[[['حال','חאל','מצב'],['هال','האל','הל (תבלין)']],[['حَرَم','חרם','מתחם קדוש'],['هَرَم','הרם','פירמידה']],[['سَحَر','סחר','שחר'],['سَهَر','סהר','ערות בלילה']],[['نَحْر','נחר','צוואר'],['نَهْر','נהר','נהר']]]},
+{id:'ayn',name:'ع / ء',t:'ع (ע) מול ء (א)',tip:'ע ערבית היא צליל גרוני אמיתי: מכווצים את הגרון והקול נשמע "נמעך". רוב דוברי העברית אומרים ע כמו א, ואז عَمَل (עבודה) נשמע כמו أَمَل (תקווה). ה-ء (המזה) היא רק עצירה קצרה של האוויר.',
+ pairs:[[['عَمَل','עמל','עבודה'],['أَمَل','אמל','תקווה']],[['عَيْن','עין','עין'],['أَيْن','אין','איפה']],[['عَلَم','עלם','דגל'],['أَلَم','אלם','כאב']],[['سُعال','סועאל','שיעול'],['سُؤال','סואל','שאלה']]]},
+{id:'kha',name:'خ / ح',t:'خ (ח׳) מול ح (ח)',tip:'خ היא בדיוק ה-ח/כ של העברית: מחוספסת. ح חלקה, בלי חספוס, ונוצרת נמוך יותר בגרון. דוברי עברית אומרים خ גם כשצריך ح, ואז حال (מצב) הופך ל-خال (דוד).',
+ pairs:[[['خال','ח׳אל','דוד (אח של אמא)'],['حال','חאל','מצב']],[['خَلّ','ח׳ל','חומץ'],['حَلّ','חל','פתרון']],[['خَرّ','ח׳ר','נפל'],['حَرّ','חר','חום']],[['خَبَر','ח׳בר','ידיעה'],['حِبْر','חבר','דיו']]]},
+{id:'qaf',name:'ق / ك',t:'ق (ק) מול ك (כ)',tip:'ق נוצרת עמוק מאוד, בחלק האחורי של הגרון, הרבה מאחורי ק העברית. ك היא כ/ק רגילה. בספרותית ق תמיד עמוקה; במדוברת בערים היא נשמעת לרוב כמו עצירה (א), ובכפרים לפעמים כמו כ.',
+ pairs:[[['قَلْب','קלב','לב'],['كَلْب','כלב','כלב']],[['قُلْ','קול','תגיד'],['كُلْ','כול','תאכל']],[['قاس','קאס','מדד'],['كاس','כאס','כוס']]]},
+{id:'sad',name:'ص / س',t:'ص (צ) מול س (ס)',tip:'ص היא ס "כבדה" (נחצית): קצה הלשון למטה, החלק האחורי של הלשון מתרומם, והתנועה שאחריה נשמעת עמוקה, כמעט "o". س היא ס רגילה. ההבדל נשמע בעיקר בתנועה: صَيْف נשמע "סֹיף" ו-سَيْف "סֵיף".',
+ pairs:[[['صَيْف','צייף','קיץ'],['سَيْف','סייף','חרב']],[['صار','צאר','נהיה'],['سار','סאר','הלך']],[['صَدّ','צד','הדף'],['سَدّ','סד','סכר']]]},
+{id:'ta',name:'ط / ت',t:'ط (ט) מול ت (ת)',tip:'ط היא ת "כבדה": אותה תנוחת לשון של ص, והתנועות סביבה נשמעות עמוקות. ت היא ת רגילה וקלה.',
+ pairs:[[['طين','טין','בוץ'],['تين','תין','תאנים']],[['طاب','טאב','השתבח'],['تاب','תאב','חזר בתשובה']],[['طَرَف','טרף','קצה'],['تَرَف','תרף','מותרות']]]},
+{id:'dad',name:'ض / د',t:'ض (צ׳) מול د (ד)',tip:'ض היא ד "כבדה", ולכן הערבית נקראת "לשון הצ׳אד". הלשון רחבה ונלחצת, והתנועה אחריה עמוקה. د היא ד רגילה.',
+ pairs:[[['ضَرْب','צ׳רב','מכה'],['دَرْب','דרב','שביל']],[['ضَلّ','צ׳ל','תעה'],['دَلّ','דל','הראה את הדרך']],[['ضَمّ','צ׳ם','צירף'],['دَمّ','דם','דם']]]},
+{id:'tha',name:'ث / س',t:'ث (ת׳) מול س (ס)',tip:'ث היא ה-th של המילה think: קצה הלשון בין השיניים, ונושפים. ذ היא ה-th של this. בספרותית חובה לבטא אותן; במדוברת הפלסטינית ث נשמעת לרוב כמו ت, ו-ذ כמו د.',
+ pairs:[[['ثَمَن','ת׳מן','מחיר'],['سَمْن','סמן','חמאה מזוקקת']],[['ثار','ת׳אר','מרד'],['سار','סאר','הלך']],[['ثُمّ','ת׳ום','אחר כך'],['سُمّ','סום','רעל']]]},
+{id:'gha',name:'غ / ر',t:'غ (ע׳) מול ر (ר)',tip:'הפתעה: غ היא בדיוק ה-ר הגרונית של העברית! ר ערבית מתגלגלת בקצה הלשון, כמו ר של סבתא מרוסיה או מתימן. כשאת אומרת ר "ישראלית", דובר ערבית שומע غ.',
+ pairs:[[['غَيْم','ע׳ים','עננים'],['رِيم','רים','צבייה']],[['غَسَل','ע׳סל','רחץ'],['رَسَل','רסל','שליחים']]]},
+{id:'long',name:'ا و ي',t:'תנועה קצרה מול ארוכה',tip:'בערבית אורך התנועה משנה את המשמעות. תנועה ארוכה (עם ا, و או ي) מחזיקים בערך פי שניים. בעברית אין הבדל כזה, ולכן קל לפספס אותו.',
+ pairs:[[['جَمَل','ג׳מל','גמל'],['جَمال','ג׳מאל','יופי']],[['عَلَم','עלם','דגל'],['عالَم','עאלם','עולם']],[['كَتَب','כתב','כתב'],['كاتَب','כאתב','התכתב']]]}];
+const SENT=[
+{ar:'مَرْحَبا، كيفِك؟',tr:'מרחבא, כיפיכ?',he:'שלום, מה שלומך? (לאישה)',n:'לגבר אומרים كيفَك (כיפכ), לאישה كيفِك (כיפיכ). ح ב-مرحبا חלקה, בלי חספוס.',reg:'s'},
+{ar:'أنا مْنيحة، الحَمْدِلله',tr:'אנא מניחה, אלחמדלה',he:'אני בסדר, תודה לאל',n:'مْنيح לגבר, مْنيحة לאישה. גם ב-الحمدلله ה-ح חלקה.',reg:'s'},
+{ar:'شو اسْمِك؟',tr:'שו אסמכ?',he:'מה שמך?',n:'شو = מה, במדוברת. בספרותית: ما اسْمُكِ؟',reg:'s'},
+{ar:'بِدّي فِنْجان قَهْوة لَوْ سَمَحْت',tr:'בדי פנג׳אן קהוה לו סמחת',he:'אני רוצה כוס קפה, בבקשה',n:'במדוברת העירונית ق נשמעת כמו א: "אהווה". ה-ه בסוף قهوة נשמעת.',reg:'s'},
+{ar:'قَدّيش حَقّ هاد؟',tr:'קדיש חק האד?',he:'כמה זה עולה?',n:'ح ב-حَقّ חלקה. هاد = זה, במדוברת (בספרותית هذا).',reg:'s'},
+{ar:'وين المَحَطّة؟',tr:'וין אלמחטה?',he:'איפה התחנה?',n:'שני צלילים קשים: ح חלקה ו-ط כבדה.',reg:'s'},
+{ar:'شُكْراً كْتير',tr:'שוכראן כתיר',he:'תודה רבה',n:'كتير במדוברת = كثير בספרותית: ה-ث הופכת ל-ت. ה-ر מתגלגלת.',reg:'s'},
+{ar:'ما فْهِمِت، مُمْكِن تْعيد؟',tr:'מא פהמת, ממכן תעיד?',he:'לא הבנתי, אפשר לחזור?',n:'המשפט הכי שימושי למתחילה. ה-ع ב-تعيد היא ע אמיתית מהגרון.',reg:'s'},
+{ar:'بِتِحْكي عِبْري؟',tr:'בתחכי עברי?',he:'את מדברת עברית?',n:'بتحكي = מדבר/ת. ה-ح חלקה וה-ع גרונית.',reg:'s'},
+{ar:'يَعْطيك العافْية',tr:'יעטיכ אלעאפיה',he:'ייתן לך כוח (ברכה למי שעובד)',n:'ברכה נפוצה מאוד. התשובה: الله يعافيك (אללה יעאפיכ). ע ו-ط באותה מילה.',reg:'s'},
+{ar:'مَعَ السَّلامة',tr:'מע אלסלאמה',he:'להתראות',n:'ה-ع ב-مع היא ע אמיתית. ה-س כפולה (יש עליה שדה).',reg:'b'},
+{ar:'صَباحُ الخَيْر',tr:'צבאח אלח׳יר',he:'בוקר טוב',n:'שלושה צלילים קשים: ص כבדה, ح חלקה, خ מחוספסת. התשובה: صباح النّور.',reg:'b'},
+{ar:'أَيْنَ المَكْتَبة؟',tr:'אינ אלמכתבה?',he:'איפה הספרייה?',n:'أين = איפה בספרותית; במדוברת وين.',reg:'f'},
+{ar:'هذا كِتابٌ جَميل',tr:'האד׳א כתאבון ג׳מיל',he:'זה ספר יפה',n:'ذ היא th של this. בספרותית מבטאים אותה, במדוברת אומרים هاد.',reg:'f'},
+{ar:'أنا أَتَعَلَّمُ اللُّغَةَ العَرَبِيَّة',tr:'אנא אתעלם אללע׳ה אלעַרביה',he:'אני לומדת את השפה הערבית',n:'ع ב-أتعلّم וב-العربية, ו-غ (כמו ר עברית) ב-اللغة.',reg:'f'},
+{ar:'الطَّقْسُ حارٌّ اليَوْم',tr:'אלטקס חאר אליום',he:'מזג האוויר חם היום',n:'ط כבדה, ق עמוקה, ح חלקה, ر מתגלגלת.',reg:'f'}];
+// [arabic, transliteration, hebrew, register s/f/b, counterpart in the other register]
+const WORDS=[['مَرْحَبا','מרחבא','שלום','b'],['أَهْلاً وسَهْلاً','אהלן וסהלן','ברוך הבא','b'],['شُكْراً','שוכראן','תודה','b'],['عَفْواً','עפואן','בבקשה (בתשובה לתודה), סליחה','b'],['لَوْ سَمَحْت','לו סמחת','בבקשה (כשמבקשים)','b'],['آه','אה','כן','s','ספרותית: نَعَم'],['نَعَم','נעם','כן','f','מדוברת: آه'],['لا','לא','לא','b'],
+['بِدّي','בדי','אני רוצה','s','ספרותית: أُريدُ'],['أُريدُ','אוריד','אני רוצה','f','מדוברת: بِدّي'],['شو','שו','מה','s','ספרותית: ماذا / ما'],['ماذا','מאד׳א','מה','f','מדוברת: شو'],['وين','וין','איפה','s','ספרותית: أَيْنَ'],['أَيْنَ','אינ','איפה','f','מדוברת: وين'],['كيف','כיף','איך','b'],['قَدّيش','קדיש','כמה','s','ספרותית: كَمْ'],['كَمْ','כם','כמה','f','מדוברת: قَدّيش'],['ليش','ליש','למה','s','ספרותית: لِماذا'],['لِماذا','למאד׳א','למה','f','מדוברת: ليش'],
+['هَلَّق','הלק','עכשיו','s','ספרותית: الآن'],['الآن','אלאן','עכשיו','f','מדוברת: هَلَّق'],['اليَوْم','אליום','היום','b'],['بُكْرا','בוכרא','מחר','s','ספרותית: غَداً'],['غَداً','ע׳דן','מחר','f','מדוברת: بُكْرا'],['مْبارِح','מבארח','אתמול','s','ספרותית: أَمْس'],['أَمْس','אמס','אתמול','f','מדוברת: مْبارِح'],
+['كْتير','כתיר','הרבה, מאוד','s','ספרותית: كَثير'],['كَثير','כת׳יר','הרבה','f','מדוברת: كْتير'],['مْنيح','מניח','טוב, בסדר','s','ספרותית: جَيِّد'],['جَيِّد','ג׳יד','טוב','f','מדוברת: مْنيح'],['حِلْو','חלו','יפה, מתוק','s','ספרותית: جَميل'],['جَميل','ג׳מיל','יפה','f','מדוברת: حِلْو'],['كَبير','כביר','גדול','b'],['صَغير','צע׳יר','קטן','b'],['غالي','ע׳אלי','יקר','b'],['رْخيص','רח׳יץ','זול','s','ספרותית: رَخيص'],
+['بَيْت','בית','בית','b'],['مَيّ','מי','מים','s','ספרותית: ماء'],['ماء','מאא','מים','f','מדוברת: مَيّ'],['خُبْز','ח׳ובז','לחם','b'],['قَهْوة','קהוה','קפה','b'],['شاي','שאי','תה','b'],['سَيّارة','סיארה','מכונית','b'],['طَريق','טריק','דרך','b'],['مَدينة','מדינה','עיר','b'],['مَدْرَسة','מדרסה','בית ספר','b'],['سوق','סוק','שוק','b'],['صاحِب','צאחב','חבר','s','ספרותית: صَديق'],['صَديق','צדיק','חבר','f','מדוברת: صاحِب'],['عيلة','עילה','משפחה','s','ספרותית: عائِلة'],['عائِلة','עאאלה','משפחה','f','מדוברת: عيلة'],['وَلَد','ולד','ילד','b'],['بِنْت','בנת','בת, ילדה','b'],['كِتاب','כתאב','ספר','b'],
+['شُغُل','שוע׳ול','עבודה','s','ספרותית: عَمَل'],['عَمَل','עמל','עבודה','f','מדוברת: شُغُل'],['حَكى','חכא','דיבר','s','ספרותית: تَكَلَّمَ'],['فِهِم','פהם','הבין','b'],['راح','ראח','הלך','s','ספרותית: ذَهَبَ'],['ذَهَبَ','ד׳הב','הלך','f','מדוברת: راح'],['إِجا','אג׳א','בא','s','ספרותית: جاءَ'],['حَبّ','חב','אהב','b'],['بَعْرِف','בערף','אני יודע/ת','s','ספרותית: أَعْرِفُ'],['ما بَعْرِف','מא בערף','אני לא יודע/ת','s','ספרותית: لا أَعْرِفُ'],['يَعْني','יעני','כלומר','b'],['يَلّا','יאללה','קדימה','s'],['إِن شاء الله','אנשאללה','בעזרת השם','b']];
+const SCEN=[['meet','היכרות','getting to know each other: you are Salma, a friendly young woman from Ramallah meeting her for the first time','مَرْحَبا! أنا سَلْمى. شو اسْمِك؟','מרחבא! אנא סלמא. שו אסמכ?','שלום! אני סלמא. מה שמך?','s'],
+['cafe','בבית קפה','ordering at a café; you are the waiter','أَهْلين! شو بْتِحِبّي تِشْرَبي؟','אהלין! שו בתחבי תשרבי?','שלום! מה תרצי לשתות?','s'],
+['shuk','בשוק','shopping at a market stall for vegetables and fruit; you are the friendly seller and you bargain a little','تْفَضَّلي! شو بِدِّك اليوم؟','תפצ׳לי! שו בדכ אליום?','בבקשה! מה את רוצה היום?','s'],
+['taxi','במונית','a taxi ride; you are the driver making small talk','مَرْحَبا، لَوين؟','מרחבא, לוין?','שלום, לאן?','s'],
+['neigh','עם שכנה','a chat with a neighbour in the building','صَباح الخير يا جارْتي! كيفِك اليوم؟','צבאח אלח׳יר יא ג׳ארתי! כיפיכ אליום?','בוקר טוב שכנה! מה שלומך היום?','s'],
+['way','לשאול דרך','she is lost and asks you, a passer-by, for directions','أَهْلاً، بَقْدَر أَساعْدِك؟','אהלן, בקדר אסאעדכ?','שלום, אפשר לעזור לך?','s'],
+['fusha','ספרותית: ראיון קצר','a short, simple interview in Modern Standard Arabic; you are a polite teacher asking basic questions','أَهْلاً وسَهْلاً. ما اسْمُكِ؟','אהלן וסהלן. מא אסמוכִ?','ברוכה הבאה. מה שמך?','f']];
+const TOPICS=[['הציגי את עצמך: שם, איפה את גרה ומה את עושה.','عَرّْفي عن حالِك'],['ספרי על המשפחה שלך.','احْكيلي عن عيلْتِك'],['מה את אוהבת לאכול ולשתות?','شو بْتِحِبّي توكْلي وتِشْرَبي؟'],['ספרי מה עשית היום.','شو عْمِلْتي اليوم؟'],['תארי את הבית או השכונה שלך.','احْكيلي عن بيتِك'],['מה את עושה בסוף השבוע?','شو بْتِعْمَلي بِآخِر الأُسْبوع؟'],['ספרי על חברה טובה.','احْكيلي عن صاحْبْتِك'],['מה מזג האוויר היום?','كيف الطَّقْس اليوم؟']];
+const PASSAGES=[
+{title:'سارة',ar:'اسْمي سارة. أنا ساكْنة في القُدْس. بَشْتِغِل مُعَلِّمة في مَدْرَسة. بْحِبّ القَهْوة الصُّبُح، وبْحِبّ أَحْكي مَعَ النّاس.',tr:'אסמי סארה. אנא סאכנה פי אלקודס. בשתע׳ל מעלמה פי מדרסה. בחב אלקהוה אלצובח, ובחב אחכי מע אלנאס.',he:'שמי שרה. אני גרה בירושלים. אני עובדת כמורה בבית ספר. אני אוהבת קפה בבוקר, ואני אוהבת לדבר עם אנשים.'},
+{title:'في السّوق',ar:'اليوم رُحْت عَالسّوق. اشْتَرَيْت خُبْز وبَنَدورة وخِيار. البَيّاع كان كْتير مْنيح، والأَسْعار كانَت رْخيصة.',tr:'אליום רוחת עאלסוק. אשתרית ח׳ובז ובנדורה וח׳יאר. אלביאע כאן כתיר מניח, ואלאסעאר כאנת רח׳יצה.',he:'היום הלכתי לשוק. קניתי לחם, עגבניות ומלפפונים. המוכר היה נחמד מאוד, והמחירים היו זולים.'},
+{title:'عيلْتي',ar:'عِنْدي أَخ وأُخْت. أَخوي كْبير، وأُخْتي زْغيرة. أَبوي بِشْتِغِل في بَنْك، وإِمّي دُكْتورة. يوم السَّبْت بْنوكِل مَعَ بَعِض.',tr:'ענדי אח׳ ואוח׳ת. אח׳וי כביר, ואוח׳תי זע׳ירה. אבוי בשתע׳ל פי בנכ, ואמי דוכתורה. יום אלסבת בנוכל מע בעד.',he:'יש לי אח ואחות. אחי גדול, ואחותי קטנה. אבא שלי עובד בבנק, ואמא שלי רופאה. בשבת אנחנו אוכלים יחד.'}];
+const DIAG_TOPIC=['הציגי את עצמך בערבית: שם, איפה את גרה, מה את עושה. גם כמה מילים זה מצוין, ומותר לשלב עברית כשחסרה מילה.','عَرّْفي عن حالِك'];
+const RL={s:'מדוברת',f:'ספרותית',b:'שתיהן'};
+const regEn=()=>({s:'spoken Palestinian/Levantine Arabic',f:'Modern Standard Arabic (fusha)',b:'both spoken Palestinian/Levantine Arabic (for speaking) and Modern Standard Arabic (for reading)'})[S.reg];
+const regOK=r=>S.reg==='b'||r==='b'||r===S.reg;
+
+/* ---------- state ---------- */
+let S={cards:{},custom:[],units:{},sent:{},flu:[],mist:[],days:{},reg:'b',dir:'ar',showTr:true,showHe:true,diag:null,last:0,streak:0,saved:0};
+const fix=()=>{for(const k of ['custom','flu','mist'])if(!Array.isArray(S[k]))S[k]=[];for(const k of ['cards','units','sent','days'])if(!S[k]||typeof S[k]!=='object')S[k]={};if(!RL[S.reg])S.reg='b';if(S.dir!=='he')S.dir='ar'};
+try{const j=JSON.parse(localStorage.getItem('ar-progress')||'null');if(j&&typeof j==='object')S=Object.assign(S,j)}catch(e){}fix();
+let ref=null,chain=Promise.resolve(),saveT=0,T=null,D=null,SAMPLE=null,ready=false,arOff=false;
+function save(){S.saved=Date.now();const lim=today()-120;for(const k in S.days)if(+k<lim)delete S.days[k];try{localStorage.setItem('ar-progress',JSON.stringify(S))}catch(e){}
+ clearTimeout(saveT);saveT=setTimeout(()=>{if(!ref)return;const body=JSON.parse(JSON.stringify(S));chain=chain.then(()=>ref.set(body)).catch(()=>{})},1500)}
+function mark(){const t=today();if(S.last!==t){S.streak=S.last===t-1?S.streak+1:1;S.last=t}S.days[t]=S.days[t]||{};save();stats()}
+const acc=k=>{const u=S.units[k]||(S.units[k]={ear:[0,0],say:[0,0]});if(!Array.isArray(u.r))u.r=[];return u};
+function rec(id,kind,ok){const a=acc(id);a[kind][1]++;if(ok)a[kind][0]++;a.r.push(ok?1:0);if(a.r.length>30)a.r.shift();mark()}
+const weak=id=>{const r=acc(id).r;return r.length>=3?1-r.reduce((a,b)=>a+b,0)/r.length:.6};
+function weighted(){const w=UNITS.map(u=>.15+weak(u.id));let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<UNITS.length;i++){x-=w[i];if(x<=0)return UNITS[i].id}return UNITS[0].id}
+function allWords(){return S.custom.map(c=>[c.ar,c.tr||'',c.he||'—',c.reg||'b','']).concat(WORDS).filter(w=>regOK(w[3]))}
+function addWord(ar,tr,he,reg){ar=String(ar||'').trim();if(!ar||S.custom.some(c=>c.ar===ar)||WORDS.some(w=>w[0]===ar))return false;const c={ar,tr:tr||'',he:he||'—',reg:reg||'b'};S.custom.push(c);if(q)q.push([c.ar,c.tr,c.he,c.reg,'']);mark();return true}
+function sched(c,g){c=c?{...c}:{ef:2.5,int:0,reps:0,due:0};if(g===0){c.reps=0;c.int=0;c.due=today()}else{c.reps++;c.int=c.reps===1?(g===3?3:1):c.reps===2?(g===1?2:g===3?5:3):Math.max(1,Math.round(c.int*c.ef*(g===1?.8:g===3?1.3:1)));c.ef=Math.max(1.3,c.ef+(g===1?-.15:g===3?.12:0));c.due=today()+c.int}return c}
+const mistDue=()=>S.mist.filter(m=>!m.c||m.c.due<=today());
+function addMistakes(list){let n=0;for(const x of list||[]){const said=String(x.said||'').trim(),better=String(x.better||'').trim();if(!said||!better||normAr(said).join(' ')===normAr(better).join(' '))continue;
+ if(S.mist.some(m=>m.said===said))continue;S.mist.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),said,better,tr:String(x.better_tr||''),why:String(x.why_he||''),c:null,d:today()});n++}
+ if(S.mist.length>300)S.mist=S.mist.slice(-300);if(n)mark();return n}
+function stats(){let ec=0,et=0;for(const k in S.units){ec+=S.units[k].ear[0];et+=S.units[k].ear[1]}
+ const t=today(),ws=allWords(),due=ws.filter(w=>S.cards[w[0]]&&S.cards[w[0]].due<=t).length+S.mist.filter(m=>m.c&&m.c.due<=t).length,learned=ws.filter(w=>S.cards[w[0]]&&S.cards[w[0]].reps>=2).length,streak=S.last>=t-1?S.streak:0;
+ $('#stats').innerHTML=[[streak,'ימים ברצף'],[et?Math.round(ec/et*100)+'%':'–','דיוק שמיעה'],[learned,'מילים שנלמדו'],[due,'לחזרה היום']].map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}
+const arHTML=(ar,tr,he,big)=>`<span class="ar"${big?' style="font-size:1.25em"':''}>${esc(ar)}</span>${S.showTr&&tr?`<span class="tr">${esc(tr)}</span>`:''}${S.showHe&&he?`<span class="he small">${esc(he)}</span>`:''}`;
+
+/* ---------- voice ---------- */
+async function say(text,slow){if(T){try{await T.speak(text,{language:'ar',rate:slow?.72:1})}catch(e){if(e&&(e.code==='not_granted'||e.code==='unavailable'))T=null}return}
+ if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=slow?.65:.9;speechSynthesis.speak(u)}catch(e){}}}
+let listening=false,heard='',L=null;
+const setLive=(el,t)=>{if(!el)return;if(el.tagName==='TEXTAREA')el.value=t;else el.textContent=t};
+const micOK=()=>D&&!arOff;
+function listen(o){if(!micOK())return;if(listening){D.stop().catch(()=>{});return}
+ heard='';L=o;listening=true;micUI();if(o.live&&o.live.tagName!=='TEXTAREA')o.live.textContent='מקשיבה…';
+ D.start({language:'ar'}).catch(e=>{listening=false;L=null;micUI();if(o.fail)o.fail();const c=e&&e.code;
+  if(c==='unavailable'){arOff=true;render();return}
+  if(o.live&&o.live.tagName!=='TEXTAREA')o.live.textContent=c==='not_granted'?'אין הרשאה למיקרופון. אפשר לאפשר אותה בתפריט ההרשאות של הדף.':'לא הצלחתי להתחיל להקשיב. נסי שוב.'})}
+function micUI(){document.querySelectorAll('.mic').forEach(b=>{b.classList.toggle('on',listening);b.setAttribute('aria-label',listening?'עצירה':'דברי');if(!micOK())b.disabled=true})}
+function wireDict(){D.onPartial(({text})=>{if(L)setLive(L.live,(heard+' '+text).trim())});
+ D.onFinal(({text})=>{heard=(heard+text).trim();if(L)setLive(L.live,heard);if(L&&L.auto)D.stop().catch(()=>{})});
+ D.onState(({state,reason})=>{if(state==='idle'&&reason==='unavailable'){arOff=true}if(state==='idle'&&listening){listening=false;micUI();const o=L;L=null;if(o&&o.done){try{o.done(heard.trim())}catch(e){}}if(arOff)render()}})}
+const normAr=s=>String(s).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^ء-يא-ת0-9a-zA-Z ]+/g,' ').toLowerCase().split(/\s+/).filter(Boolean);
+const stripPre=w=>w.replace(/^(وال|بال|فال|ال|و|ف|ب)(?=..)/,'');
+const hasWord=(ws,t)=>{const n=normAr(t).join(' ');return ws.some(w=>w===n||stripPre(w)===n||stripPre(w)===stripPre(n))};
+const noMic=()=>!D?'<p class="note">זיהוי דיבור זמין כשפותחים את הדף ב-Chrome או באפליקציית Claude למחשב. בינתיים אפשר להקשיב, לחזור בקול ולהקליד בערבית עם המקלדת.</p>':arOff?'<p class="note">זיהוי דיבור בערבית לא זמין כרגע בחשבון או בדפדפן הזה. אפשר להקשיב, לחזור בקול, ולהקליד בערבית עם המקלדת שבתחתית המסך.</p>':'';
+const micBtn=id=>`<button class="mic" id="${id}" aria-label="דברי">${IC.mic}</button>`;
+function align(a,b){const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Array(m+1).fill(0));const eq=(x,y)=>x===y||stripPre(x)===stripPre(y);
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=eq(a[i],b[j])?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+ const hit=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(eq(a[i],b[j])){hit[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}return hit}
+function mountRec(root,onDone,max){root.innerHTML=`<div class="row">${micBtn('rmic')}<span class="score tm" style="font-size:34px;min-width:3ch">0:00</span></div><p class="live lv ar" style="font-size:20px"></p>`;
+ const tm=root.querySelector('.tm'),lv=root.querySelector('.lv'),myTab=tab;let t0=0,iv=0;
+ root.querySelector('.mic').onclick=()=>{if(!listening){t0=Date.now();clearInterval(iv);iv=setInterval(()=>{const e=Math.floor((Date.now()-t0)/1000);tm.textContent=Math.floor(e/60)+':'+String(e%60).padStart(2,'0');tm.style.color=e>=30?'var(--ok)':'';if(e>=max&&listening)D.stop().catch(()=>{})},250)}
+  listen({live:lv,fail:()=>clearInterval(iv),done:t=>{clearInterval(iv);if(tab===myTab)onDone(t,(Date.now()-t0)/1000)}})};micUI()}
+
+/* ---------- Arabic keyboard (on-screen + physical keys) ---------- */
+const KEYS=[[['KeyQ','ض','َ'],['KeyW','ص','ً'],['KeyE','ث','ُ'],['KeyR','ق','ٌ'],['KeyT','ف','لإ'],['KeyY','غ','إ'],['KeyU','ع',''],['KeyI','ه',''],['KeyO','خ',''],['KeyP','ح','؛'],['BracketLeft','ج',''],['BracketRight','د','']],
+ [['KeyA','ش','ِ'],['KeyS','س','ٍ'],['KeyD','ي',''],['KeyF','ب',''],['KeyG','ل','لأ'],['KeyH','ا','أ'],['KeyJ','ت','ـ'],['KeyK','ن','،'],['KeyL','م',''],['Semicolon','ك',''],['Quote','ط','']],
+ [['Backquote','ذ','ّ'],['KeyZ','ئ',''],['KeyX','ء','ْ'],['KeyC','ؤ',''],['KeyV','ر',''],['KeyB','لا','لآ'],['KeyN','ى','آ'],['KeyM','ة',''],['Comma','و','،'],['Period','ز','.'],['Slash','ظ','؟']]];
+const KMAP={};for(const r of KEYS)for(const [c,a,b] of r)KMAP[c]=[a,b];
+let kbOn=false,kbShift=false,kbTarget=null;
+document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('input,textarea'))kbTarget=t});
+function kbInsert(ch){let el=kbTarget;if(!el||!document.contains(el)){el=document.querySelector('[data-ar]');if(!el)return}el.focus();
+ const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;if(ch==='⌫'){if(s===e&&s>0)el.setRangeText('',s-1,s,'end');else el.setRangeText('',s,e,'end')}else el.setRangeText(ch,s,e,'end');el.dispatchEvent(new Event('input',{bubbles:true}))}
+function drawKb(){const kb=$('#kb');const cols=[12,11,11];
+ kb.innerHTML=`<div class="kbh"><span>לחיצה על מקש מוסיפה אותיות לשדה הפעיל. גם המקלדת של המחשב כותבת עכשיו בערבית.</span><button class="k f" id="kbx" style="min-width:64px">סגירה ✕</button></div>`+
+ KEYS.map((r,i)=>`<div class="kr" dir="ltr" style="grid-template-columns:repeat(${cols[i]},minmax(0,1fr))">${r.map(([c,a,b])=>{const ch=kbShift?b:a;return `<button class="k" data-k="${esc(ch)}"${ch?'':' disabled style="opacity:.3"'} aria-label="${esc(ch||'ריק')}">${esc(ch&&/^[ً-ْ]$/.test(ch)?'ـ'+ch:ch)}</button>`}).join('')}</div>`).join('')+
+ `<div class="kr" dir="ltr" style="grid-template-columns:2fr 1fr 1fr 5fr 2fr"><button class="k f${kbShift?' on':''}" data-shift="1" aria-pressed="${kbShift}">תנועות ⇧</button><button class="k" data-k="؟">؟</button><button class="k" data-k="،">،</button><button class="k f" data-k=" ">רווח</button><button class="k f" data-k="⌫" aria-label="מחיקה">⌫</button></div>`;
+ kb.querySelectorAll('[data-k]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>kbInsert(b.dataset.k)});
+ kb.querySelector('[data-shift]').onmousedown=e=>e.preventDefault();kb.querySelector('[data-shift]').onclick=()=>{kbShift=!kbShift;drawKb()};
+ $('#kbx').onclick=()=>setKb(false)}
+function setKb(on){kbOn=on;document.body.classList.toggle('kbopen',on);$('#kb').hidden=!on;kbBtn();$('#kbt').setAttribute('aria-expanded',on);if(on){drawKb();const el=kbTarget&&document.contains(kbTarget)?kbTarget:document.querySelector('[data-ar]');if(el){el.focus();el.scrollIntoView({block:'center'})}}}
+function kbBtn(){$('#kbt').hidden=kbOn||!document.querySelector('[data-ar]')}
+$('#kbt').onclick=()=>setKb(true);
+document.addEventListener('keydown',e=>{if(!kbOn||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(!t.matches||!t.matches('input[data-ar],textarea[data-ar]'))return;const m=KMAP[e.code];if(!m)return;const ch=e.shiftKey?m[1]:m[0];if(!ch)return;e.preventDefault();kbTarget=t;kbInsert(ch)});
+
+/* ---------- Claude analysis of free speech ---------- */
+async function analyzeSpeech({text,sec,topic,source}){
+ const r=await SAMPLE.json(`You are an expert, warm and encouraging Arabic teacher for a native Hebrew speaker (Israeli) who is a BEGINNER in Arabic. She is learning ${regEn()}.
+${source?`She listened to and read this short text, then retold it aloud without looking:\n"""${source}"""`:`She spoke for ${Math.round(sec)} seconds on the topic: "${topic}".`}
+Below is the speech-recognition transcript (recognition was set to Arabic, so Hebrew words she mixed in may come out garbled; dialect words may be spelled in standard spelling; a strange word may be a mis-heard word that hints at a pronunciation problem, e.g. ح heard as ه, ع heard as ا/أ, ح heard as خ, ق as ك, ص as س, ط as ت, ض as د, ث as س or ت).
+
+Transcript:
+${text}
+
+Return only JSON with these keys. All Hebrew text short, practical, warm and suited to a beginner:
+"summary_he": 2-3 Hebrew sentences on what went well and the single most useful thing to improve.
+"level": your estimate of her speaking level, as a CEFR label such as "A1", "A1+" or "A2".
+"patterns": array of up to 3 short Hebrew descriptions of recurring issues, [] if none.
+"fixes": array of up to 4 {"said": her words from the transcript, "better": correct, natural Arabic in the register she was using (add tashkeel only where it helps a beginner), "better_tr": the same in ${TRCONV}, "why_he": short Hebrew reason}. If she clearly lacked a word, teach it as a fix.
+"words": array of 3 {"ar","tr","he"}: simple, useful words or phrases for what she wanted to say ("tr" in Hebrew letters as above).
+"accent_he": one short Hebrew pronunciation note if the transcript suggests one, otherwise "".`);
+ const A=(x,n)=>Array.isArray(x)?x.slice(0,n):[];
+ return {summary_he:String(r.summary_he||''),level:String(r.level||'').slice(0,6),accent_he:String(r.accent_he||''),patterns:A(r.patterns,3).map(String),
+  fixes:A(r.fixes,5).map(x=>({said:String(x.said||''),better:String(x.better||''),better_tr:String(x.better_tr||''),why_he:String(x.why_he||'')})).filter(x=>x.said&&x.better),
+  words:A(r.words,4).map(x=>({ar:String(x.ar||''),tr:String(x.tr||''),he:String(x.he||'')})).filter(x=>x.ar)}}
+function wordsHTML(ws,i){if(!ws||!ws.length)return '';return '<p><b>מילים ששווה ללמוד:</b></p>'+ws.map((w,j)=>{const has=allWords().some(x=>x[0]===w.ar);
+ return `<p><b class="ar" style="font-size:20px">${esc(w.ar)}</b> <span class="tr">${esc(w.tr)}</span> · ${esc(w.he)} <button class="ico" data-sw="${esc(w.ar)}" aria-label="השמעה">${IC.spk}</button> <button class="btn" style="min-height:36px;padding:6px 12px" data-add="${i}:${j}"${has?' disabled':''}>${has?'✓ בכרטיסיות':'+ לכרטיסיות'}</button></p>`}).join('')}
+function wireAdd(root,get){root.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.add.split(':').map(Number),w=get(i)[j];addWord(w.ar,w.tr,w.he,S.reg==='f'?'f':S.reg==='s'?'s':'b');b.textContent='✓ בכרטיסיות';b.disabled=true});
+ root.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>say(b.dataset.sw,true))}
+
+/* ---------- tabs and daily session ---------- */
+let tab='today',sess=null;
+function setTab(t){if(listening)D.stop().catch(()=>{});tab=t;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));render();window.scrollTo({top:0})}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
+function render(){drawBanner();({today:rToday,accent:rAccent,sent:rSent,flu:rFlu,talk:rTalk,rev:rRev,prog:rProg})[tab]();if(kbOn&&!document.querySelector('[data-ar]'))setKb(false);else kbBtn()}
+function sessSteps(){const t=today(),st=[{tab:'accent',l:'חימום שמיעה',m:3,go:()=>{unit='auto';mode='ear';item=null}},{tab:'sent',l:'3 משפטים',m:3,go:()=>{si=weakSent()}},
+ t%2?{tab:'flu',l:'הקשיבי וספרי',m:3,go:()=>{fluMode='retell';fres=null}}:{tab:'flu',l:'דיבור חופשי',m:2,go:()=>{fluMode='topic';topic=null;fres=null}}];
+ if(mistDue().length)st.push({tab:'rev',l:'הטעויות שלי',m:2,go:()=>{revMode='mist';mq=null}});
+ st.push({tab:'rev',l:'מילים',m:4,go:()=>{revMode='words'}});return st}
+function startSession(){sess={i:0,st:sessSteps()};goStep()}
+function goStep(){const s=sess.st[sess.i];s.go();setTab(s.tab)}
+function drawBanner(){const b=$('#bn');if(!sess){b.innerHTML='';b.hidden=true;return}b.hidden=false;const last=sess.i===sess.st.length-1;
+ b.innerHTML=`<div><b>האימון של היום</b> · שלב ${sess.i+1} מתוך ${sess.st.length}<div class="steps">${sess.st.map((s,i)=>`<button data-st="${i}" class="${i===sess.i?'cur':i<sess.i?'done':''}">${s.l}</button>`).join('')}</div></div>
+ <div class="row"><button class="btn" id="bx">יציאה</button><button class="btn pri" id="bnext">${last?'סיום 🎉':'לשלב הבא ←'}</button></div>`;
+ b.querySelectorAll('[data-st]').forEach(x=>x.onclick=()=>{sess.i=+x.dataset.st;goStep()});
+ $('#bx').onclick=()=>{sess=null;setTab('today')};
+ $('#bnext').onclick=()=>{if(last){const t=today();S.days[t]=Object.assign(S.days[t]||{},{done:1});mark();sess=null;setTab('today')}else{sess.i++;goStep()}}}
+
+/* ---------- today ---------- */
+let dg=null,dgSkip=false;
+function weakList(){const us=UNITS.map(u=>[u,weak(u.id),acc(u.id).r.length]).filter(x=>x[2]>=1).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>.2).slice(0,3);
+ return us.length?us.map(x=>`<span class="ar">${x[0].name}</span>`).join(' · '):'אין צליל בולט במיוחד. מצוין!'}
+function rToday(){const t=today(),done=S.days[t]&&S.days[t].done,st=sessSteps(),showDg=dg||(!S.diag&&!dgSkip);
+ $('#view').innerHTML=`${showDg?'<section class="card" id="dg"></section>':''}
+ <section class="card"><h2>${done?'✓ סיימת את האימון של היום':'האימון של היום'}</h2><p class="tip">${done?'כל הכבוד! אפשר לחזור על כל תרגיל מהלשוניות, או לעשות סבב נוסף.':'כ-'+st.reduce((a,s)=>a+s.m,0)+' דקות, מכוון לצלילים ולמילים שהכי צריכים חיזוק. עוברים משלב לשלב.'}</p>
+ <ol>${st.map(s=>`<li>${s.l} <span class="small">· ${s.m} דק׳</span></li>`).join('')}</ol>
+ <div class="row" style="justify-content:flex-start"><button class="btn pri" id="go">${done?'סבב נוסף':'להתחיל'}</button></div></section>
+ ${S.diag?profHTML():''}
+ <section class="card"><h2>איזו ערבית?</h2><p class="tip">המדוברת (פלסטינית) היא מה ששומעים ברחוב ובשיחה. הספרותית (פוסחה) היא שפת הכתב, החדשות והספרים. הבחירה קובעת מילים, משפטים ושיחות.</p>
+ <div class="chips" style="margin:0">${Object.entries(RL).map(([k,v])=>`<button class="chip" data-r="${k}" aria-pressed="${S.reg===k}">${v}</button>`).join('')}</div></section>
+ <section class="card"><h2>תצוגה</h2><div class="chips" style="margin:0"><button class="chip" id="otr" aria-pressed="${S.showTr}">תעתיק בעברית</button><button class="chip" id="ohe" aria-pressed="${S.showHe}">תרגום לעברית</button></div><p class="small" style="margin:10px 0 0">כשמרגישים בטוחים, אפשר לכבות את התעתיק ולקרוא רק בערבית.</p></section>`;
+ $('#go').onclick=startSession;
+ $('#view').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.reg=b.dataset.r;q=null;sc=null;mark();rToday()});
+ $('#otr').onclick=()=>{S.showTr=!S.showTr;mark();rToday()};$('#ohe').onclick=()=>{S.showHe=!S.showHe;mark();rToday()};
+ const rd=$('#rediag');if(rd)rd.onclick=()=>{dg=newDiag();rToday();$('#dg').scrollIntoView({behavior:'smooth'})};
+ if(showDg)drawDiag()}
+function profHTML(){const p=S.diag;return `<section class="card prof"><h2>הפרופיל שלך</h2><p class="small">מהאבחון מ-${dayStr(p.d)}</p>
+ ${p.level?`<p>רמת דיבור משוערת: <span class="lvl">${esc(p.level)}</span></p>`:''}${p.summary?`<p>${esc(p.summary)}</p>`:''}
+ ${p.patterns&&p.patterns.length?`<h3>מה כדאי לחזק</h3><ul>${p.patterns.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ <h3>צלילים לחיזוק</h3><p>${weakList()}</p><button class="btn" id="rediag">אבחון מחדש</button></section>`}
+function newDiag(){const qs=UNITS.map(u=>({u:u.id,p:pick(u.pairs),k:Math.random()<.5?0:1}));for(const u of shuffle(UNITS).slice(0,2))qs.push({u:u.id,p:pick(u.pairs),k:Math.random()<.5?0:1});return {st:'intro',qs:shuffle(qs),i:0}}
+function drawDiag(){const el=$('#dg');if(!el)return;if(!dg)dg=newDiag();
+ if(dg.st==='intro'){el.innerHTML=`<h2>אבחון פתיחה</h2><p class="tip">כמה דקות שמכוונות את כל השאר: ${dg.qs.length} שאלות שמיעה על הצלילים שהכי קשים לדוברי עברית (ح, ع, ق, ص ועוד), ואז ניסיון קצר לדבר. לא צריך לדעת ערבית בשביל זה. מזה ייבנה הפרופיל שלך.</p>
+  <div class="row" style="justify-content:flex-start"><button class="btn pri" id="d1">להתחיל אבחון</button><button class="btn" id="d0">${S.diag?'ביטול':'אחר כך'}</button></div>`;
+  $('#d1').onclick=()=>{dg.st='ear';drawDiag();const q=dg.qs[0];say(q.p[q.k][0])};$('#d0').onclick=()=>{dg=null;dgSkip=true;rToday()}}
+ else if(dg.st==='ear'){const q=dg.qs[dg.i],w=q.p[q.k][0];
+  el.innerHTML=`<h2>אבחון: שמיעה</h2><p class="small">שאלה ${dg.i+1} מתוך ${dg.qs.length} · איזו מילה שמעת?</p><div class="meter"><i style="width:${dg.i/dg.qs.length*100}%"></i></div>
+  <div class="row" style="margin-top:14px"><button class="btn pri" id="dpl">${IC.spk} השמעה</button><button class="btn" id="dps">${IC.slow} לאט</button></div>
+  <div class="opts">${q.p.map((x,i)=>`<button class="opt" data-i="${i}"><span class="ar">${esc(x[0])}</span>${S.showTr?`<small>${esc(x[1])}</small>`:''}</button>`).join('')}</div>`;
+  $('#dpl').onclick=()=>say(w);$('#dps').onclick=()=>say(w,true);
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(q.done)return;q.done=1;const ok=+b.dataset.i===q.k;rec(q.u,'ear',ok);b.classList.add(ok?'good':'wrong');
+   setTimeout(()=>{dg.i++;if(dg.i>=dg.qs.length)dg.st='speak';drawDiag();if(dg.st==='ear'){const n=dg.qs[dg.i];say(n.p[n.k][0])}},700)})}
+ else if(dg.st==='speak'){el.innerHTML=`<h2>אבחון: דיבור</h2><p class="tip">${DIAG_TOPIC[0]} לחצי על המיקרופון, דברי, ולחצי שוב כשתסיימי.</p>${noMic()}
+  <p class="sentence ar">${DIAG_TOPIC[1]}</p><div id="drec"></div><div class="row"><button class="btn" id="dskip">דילוג על שלב הדיבור</button></div>`;
+  $('#dskip').onclick=()=>{S.diag={d:today(),wpm:0,level:'',summary:'',patterns:[]};dg=null;mark();rToday()};
+  mountRec($('#drec'),async(text,sec)=>{const words=normAr(text).length;if(words<2){$('#drec').insertAdjacentHTML('beforeend','<p class="fb no">כמעט לא נקלט דיבור. נסי שוב, גם שתיים־שלוש מילים זה בסדר.</p>');return}
+   dg.st='wait';drawDiag();const wpm=Math.round(words/Math.max(sec,5)*60);let r=null;
+   try{if(SAMPLE)r=await analyzeSpeech({text,sec,topic:DIAG_TOPIC[1]})}catch(e){}
+   S.diag={d:today(),wpm,level:r?r.level:'',summary:r?r.summary_he:'',patterns:r?r.patterns:[]};S.flu.push({d:today(),wpm,topic:DIAG_TOPIC[1],n:r?r.fixes.length:0});if(r)addMistakes(r.fixes);dg=null;mark();if(tab==='today')rToday()},60)}
+ else el.innerHTML='<h2>בונה את הפרופיל שלך…</h2><p class="tip">Claude עובר על מה שאמרת.</p>'}
+
+/* ---------- pronunciation ---------- */
+let unit='auto',mode='ear',item=null,autoU=null;
+const optHTML=(x,i)=>`<button class="opt" data-i="${i}"><span class="ar">${esc(x[0])}</span>${S.showTr?`<small>${esc(x[1])}</small>`:''}</button>`;
+function rAccent(){if(unit==='auto'&&(!item||!autoU))autoU=weighted();const uid=unit==='auto'?autoU:unit,u=UNITS.find(x=>x.id===uid),a=acc(uid);
+ const pct=v=>v[1]?Math.round(v[0]/v[1]*100)+'% מתוך '+v[1]:'עוד לא תרגלת';
+ $('#view').innerHTML=`<div class="chips"><button class="chip" data-u="auto" aria-pressed="${unit==='auto'}">🎯 מותאם אישית</button>${UNITS.map(x=>`<button class="chip ar" style="font-size:18px" data-u="${x.id}" aria-pressed="${x.id===unit}">${x.name}</button>`).join('')}</div>
+ <section class="card">${unit==='auto'?'<p class="small">מצב מותאם: התרגול בוחר יותר את הצלילים שבהם את טועה. עכשיו:</p>':''}<h2>${u.t}</h2><p class="tip">${u.tip}</p>
+ <div class="seg"><button data-m="ear" aria-pressed="${mode==='ear'}">אוזן: מה שמעת?</button><button data-m="say" aria-pressed="${mode==='say'}">פה: אמרי את המילה</button></div>
+ <div id="drill"></div><p class="small">שמיעה: ${pct(a.ear)} · דיבור: ${pct(a.say)}</p></section>`;
+ $('#view').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{unit=b.dataset.u;item=null;rAccent()});
+ $('#view').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;item=null;rAccent()});
+ mode==='ear'?drillEar(u):drillSay(u)}
+const nextItem=()=>{item=null;rAccent()};
+function drillEar(u){if(!item||item.kind!=='ear'){const p=pick(u.pairs);item={kind:'ear',p,k:Math.random()<.5?0:1,done:false}}
+ const it=item,w=it.p[it.k][0];
+ $('#drill').innerHTML=`<p class="ex">הקשיבי ובחרי איזו מילה נאמרה</p><div class="row"><button class="btn pri" id="pl">${IC.spk} השמעה</button><button class="btn" id="ps">${IC.slow} לאט</button></div>
+ <div class="opts">${it.p.map(optHTML).join('')}</div><p class="fb" id="fb"></p>
+ <div id="after" hidden><p class="ex">${it.p.map(x=>`<span class="ar" style="font-size:20px">${esc(x[0])}</span> = ${esc(x[2])}`).join(' · ')}</p><div class="row">${it.p.map((x,i)=>`<button class="btn" data-w="${i}">${IC.spk} <span class="ar">${esc(x[0])}</span></button>`).join('')}<button class="btn pri" id="nx">הבא</button></div></div>`;
+ $('#pl').onclick=()=>say(w);$('#ps').onclick=()=>say(w,true);$('#nx').onclick=nextItem;
+ $('#drill').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(it.done)return;it.done=true;const ok=+b.dataset.i===it.k;rec(u.id,'ear',ok);
+  $('#drill').querySelectorAll('.opt').forEach(o=>{if(+o.dataset.i===it.k)o.classList.add('good');else if(o===b)o.classList.add('wrong')});
+  const f=$('#fb');f.className='fb '+(ok?'ok':'no');f.textContent=ok?'נכון! האוזן שלך מתחדדת.':'זו הייתה '+w+' ('+it.p[it.k][2]+'). האזיני לשתיהן ברצף כדי לשמוע את ההבדל.';$('#after').hidden=false});
+ $('#drill').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>say(it.p[+b.dataset.w][0],true));
+ if(ready)say(w)}
+function drillSay(u){if(!item||item.kind!=='say'){const p=pick(u.pairs),k=Math.random()<.5?0:1;item={kind:'say',w:p[k],o:p[1-k]}}
+ const it=item;
+ $('#drill').innerHTML=`${noMic()}<div class="big ar">${esc(it.w[0])}</div><p class="sub2">${S.showTr?`<span class="tr">${esc(it.w[1])}</span> · `:''}${esc(it.w[2])}</p><p class="ex">לא לבלבל עם <span class="ar" style="font-size:20px">${esc(it.o[0])}</span> (${esc(it.o[2])})</p>
+ <div class="row"><button class="btn" id="pl">${IC.spk} דוגמה</button><button class="btn" id="ps">${IC.slow} לאט</button>${micBtn('mc')}<button class="btn" id="nx">מילה אחרת</button></div>
+ <p class="live ar" id="lv" style="font-size:20px">${micOK()?'':''}</p><p class="fb" id="fb"></p>`;
+ $('#pl').onclick=()=>say(it.w[0]);$('#ps').onclick=()=>say(it.w[0],true);$('#nx').onclick=nextItem;
+ $('#mc').onclick=()=>listen({live:$('#lv'),auto:true,done:t=>{const f=$('#fb');if(!f)return;const ws=normAr(t);if(!ws.length){f.className='fb';f.textContent='לא שמעתי כלום. נסי שוב, קצת יותר קרוב.';return}
+  const ok=hasWord(ws,it.w[0]);rec(u.id,'say',ok);
+  f.className='fb '+(ok?'ok':'no');f.textContent=ok?'מצוין! זה נשמע כמו '+it.w[0]+'.':hasWord(ws,it.o[0])?'זה נשמע כמו '+it.o[0]+' ('+it.o[2]+'). חזרי על הטיפ למעלה ונסי שוב.':'שמעתי: "'+t+'". '+localWhy(it.w[0])}});
+ micUI()}
+const LETTER_UNIT=[['ح','ha'],['ع','ayn'],['خ','kha'],['ق','qaf'],['ص','sad'],['ط','ta'],['ض','dad'],['ث','tha'],['ذ','tha'],['غ','gha'],['ر','gha'],['ه','ha']];
+function localWhy(w){for(const [l,id] of LETTER_UNIT)if(w.includes(l)){const u=UNITS.find(x=>x.id===id);return u.t+': '+u.tip}return 'האזיני למילה לאט ושימי לב לאורך התנועות. נסי להגיד אותה לבד, ואז בתוך המשפט.'}
+
+/* ---------- sentences ---------- */
+let si=0;
+const sentList=()=>SENT.map((x,i)=>i).filter(i=>regOK(SENT[i].reg));
+const weakSent=()=>{const l=sentList(),sc=l.map(i=>[i,S.sent[i]==null?-1:S.sent[i]]),min=Math.min(...sc.map(x=>x[1]));return pick(sc.filter(x=>x[1]===min))[0]};
+function sentHTML(s,hit){let wi=0;return s.split(/(\s+)/).map(tok=>{if(/^\s+$/.test(tok))return tok;const cnt=normAr(tok).length;let cls='';
+ if(hit&&cnt){const ok=hit.slice(wi,wi+cnt).every(Boolean);cls=ok?'hit':'miss'}wi+=cnt;return `<span class="${cls}">${esc(tok)}</span>`}).join('')}
+function rSent(){const l=sentList();if(!l.includes(si))si=l[0];const x=SENT[si],best=S.sent[si],pos=l.indexOf(si);
+ $('#view').innerHTML=`<section class="card">${noMic()}<h2>חזרה אחרי הדוברת</h2><p class="tip">הקשיבי, ואז אמרי את המשפט באותו קצב ובאותה מנגינה. המילים שלא נקלטו ייצבעו באדום, ואפשר לשאול למה.</p>
+ <p class="small" style="text-align:center"><span class="tag">${RL[x.reg]}</span></p>
+ <p class="sentence ar" id="sx">${sentHTML(x.ar)}</p>${S.showTr?`<p class="sub2 tr">${esc(x.tr)}</p>`:''}${S.showHe?`<p class="sub2">${esc(x.he)}</p>`:''}
+ <p class="tip" style="text-align:center;margin-inline:auto">💡 ${esc(x.n)}</p>
+ <div class="row"><button class="btn pri" id="pl">${IC.spk} השמעה</button><button class="btn" id="ps">${IC.slow} לאט</button>${micBtn('mc')}</div>
+ <p class="live ar" id="lv" style="font-size:20px"></p><div id="res"></div>
+ <div class="row" style="margin-top:14px"><button class="btn" id="pv">→ הקודם</button><span class="small">${pos+1} / ${l.length}${best!=null?' · שיא: '+best+'%':''}</span><button class="btn" id="nx">הבא ←</button></div></section>
+ <section class="card"><h2>טיפ: הקליטי את עצמך</h2><p class="tip" style="margin:0">זיהוי הדיבור בודק אם המילים נקלטו, אבל לא שומע את הצליל עצמו. פעם בשבוע, הקליטי בטלפון כמה משפטים מכאן והשווי להשמעה. שימי לב במיוחד ל-ح, ע ו-ق.</p></section>`;
+ $('#pl').onclick=()=>say(x.ar);$('#ps').onclick=()=>say(x.ar,true);
+ $('#pv').onclick=()=>{si=l[(pos-1+l.length)%l.length];rSent()};$('#nx').onclick=()=>{si=l[(pos+1)%l.length];rSent()};
+ $('#mc').onclick=()=>listen({live:$('#lv'),done:t=>{if(!$('#sx'))return;const tw=normAr(x.ar),hw=normAr(t);if(!hw.length){$('#lv').textContent='לא שמעתי כלום. נסי שוב.';return}
+  const hit=align(tw,hw),sc=Math.round(hit.filter(Boolean).length/tw.length*100);$('#sx').innerHTML=sentHTML(x.ar,hit);
+  if(best==null||sc>best)S.sent[si]=sc;mark();
+  const words=x.ar.split(/\s+/).filter(w=>normAr(w).length),missed=[];let wi=0;for(const w of words){const c=normAr(w).length;if(!hit.slice(wi,wi+c).every(Boolean))missed.push(w);wi+=c}
+  $('#res').innerHTML=`<div class="score">${sc}%</div><p class="fb ${sc>=90?'ok':'no'}">${sc===100?'מושלם! כל מילה נקלטה.':sc>=70?'יפה מאוד! המילים באדום נקלטו אחרת.':'המילים באדום לא נקלטו. האזיני שוב, לאט, ונסי עוד פעם.'}</p>
+  ${missed.length?`<div class="row"><button class="btn pri" id="why">למה המילים אדומות?</button></div><div id="whyr"></div>`:''}`;
+  if(missed.length)$('#why').onclick=()=>explainMiss(x,t,missed)}});
+ micUI()}
+async function explainMiss(x,heardT,missed){const box=$('#whyr'),btn=$('#why');if(!box)return;btn.disabled=true;const ms=[...new Set(missed)];
+ const row=(w,body)=>`<li style="display:block"><b class="ar" style="font-size:22px">${esc(w)}</b> <button class="ico" data-say="${esc(w)}" aria-label="השמעה איטית">${IC.slow}</button><br>${body}</li>`;
+ const wire=()=>box.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say,true));
+ const local=()=>{box.innerHTML=`<ul class="list">${ms.map(w=>row(w,`<span class="small">${esc(localWhy(w))}</span>`)).join('')}</ul>`;wire()};
+ if(!SAMPLE){local();return}btn.textContent='Claude בודק…';
+ try{const r=await SAMPLE.json(`A native Hebrew speaker, a BEGINNER in Arabic, read this ${x.reg==='f'?'Modern Standard':'spoken Palestinian'} Arabic sentence aloud: "${x.ar}"
+Speech recognition (set to Arabic) heard: "${heardT}"
+These words from the sentence were not matched: ${ms.join(' ، ')}
+
+For each missed word, work out what the recognizer most likely heard instead (look at the transcript around that position) and explain the most likely pronunciation cause for a Hebrew speaker: ح said as خ or ه, ع said as ا, ق said as ك, emphatic ص ط ض said as plain س ت د, ث/ذ said as ت/د or س/ز, a guttural Hebrew ر heard as غ, a short vowel instead of a long one, a dropped ه at the end, or a word swallowed. Be honest: if a miss is probably a recognition quirk rather than her pronunciation (a dialect word spelled in standard spelling, a prefix such as و or ال attached differently, ة vs ه, the recognizer "correcting" dialect into standard Arabic), say so.
+
+Return only JSON: {"items":[{"word": the missed word, "heard": what it was probably heard as, or "" if dropped, "cause_he": a short Hebrew explanation, "fix_he": one short, concrete Hebrew instruction (throat, tongue, lips, vowel length), "quirk": true if probably a recognition quirk}], "tip_he": one short Hebrew sentence on what to focus on in the next try}`);
+  const items=(Array.isArray(r.items)?r.items:[]).slice(0,10);
+  box.innerHTML=`<ul class="list">${items.map(i=>row(String(i.word||''),`${i.quirk?'<span class="small">✓ כנראה לא בעיה שלך, אלא של זיהוי הדיבור</span><br>':''}${i.heard?`נשמע כמו: <span class="ar" style="font-size:19px">${esc(i.heard)}</span><br>`:'<span class="small">המילה כמעט לא נשמעה</span><br>'}${esc(i.cause_he||'')}${i.fix_he?`<br><b>מה לעשות:</b> ${esc(i.fix_he)}`:''}`)).join('')}</ul>${r.tip_he?`<p class="note" style="margin-top:10px">🎯 ${esc(r.tip_he)}</p>`:''}`;
+  btn.remove();wire()}
+ catch(e){local();btn.textContent='למה המילים אדומות?';btn.disabled=false;if(e&&e.code==='not_granted')SAMPLE=null}}
+
+/* ---------- free speech + listen & retell ---------- */
+let topic=null,fluMode='topic',fres=null,rp=null,pi=0;
+function rFlu(){const h=S.flu.slice(-10),avg=h.length?Math.round(h.reduce((a,x)=>a+x.wpm,0)/h.length):0;
+ $('#view').innerHTML=`<section class="card">${noMic()}<div class="seg"><button data-fm="topic" aria-pressed="${fluMode==='topic'}">דיבור חופשי</button><button data-fm="retell" aria-pressed="${fluMode==='retell'}">הקשיבי וספרי</button></div>
+ <div id="fhead"></div><div id="frec"></div><div id="fres"></div>
+ <p class="small">${h.length?`בממוצע ב-${h.length} התרגולים האחרונים: ${avg} מילים בערבית לדקה.`:'מספר המילים בערבית לדקה יישמר כאן, כדי שתראי את השטף גדל.'}</p></section>`;
+ $('#view').querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>{if(listening)return;fluMode=b.dataset.fm;fres=null;rFlu()});
+ fluMode==='topic'?fluTopic():fluRetell();drawRes()}
+function fluTopic(){if(!topic)topic=pick(TOPICS);const prev=S.flu.filter(x=>x.topic===topic[1]).slice(-1)[0];
+ $('#fhead').innerHTML=`<h2>דיבור חופשי</h2><p class="tip">דברי כמה שאת יכולה על הנושא, אפילו 20–30 שניות. מותר לשלב מילה בעברית כשחסרה מילה: Claude ילמד אותך איך אומרים אותה בערבית.</p>
+ <p class="sentence ar">${esc(topic[1])}</p><p class="sub2">${esc(topic[0])}</p>${prev?`<p class="small" style="text-align:center">כבר דיברת על זה ב-${dayStr(prev.d)}: ${prev.wpm} מילים לדקה.</p>`:''}
+ <div class="row"><button class="btn" id="tpl" aria-label="השמעת הנושא">${IC.spk}</button><button class="btn" id="nt">נושא אחר</button></div>`;
+ $('#tpl').onclick=()=>say(topic[1]);$('#nt').onclick=()=>{if(listening)return;topic=pick(TOPICS.filter(x=>x!==topic));fres=null;rFlu()};
+ mountRec($('#frec'),(t,sec)=>doAnalyze(t,sec,{topic:topic[1]}),60)}
+function fluRetell(){if(!rp)rp=PASSAGES[pi%PASSAGES.length];
+ $('#fhead').innerHTML=`<h2>הקשיבי וספרי</h2><p class="tip">הקשיבי לקטע (אפשר לאט), קראי אותו כמה פעמים, ואז הסתירי אותו וספרי מה הבנת, במילים שלך. גם שניים־שלושה משפטים זה מצוין.</p>
+ <p class="ar" style="font-weight:700;margin:0 0 6px;font-size:20px">${esc(rp.title)}</p><p class="passage ar" id="pg">${esc(rp.ar)}</p>
+ <div id="pgx">${S.showTr&&rp.tr?`<p class="tr" style="margin:0 0 6px">${esc(rp.tr)}</p>`:''}${S.showHe&&rp.he?`<p class="small" style="margin:0 0 12px">${esc(rp.he)}</p>`:''}</div>
+ <div class="row"><button class="btn" id="ppl">${IC.spk} השמעה</button><button class="btn" id="pps">${IC.slow} לאט</button><button class="btn pri" id="hd">הסתרה ודיבור</button><button class="btn" id="np">קטע חדש</button></div>`;
+ $('#ppl').onclick=()=>say(rp.ar);$('#pps').onclick=()=>say(rp.ar,true);
+ $('#hd').onclick=()=>{const h=$('#pg').classList.toggle('hid');$('#pgx').hidden=h;$('#hd').textContent=h?'הצגת הטקסט':'הסתרה ודיבור'};
+ $('#np').onclick=newPassage;
+ mountRec($('#frec'),(t,sec)=>doAnalyze(t,sec,{topic:'Retell: '+rp.title,source:rp.ar}),90)}
+async function newPassage(){if(listening)return;fres=null;if(!SAMPLE){pi++;rp=PASSAGES[pi%PASSAGES.length];rFlu();return}
+ const b=$('#np');b.disabled=true;b.textContent='רגע…';
+ try{const r=await SAMPLE.json(`Write a very short text for a BEGINNER (A1) Hebrew-speaking learner of Arabic to listen to and retell. Use ${S.reg==='f'?'simple Modern Standard Arabic':'simple spoken Palestinian/Levantine Arabic'}: 4-5 very short sentences in the first person about everyday life (food, family, work, the market, a day out), using very common words, with tashkeel only where it helps. Return only JSON {"title": a 1-3 word Arabic title, "ar": the text, "tr": the whole text in ${TRCONV}, "he": a Hebrew translation}.`);
+  if(r&&r.ar)rp={title:String(r.title||''),ar:String(r.ar),tr:String(r.tr||''),he:String(r.he||'')}}catch(e){pi++;rp=PASSAGES[pi%PASSAGES.length]}
+ if(tab==='flu')rFlu()}
+async function doAnalyze(text,sec,o){const words=normAr(text).length;if(words<2){fres={err:'כמעט לא נקלט דיבור. נסי שוב, גם כמה מילים זה טוב.'};drawRes();return}
+ const wpm=Math.round(words/Math.max(sec,5)*60),prev=S.flu.filter(x=>x.topic===o.topic).slice(-1)[0],entry={d:today(),wpm,topic:o.topic,n:0};
+ S.flu.push(entry);if(S.flu.length>200)S.flu=S.flu.slice(-200);mark();
+ fres={wpm,words,sec:Math.round(sec),prev,busy:!!SAMPLE};drawRes();if(!SAMPLE)return;
+ try{const r=await analyzeSpeech({text,sec,topic:o.topic,source:o.source});fres.r=r;entry.n=r.fixes.length;fres.added=addMistakes(r.fixes);save()}
+ catch(e){fres.err=e&&e.code==='rate_limited'?'יותר מדי בקשות. נסי שוב בעוד דקה.':'לא הצלחתי לקבל משוב. נסי שוב.';if(e&&e.code==='not_granted')SAMPLE=null}
+ fres.busy=false;if(tab==='flu')drawRes()}
+function drawRes(){const box=$('#fres');if(!box)return;if(!fres){box.innerHTML='';return}const R=fres,r=R.r;let h='';
+ if(R.wpm)h+=`<div class="row" style="gap:28px;margin:14px 0">${[[R.words,'מילים בערבית'],[R.sec,'שניות'],[R.wpm,'מילים לדקה']].map(x=>`<div><div class="score">${x[0]}</div><p class="small" style="text-align:center;margin:4px 0 0">${x[1]}</p></div>`).join('')}</div>`;
+ if(R.prev)h+=`<p class="fb ${R.wpm>=R.prev.wpm?'ok':''}">בפעם הקודמת (${dayStr(R.prev.d)}): ${R.prev.wpm} מילים לדקה${R.prev.n?' ו-'+R.prev.n+' תיקונים':''}.</p>`;
+ if(R.busy)h+='<p class="fb">Claude עובר על מה שאמרת…</p>';if(R.err)h+=`<p class="fb no">${esc(R.err)}</p>`;
+ if(r)h+=`<div class="fbk" style="max-width:none">${r.level?`<p>רמה משוערת: <span class="lvl" style="font-size:17px">${esc(r.level)}</span></p>`:''}${r.summary_he?`<p>${esc(r.summary_he)}</p>`:''}
+  ${r.fixes.map((x,i)=>`<p><span class="ar" style="text-decoration:line-through;opacity:.7">${esc(x.said)}</span><br><b class="ar">${esc(x.better)}</b> <button class="ico" data-fx="${i}" aria-label="השמעה">${IC.spk}</button>${x.better_tr?`<br><span class="tr">${esc(x.better_tr)}</span>`:''}<br><span class="small">${esc(x.why_he)}</span></p>`).join('')}
+  ${R.added?`<p class="small">✓ ${R.added} תיקונים נשמרו במחברת הטעויות ויחזרו לתרגול.</p>`:''}
+  ${r.patterns.length?`<p><b>מה לחזק:</b> ${r.patterns.map(esc).join(' · ')}</p>`:''}${r.accent_he?`<p>🗣️ ${esc(r.accent_he)}</p>`:''}${wordsHTML(r.words,0)}</div>`;
+ box.innerHTML=h;box.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>say(r.fixes[+b.dataset.fx].better));if(r)wireAdd(box,()=>r.words)}
+
+/* ---------- conversation ---------- */
+let sc=null,msgs=[],busy=false,autoSpeak=true;
+const scens=()=>SCEN.filter(x=>regOK(x[6]));
+function rTalk(){if(!sc||!scens().includes(sc)){sc=scens()[0];msgs=[]}if(!msgs.length)msgs=[{who:'ai',ar:sc[3],tr:sc[4],he:sc[5]}];
+ $('#view').innerHTML=`<section class="card">${noMic()}${SAMPLE?'':'<p class="note">שיחה עם Claude לא זמינה בתצוגה הזו. אפשר לתרגל אותה כשפותחים את הדף ב-claude.ai.</p>'}
+ <div class="chips">${scens().map(x=>`<button class="chip" data-s="${x[0]}" aria-pressed="${x===sc}">${x[1]}</button>`).join('')}</div>
+ <div class="row" style="justify-content:flex-start"><label class="small"><input type="checkbox" id="as"${autoSpeak?' checked':''}> להקריא תשובות</label><label class="small"><input type="checkbox" id="ctr"${S.showTr?' checked':''}> תעתיק</label><label class="small"><input type="checkbox" id="che"${S.showHe?' checked':''}> תרגום</label></div>
+ <div class="log" id="log"></div>
+ <div class="say">${micBtn('mc')}<textarea id="tx" class="ar" data-ar dir="rtl" placeholder="דברי, הקלידי בערבית, או כתבי בתעתיק עברי" aria-label="התשובה שלך"></textarea><button class="btn pri" id="sd">שליחה</button></div>
+ <p class="small">מותר לענות בערבית, בתעתיק עברי, ואפילו לשלב עברית כשחסרה מילה. Claude יענה בפשטות, יתקן בעדינות וילמד אותך את המילה החסרה. תיקונים נשמרים במחברת הטעויות.</p></section>`;
+ $('#view').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sc=scens().find(x=>x[0]===b.dataset.s);msgs=[];rTalk();if(ready&&autoSpeak)say(sc[3])});
+ $('#as').onchange=e=>autoSpeak=e.target.checked;$('#ctr').onchange=e=>{S.showTr=e.target.checked;mark();drawLog()};$('#che').onchange=e=>{S.showHe=e.target.checked;mark();drawLog()};
+ $('#sd').onclick=send;$('#tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+ $('#mc').onclick=()=>listen({live:$('#tx'),done:t=>{if(t&&$('#tx')){$('#tx').value=t;send()}}});
+ drawLog();micUI()}
+function drawLog(){const lg=$('#log');if(!lg)return;
+ lg.innerHTML=msgs.map((m,i)=>{let h=m.who==='ai'?`<div class="bub ai">${arHTML(m.ar,m.tr,m.he)}<button class="ico" data-p="${i}" aria-label="השמעה">${IC.spk}</button><button class="ico" data-ps="${i}" aria-label="השמעה איטית">${IC.slow}</button></div>`:`<div class="bub me"><span class="ar">${esc(m.text)}</span></div>`;
+  const f=m.fb;if(f&&(f.correction_he||f.better||f.accent_he||(f.words&&f.words.length)))h+=`<div class="fbk">${f.correction_he?`<p>✏️ ${esc(f.correction_he)}</p>`:''}${f.better?`<p>אפשר לומר: <b class="ar">${esc(f.better)}</b> <button class="ico" data-b="${i}" aria-label="השמעה">${IC.spk}</button>${f.better_tr&&S.showTr?`<br><span class="tr">${esc(f.better_tr)}</span>`:''}</p>`:''}${f.saved?'<p class="small">✓ נשמר במחברת הטעויות</p>':''}${f.accent_he?`<p>🗣️ ${esc(f.accent_he)}</p>`:''}${wordsHTML(f.words,i)}</div>`;
+  return h}).join('')+(busy?'<div class="bub ai small">…</div>':'');
+ lg.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>say(msgs[+b.dataset.p].ar));lg.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>say(msgs[+b.dataset.ps].ar,true));
+ lg.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>say(msgs[+b.dataset.b].fb.better));
+ wireAdd(lg,i=>msgs[i].fb.words);lg.scrollTop=lg.scrollHeight}
+async function send(){const tx=$('#tx'),t=tx.value.trim();if(!t||busy||!SAMPLE)return;tx.value='';const me={who:'me',text:t};msgs.push(me);busy=true;drawLog();
+ const hist=msgs.map(m=>m.who==='ai'?'Partner: '+m.ar:'Learner: '+m.text).join('\n'),fus=sc[6]==='f';
+ const prompt=`You are a warm, patient Arabic conversation partner for a native Hebrew speaker (Israeli) who is a BEGINNER in Arabic.
+Scenario: ${sc[2]}. Speak ${fus?'simple Modern Standard Arabic':'simple spoken Palestinian/Levantine Arabic'}: 1-2 very short sentences with very common words, and usually end with an easy question that keeps the conversation going. Address her as a woman (feminine forms).
+She may answer in Arabic script, in Arabic written in Hebrew letters, or mix in Hebrew words when she lacks one. That is fine: understand her, and teach her the Arabic for any Hebrew word she used. Her lines may come from speech recognition set to Arabic, so a strange word may be a mis-heard word: if it looks like a pronunciation slip typical of Hebrew speakers (ح→ه/خ, ع→ا, ق→ك, ص→س, ط→ت, ض→د, ث→س/ت), mention it in accent_he.
+
+Conversation so far:
+${hist}
+
+Return only JSON with these keys:
+"ar": your next line in Arabic script (tashkeel only where it helps a beginner).
+"tr": the same line in ${TRCONV}.
+"he": a Hebrew translation of your line.
+"correction_he": in Hebrew, 1-2 short, gentle sentences about mistakes in her LAST line (grammar, gender, word choice, Hebrew words she used), or "" if it was fine.
+"better": a correct, natural Arabic version of her last line in the same register (or "" if already correct).
+"better_tr": its transliteration in Hebrew letters as above (or "").
+"words": an array of 0-2 {"ar","tr","he"}: useful words from this exchange for her to learn.
+"accent_he": in Hebrew, one short practical pronunciation tip about one specific word from your line or hers (ح, ع, خ, ق, ص ط ض, ث ذ, a rolled ر, long vowels), naming the word in Arabic.`;
+ try{const r=await SAMPLE.json(prompt);me.fb={correction_he:String(r.correction_he||''),better:String(r.better||''),better_tr:String(r.better_tr||''),accent_he:String(r.accent_he||''),words:Array.isArray(r.words)?r.words.slice(0,3).map(x=>({ar:String(x.ar||''),tr:String(x.tr||''),he:String(x.he||'')})).filter(x=>x.ar):[]};
+  if(me.fb.better&&me.fb.correction_he)me.fb.saved=addMistakes([{said:t,better:me.fb.better,better_tr:me.fb.better_tr,why_he:me.fb.correction_he}])>0;
+  const ar=String(r.ar||'').trim();if(ar){msgs.push({who:'ai',ar,tr:String(r.tr||''),he:String(r.he||'')});if(autoSpeak)say(ar)}mark()}
+ catch(e){me.fb={correction_he:e&&e.code==='rate_limited'?'רגע, יותר מדי בקשות. נסי שוב בעוד דקה.':'לא הצלחתי לקבל תשובה. נסי שוב.'};if(e&&e.code==='not_granted')SAMPLE=null}
+ busy=false;drawLog()}
+
+/* ---------- review: words + mistakes ---------- */
+let revMode='words',q=null,cur=null,shown=false,mq=null,mcur=null,mShown=false;
+function rRev(){const t=today(),wd=allWords().filter(w=>S.cards[w[0]]&&S.cards[w[0]].due<=t).length,md=mistDue().length;
+ $('#view').innerHTML=`<div class="seg"><button data-rm="words" aria-pressed="${revMode==='words'}">מילים${wd?' ('+wd+')':''}</button><button data-rm="mist" aria-pressed="${revMode==='mist'}">הטעויות שלי${md?' ('+md+')':''}</button></div><div id="rv2"></div>`;
+ $('#view').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{revMode=b.dataset.rm;rRev()});
+ revMode==='words'?rWords():rMist()}
+function buildQ(){const t=today(),ws=allWords();q=ws.filter(w=>S.cards[w[0]]&&S.cards[w[0]].due<=t).concat(ws.filter(w=>!S.cards[w[0]]).slice(0,8))}
+function rWords(){if(!q)buildQ();if(!cur&&q.length){cur=q.shift();shown=false;delete cur.heard}const el=$('#rv2');if(!el)return;const he2ar=S.dir==='he';
+ const back=cur?`<div class="big ar">${esc(cur[0])}</div><p class="sub2">${cur[1]?`<span class="tr">${esc(cur[1])}</span> · `:''}${esc(cur[2])} <span class="tag">${RL[cur[3]]}</span></p>${cur[4]?`<p class="ex">${esc(cur[4].split(':')[0])}: <span class="ar" style="font-size:20px">${esc(cur[4].split(':').slice(1).join(':'))}</span></p>`:''}
+ <div class="row"><button class="btn" id="pl">${IC.spk} השמעה</button><button class="btn" id="psl">${IC.slow} לאט</button></div><p class="fb" id="fb"></p>
+ <p class="small" style="text-align:center">כמה קל היה לך להיזכר?</p><div class="rate"><button class="btn" data-g="0">לא נזכרתי</button><button class="btn" data-g="1">בקושי</button><button class="btn pri" data-g="2">נזכרתי</button><button class="btn" data-g="3">מיד</button></div>`:'';
+ const front=cur?(he2ar?`<p class="big" style="font-size:clamp(28px,6vw,40px)">${esc(cur[2])}</p><p class="sub2"><span class="tag">${RL[cur[3]]}</span></p><p class="small" style="text-align:center">נסי להיזכר איך אומרים את זה בערבית, ולומר בקול</p>
+ <div class="row">${micBtn('mc')}<button class="btn pri" id="rv">הצגת התשובה</button></div><p class="live ar" id="lv" style="font-size:20px"></p>`
+ :`<div class="big ar">${esc(cur[0])}</div><p class="sub2"><span class="tag">${RL[cur[3]]}</span></p><div class="row"><button class="btn" id="pl">${IC.spk} השמעה</button>${micBtn('mc')}<button class="btn pri" id="rv">מה זה אומר?</button></div><p class="small" style="text-align:center">קראי את המילה בקול, נסי להיזכר מה פירושה, ואז הציגי את התשובה</p><p class="live ar" id="lv" style="font-size:20px"></p>`):'';
+ const card=cur?(shown?back:front):`<h2>סיימת את המילים להיום 🎉</h2><p class="tip">המילים יחזרו בדיוק כשיתחילו להישכח. אפשר להוסיף מילים משלך למטה, או לאסוף מילים מהשיחות.</p><div class="row"><button class="btn" id="more">עוד סבב מילים חדשות</button></div>`;
+ el.innerHTML=`<section class="card">${noMic()}<div class="row" style="justify-content:space-between"><span class="small">${q.length+(cur?1:0)} כרטיסים בסבב הזה · ${RL[S.reg]}</span><div class="seg" style="margin:0"><button data-dir="ar" aria-pressed="${!he2ar}">ערבית ← עברית</button><button data-dir="he" aria-pressed="${he2ar}">עברית ← ערבית</button></div></div>${card}</section>
+ <section class="card"><h2>הוספת מילה משלך</h2><p class="tip">הקלידי מילה בערבית (עם המקלדת שבתחתית המסך), או רק את התרגום בעברית, ו-Claude ישלים את השאר.</p>
+ <form class="form" id="af"><input id="fa" class="ar" data-ar dir="rtl" placeholder="بالعربي" aria-label="מילה בערבית"><input id="fh" placeholder="תרגום לעברית" aria-label="תרגום"><input id="ft" class="full" placeholder="תעתיק בעברית (לא חובה)" aria-label="תעתיק">
+ <div class="row full" style="justify-content:flex-start">${SAMPLE?'<button type="button" class="btn" id="fill">השלמה עם Claude</button>':''}<button class="btn pri">הוספה</button><span class="small" id="fs">${S.custom.length} מילים משלך</span></div></form></section>`;
+ el.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{S.dir=b.dataset.dir;shown=false;mark();rWords()});
+ if(cur){if($('#pl'))$('#pl').onclick=()=>say(cur[0]);if($('#psl'))$('#psl').onclick=()=>say(cur[0],true);
+  if(shown){if(cur.heard!=null){const f=$('#fb');f.className='fb '+(cur.ok?'ok':'no');f.textContent=cur.ok?'אמרת נכון!':'נקלט: "'+cur.heard+'"'}
+   el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;S.cards[cur[0]]=sched(S.cards[cur[0]],g);if(g===0)q.push(cur);mark();cur=null;rWords()})}
+  else{$('#rv').onclick=()=>{shown=true;rWords();say(cur[0])};
+   $('#mc').onclick=()=>listen({live:$('#lv'),auto:true,done:t=>{if(!t||tab!=='rev'||!cur)return;cur.heard=t;cur.ok=hasWord(normAr(t),cur[0])||normAr(t).join(' ').includes(normAr(cur[0]).join(' '));shown=true;rWords();say(cur[0])}})}
+  micUI()}
+ else $('#more').onclick=()=>{const nw=allWords().filter(w=>!S.cards[w[0]]).slice(0,8);if(!nw.length){$('#more').textContent='כל המילים כבר בתרגול';return}q=nw;rWords()};
+ $('#af').onsubmit=e=>{e.preventDefault();const ar=$('#fa').value.trim();if(!ar){$('#fs').textContent='צריך מילה בערבית (או לחצי על "השלמה עם Claude")';return}
+  if(!addWord(ar,$('#ft').value.trim(),$('#fh').value.trim(),S.reg)){$('#fs').textContent='המילה כבר ברשימה';return}rWords()};
+ const fb=$('#fill');if(fb)fb.onclick=async()=>{const ar=$('#fa').value.trim(),he=$('#fh').value.trim();if(!ar&&!he){$('#fa').focus();return}fb.disabled=true;fb.textContent='רגע…';
+  try{const r=await SAMPLE.json(ar?`For a beginner Hebrew-speaking learner of Arabic: give the Arabic word or phrase "${ar}" as JSON {"ar": the word with helpful tashkeel, "he": a short Hebrew translation, "tr": ${TRCONV}}. Return only JSON.`:`For a beginner Hebrew-speaking learner of ${regEn()}: how do you say the Hebrew "${he}" in Arabic? Return only JSON {"ar": the most common Arabic word or phrase${S.reg==='s'?' in spoken Palestinian Arabic':S.reg==='f'?' in Modern Standard Arabic':' (spoken Palestinian if it differs from Modern Standard)'}, with helpful tashkeel, "he": the Hebrew meaning, "tr": ${TRCONV}}.`);
+   $('#fa').value=String(r.ar||ar);$('#fh').value=String(r.he||he);$('#ft').value=String(r.tr||'')}
+  catch(e){$('#fs').textContent='לא הצלחתי להשלים. אפשר למלא ידנית.'}fb.disabled=false;fb.textContent='השלמה עם Claude'}}
+function rMist(){if(!mq)mq=shuffle(mistDue());if(!mcur&&mq.length){mcur=mq.shift();mShown=false;mcur._h=null}const el=$('#rv2');if(!el)return;
+ if(!S.mist.length){el.innerHTML=`<section class="card"><h2>מחברת הטעויות עדיין ריקה</h2><p class="tip" style="margin:0">כל תיקון שתקבלי בשיחה, בדיבור החופשי ובאבחון נשמר כאן אוטומטית, וחוזר לתרגול כמו כרטיסיות.</p></section>`;return}
+ if(!mcur){el.innerHTML=`<section class="card"><h2>אין טעויות לחזרה עכשיו 🎉</h2><p class="tip" style="margin:0">${S.mist.length} משפטים במחברת. כל אחד יחזור כשיגיע הזמן. הרשימה המלאה נמצאת בלשונית "התקדמות".</p></section>`;return}
+ el.innerHTML=`<section class="card">${noMic()}<p class="small">${mq.length+1} לחזרה בסבב הזה · אמרת פעם:</p>
+ <p class="sentence ar" style="text-decoration:line-through;text-decoration-thickness:2px;opacity:.75">${esc(mcur.said)}</p>
+ ${mShown?`<p class="small">נכון יותר:</p><p class="sentence ar" style="font-weight:700">${esc(mcur.better)} <button class="ico" id="pb" aria-label="השמעה">${IC.spk}</button></p>${mcur.tr&&S.showTr?`<p class="sub2 tr">${esc(mcur.tr)}</p>`:''}${mcur.why?`<p class="ex">${esc(mcur.why)}</p>`:''}<p class="fb" id="fb"></p>
+  <p class="small" style="text-align:center">כמה טוב ידעת?</p><div class="rate"><button class="btn" data-g="0">לא ידעתי</button><button class="btn" data-g="1">בקושי</button><button class="btn pri" data-g="2">ידעתי</button><button class="btn" data-g="3">בקלות</button></div>`
+ :`<p class="tip" style="text-align:center;margin-inline:auto">אמרי את המשפט בצורה הנכונה</p><div class="row">${micBtn('mc')}<button class="btn pri" id="rv">הצגת התשובה</button></div><p class="live ar" id="lv" style="font-size:20px"></p>`}</section>`;
+ if(mShown){$('#pb').onclick=()=>say(mcur.better);if(mcur._h!=null){const f=$('#fb');f.className='fb '+(mcur._h>=80?'ok':'no');f.textContent='התאמה לנוסח הנכון: '+mcur._h+'%'}
+  el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;mcur.c=sched(mcur.c,g);if(g===0)mq.push(mcur);mark();mcur=null;rMist()})}
+ else{$('#rv').onclick=()=>{mShown=true;rMist();say(mcur.better)};
+  $('#mc').onclick=()=>listen({live:$('#lv'),done:t=>{if(!t||tab!=='rev'||!mcur)return;const tw=normAr(mcur.better),hit=align(tw,normAr(t));mcur._h=Math.round(hit.filter(Boolean).length/Math.max(1,tw.length)*100);mShown=true;rMist();say(mcur.better)}});micUI()}}
+
+/* ---------- progress ---------- */
+let ro=null;
+function rProg(){const t=today(),fl=S.flu.slice(-30);
+ const cal=Array.from({length:28},(_,i)=>{const d=t-27+i,x=S.days[d];return `<i class="${x&&x.done?'done':x?'act':''}${d===t?' now':''}" title="${dayStr(d)}"></i>`}).join('');
+ const bars=UNITS.map(u=>{const a=acc(u.id),r=a.r,all=a.ear[1]+a.say[1],p=r.length>=3?Math.round(r.reduce((x,y)=>x+y,0)/r.length*100):all?Math.round((a.ear[0]+a.say[0])/all*100):null;
+  return `<div class="bar"><span class="ar" style="font-size:18px">${u.name}</span><div class="meter"><i style="width:${p??0}%;${p!=null&&p<70?'background:var(--bad)':''}"></i></div><b>${p==null?'–':p+'%'}</b></div>`}).join('');
+ const last={};for(const x of S.flu)if(!String(x.topic).startsWith('Retell:'))last[x.topic]=x;
+ const redo=Object.values(last).filter(x=>t-x.d>=13).slice(-5);
+ const ms=S.mist.slice(-40).reverse();
+ $('#view').innerHTML=`<section class="card"><h2>שטף דיבור</h2><p class="tip">מילים בערבית לדקה בכל תרגול דיבור חופשי. אצל מתחילים כל עלייה היא התקדמות.</p><div class="fig" dir="ltr"><svg id="wsvg" role="img" aria-label="גרף מילים לדקה"></svg></div></section>
+ <section class="card"><h2>דיוק לפי צליל</h2><p class="tip">לפי 30 הניסיונות האחרונים בכל צליל, בשמיעה ובדיבור. מתחת ל-70% מסומן באדום, ומצב "מותאם אישית" יציג אותו יותר.</p>${bars}</section>
+ <section class="card"><h2>28 הימים האחרונים</h2><div class="cal">${cal}</div><div class="legend"><span>■ כהה: אימון יומי מלא</span><span>■ בהיר: תרגול חלקי</span></div></section>
+ ${redo.length?`<section class="card"><h2>חזרה לנושא ישן</h2><p class="tip">עברו שבועיים. דברי שוב על אותו נושא ותראי כמה התקדמת.</p><ul class="list">${redo.map((x,i)=>`<li><span><span class="ar" style="font-size:19px">${esc(x.topic)}</span><br><span class="small">${dayStr(x.d)} · ${x.wpm} מילים לדקה</span></span><button class="btn" data-rd="${i}">לדבר שוב</button></li>`).join('')}</ul></section>`:''}
+ <section class="card"><h2>מחברת הטעויות</h2><p class="tip">${S.mist.length?S.mist.length+' משפטים. כל אחד חוזר לתרגול בלשונית "חזרות". אפשר למחוק תיקון שלא מתאים לך.':'עוד ריקה. התיקונים מהשיחה, מהדיבור החופשי ומהאבחון יישמרו כאן.'}</p>
+ <ul class="list">${ms.map(m=>`<li><span><span class="ar" style="text-decoration:line-through;opacity:.7">${esc(m.said)}</span><br><b class="ar">${esc(m.better)}</b>${m.tr?` <span class="tr small">${esc(m.tr)}</span>`:''}${m.c?`<br><span class="small">חזרה הבאה: ${m.c.due<=t?'היום':dayStr(m.c.due)}</span>`:''}</span><button class="ico" data-del="${esc(m.id)}" aria-label="מחיקה">✕</button></li>`).join('')}</ul></section>`;
+ $('#view').querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{const tp=redo[+b.dataset.rd].topic;topic=TOPICS.find(x=>x[1]===tp)||[tp,tp];fluMode='topic';fres=null;setTab('flu')});
+ $('#view').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{S.mist=S.mist.filter(m=>m.id!==b.dataset.del);mq=null;mcur=null;mark();rProg()});
+ const s=$('#wsvg');const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  if(fl.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14" font-family="Rubik,sans-serif">הגרף יופיע אחרי שני תרגולי דיבור</text>`;return}
+  const p={l:34,r:12,t:12,b:22},mx=Math.max(60,...fl.map(x=>x.wpm))*1.1,X=i=>p.l+i*(W-p.l-p.r)/(fl.length-1),Y=v=>H-p.b-v/mx*(H-p.t-p.b),step=mx>120?50:20;
+  let g='';for(let v=0;v<mx;v+=step)g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${p.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)" font-family="Rubik,sans-serif">${v}</text>`;
+  g+=`<polyline fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round" points="${fl.map((x,i)=>X(i)+','+Y(x.wpm)).join(' ')}"/>`;
+  g+=fl.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.wpm)}" r="4" fill="var(--blue)"><title>${dayStr(x.d)}: ${x.wpm}</title></circle>`).join('');
+  if(W>=520)g+=`<text x="${p.l}" y="${H-4}" font-size="12" fill="var(--mute)" font-family="Rubik,sans-serif">${dayStr(fl[0].d)}</text><text x="${W-p.r}" y="${H-4}" text-anchor="end" font-size="12" fill="var(--mute)" font-family="Rubik,sans-serif">${dayStr(fl[fl.length-1].d)}</text>`;
+  s.innerHTML=g};
+ if(ro)ro.disconnect();ro=new ResizeObserver(draw);ro.observe(s)}
+
+/* ---------- start ---------- */
+stats();render();
+const use=n=>window.claude&&claude.use?claude.use(n).catch(()=>null):Promise.resolve(null);
+(async()=>{const [tt,dd,sm,db,us]=await Promise.all(['tts','dictation','sample','db','user'].map(use));
+ T=tt;D=dd;SAMPLE=sm;if(D)wireDict();
+ if(db&&us){try{const id=await us.id();if(id){ref=db.collection('data/users/'+id).doc('arabic');
+  const snap=await Promise.race([ref.get(),new Promise(r=>setTimeout(()=>r(null),10000))]);
+  if(snap&&snap.exists){const d=snap.data();if(d&&(d.saved||0)>(S.saved||0)){S=Object.assign(S,JSON.parse(JSON.stringify(d)));fix();try{localStorage.setItem('ar-progress',JSON.stringify(S))}catch(e){}}}}}catch(e){ref=null}}
+ ready=true;q=null;mq=null;mcur=null;cur=null;if(!listening){stats();render()}})();
+}
+</script>
+</body></html>
