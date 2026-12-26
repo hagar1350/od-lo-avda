@@ -214,7 +214,7 @@ const DIAG_TOPIC='Tell me about yourself: what you do, what you enjoy, and why y
 
 /* ---------- state ---------- */
 let S={cards:{},custom:[],units:{},stress:[0,0],sent:{},flu:[],mist:[],days:{},goal:'general',diag:null,last:0,streak:0,saved:0};
-const fix=()=>{for(const k of ['custom','flu','mist'])if(!Array.isArray(S[k]))S[k]=[];for(const k of ['cards','units','sent','days'])if(!S[k]||typeof S[k]!=='object')S[k]={};if(!Array.isArray(S.goals))S.goals=S.goal&&S.goal!=='general'&&GOALS[S.goal]?[S.goal]:['relocation','academic'];if(!S.lnd){S.lnd=1;if(!S.goals.includes('london'))S.goals=['london'].concat(S.goals)}if(!/^\d{4}-\d{2}-\d{2}$/.test(S.flight||''))S.flight='2027-05-01';if(!S.lmis||typeof S.lmis!=='object')S.lmis={}};
+const fix=()=>{for(const k of ['custom','flu','mist'])if(!Array.isArray(S[k]))S[k]=[];for(const k of ['cards','units','sent','days'])if(!S[k]||typeof S[k]!=='object')S[k]={};if(!Array.isArray(S.goals))S.goals=S.goal&&S.goal!=='general'&&GOALS[S.goal]?[S.goal]:['relocation','academic'];if(!S.lnd){S.lnd=1;if(!S.goals.includes('london'))S.goals=['london'].concat(S.goals)}if(!/^\d{4}-\d{2}-\d{2}$/.test(S.flight||'')||S.flight==='2027-05-01')S.flight='2027-05-17';if(!S.lmis||typeof S.lmis!=='object')S.lmis={}};
 try{const j=JSON.parse(localStorage.getItem('eb-progress')||'null');if(j&&typeof j==='object')S=Object.assign(S,j)}catch(e){}fix();
 let ref=null,chain=Promise.resolve(),saveT=0,T=null,D=null,SAMPLE=null,ready=false;
 function save(){S.saved=Date.now();const lim=today()-120;for(const k in S.days)if(+k<lim)delete S.days[k];try{localStorage.setItem('eb-progress',JSON.stringify(S))}catch(e){}
